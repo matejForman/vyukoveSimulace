@@ -189,7 +189,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <div class="wrap">
   <header class="intro">
     <h1>Údolí stability</h1>
-    <p>Mapa atomových jader ve stylu Náčrtek. Klikněte na jádro a uvidíte, jak se krok za krokem rozpadá, jaké záření přitom vysílá a jak dlouho to trvá. Úvod vysvětluje, proč se jádra rozpadají, odkud se izotopy vzaly a co se děje při pohlcení záření. Přehled popisuje jednotlivé druhy rozpadu a poločas rozpadu, Využití ukazuje, k čemu se radioaktivita používá a jaké jsou dávky, a Příběh vypráví o skautovi, který si chtěl doma postavit reaktor.</p>
+    <p>Mapa atomových jader. Klikněte na jádro a uvidíte, jak se krok za krokem rozpadá, jaké záření přitom vysílá a jak dlouho to trvá. Úvod vysvětluje, proč se jádra rozpadají, odkud se izotopy vzaly a co se děje při pohlcení záření. Přehled popisuje jednotlivé druhy rozpadu a poločas rozpadu, Využití ukazuje, k čemu se radioaktivita používá a jaké jsou dávky, a Příběh vypráví o skautovi, který si chtěl doma postavit reaktor.</p>
   </header>
 
   <div class="bar" id="bar" data-mode="map" role="group" aria-label="Ovládání animace">
@@ -342,7 +342,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="s-bottom">
         <div class="s-left">
           <p class="s-caption m3">Každý sloupek je jedno jádro. Jeho výška ukazuje, kolik energie jádro svými rozpady ještě uvolní. <b>Stabilní jádra leží na dně údolí.</b> Ostatní se rozpadají a každým rozpadem sestoupí o kus níž, dokud neskončí na dně.</p>
-          <p class="s-caption m2">Každý čtvereček je jedno jádro: vodorovně počet neutronů, svisle počet protonů. <b>Stabilní jádra tvoří úzký pás.</b> Lehká mají neutronů a protonů stejně, těžká potřebují neutronů víc. Jádra mimo pás se rozpadají směrem k němu.</p>
+          <p class="s-caption m2">Každý čtvereček je jedno jádro: vodorovně počet neutronů, svisle počet protonů. <b>Stabilní jádra tvoří úzký pás.</b> Lehká mají neutronů a protonů zhruba stejně, těžká potřebují neutronů víc. Jádra mimo pás se rozpadají směrem k němu.</p>
           <ul class="legend">
             <li><span class="sw sw-s"></span>stabilní</li>
             <li class="lm"><span class="sw sw-b"></span>moc neutronů: β⁻</li>
@@ -399,7 +399,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="s-bottom">
         <div class="s-left">
           <p class="s-caption">Poločas rozpadu <i>T</i> je doba, za kterou se rozpadne <b>polovina jader</b> ve vzorku. Za další poločas se rozpadne polovina ze zbytku, takže zbude čtvrtina, potom osmina a tak dál. Po deseti poločasech zbude zhruba tisícina.</p>
-          <p class="s-caption">Jedno jádro se rozpadá <b>náhodně</b>. Žluté jádro se může rozpadnout hned, nebo vydržet mnohem déle než <i>T</i>. Poločas je vlastnost daného druhu jádra a nezávisí na množství látky, teplotě, tlaku ani na sloučenině.</p>
+          <p class="s-caption">Jedno jádro se rozpadá <b>náhodně</b>. Žluté jádro se může rozpadnout hned, nebo vydržet mnohem déle než <i>T</i>. Poločas je vlastnost daného druhu jádra. Prakticky nezávisí na množství látky, teplotě, tlaku ani na tom, v jaké sloučenině atom je.</p>
           <ul class="legend">
             <li><span class="sw sw-r" style="background:#2c5fd6"></span>ještě nerozpadlé jádro</li>
             <li><span class="sw sw-r" style="background:#e3e5ea"></span>rozpadlé jádro</li>
@@ -425,7 +425,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <canvas id="cvC" role="img" aria-label="Poločasy vybraných jader na logaritmické ose od mikrosekund po miliardy let"></canvas>
         <p class="hint">klikněte na jádro: jeho rozpadová řada v mapě</p>
       </div>
-      <p class="s-caption" style="margin:0">Poločasy se liší o víc než dvacet řádů. Látka s krátkým poločasem září silně, ale rychle zmizí. Látka s dlouhým poločasem září slabě, zato miliony až miliardy let. Proto je v Zemi od jejího vzniku dodnes uran-238 a thorium-232. Krátce žijící jádra jako radon-222 nebo polonium-214 najdeme jen proto, že pořád vznikají z rozpadu uranu.</p>
+      <p class="s-caption" style="margin:0">Poločasy se liší o víc než dvacet řádů. Při stejném počtu jader září látka s krátkým poločasem silně, ale rychle zmizí. Látka s dlouhým poločasem září slabě, zato miliony až miliardy let. Proto jsou v Zemi od jejího vzniku dodnes uran-238 a thorium-232. Krátce žijící jádra jako radon-222 nebo polonium-214 najdeme jen proto, že pořád vznikají z rozpadu uranu.</p>
     </div>
   </section>
 
@@ -499,11 +499,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <p class="s-meta">radioaktivita od jádra po aplikace</p>
       </div>
       <div class="cards">
-        <div class="card2 here"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#ffe36e" stroke="#1d1d1f" stroke-width="2"/><path d="M15 9v7l4 3" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Úvod</h4><p>Tady. Proč se jádra vůbec rozpadají, odkud se v přírodě vzaly radioaktivní izotopy a co se děje s látkou, která záření pohltí.</p></div>
-        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="4" width="7" height="7" fill="#1d1d1f"/><rect x="11" y="11" width="7" height="7" fill="#1d1d1f"/><rect x="18" y="18" width="7" height="7" fill="#1d1d1f"/><rect x="4" y="11" width="7" height="7" fill="#ffc3b8"/><rect x="18" y="11" width="7" height="7" fill="#b9d0ff"/><rect x="11" y="18" width="7" height="7" fill="#b9d0ff"/></svg>Mapa 2D a Údolí 3D</h4><p>Mapa 2 824 atomových jader podle počtu protonů a neutronů. Stabilní jádra tvoří úzký pás, ve 3D „dno údolí“. Klikněte na libovolné jádro a uvidíte jeho rozpadovou řadu krok za krokem: druh záření, poločas a nové jádro.</p><button class="go" type="button" data-go="3d">Otevřít mapu</button></div>
-        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="15" r="7" fill="#ffc3b8" stroke="#1d1d1f" stroke-width="2"/><circle cx="24" cy="8" r="3.5" fill="#2f9e44"/><path d="M17 12l4-3" stroke="#1d1d1f" stroke-width="2"/></svg>Přehled</h4><p>Druhy rozpadu (α, β⁻, β⁺, záchyt elektronu, γ, štěpení) jako animace v jádře, s posunem v mapě a tím, co které záření zastaví. Poločas rozpadu se simulací 400 jader a škála poločasů od mikrosekund po miliardy let.</p><button class="go" type="button" data-go="prehled">Otevřít přehled</button></div>
-        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#eef2fb" stroke="#1d1d1f" stroke-width="2"/><path d="M8 15h14M15 8v14" stroke="#e5483b" stroke-width="3"/></svg>Využití</h4><p>Dvanáct aplikací: PET, scintigrafie, radiojód, gama nůž, brachyterapie, radiofarmaka, hlásič kouře, kontrola svarů, sterilizace, datování uhlíkem, atomová baterie na Marsu a pro srovnání rentgen. Ke každé izotop, záření, dávka a ochrana. Na konci stupnice dávek v mSv.</p><button class="go" type="button" data-go="vyuziti">Otevřít využití</button></div>
-        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="7" r="4" fill="#fbfbfa" stroke="#1d1d1f" stroke-width="2"/><path d="M15 11v9M15 20l-5 7M15 20l5 7M15 14l-6 4M15 14l6 4" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Příběh</h4><p>David Hahn, americký skaut, který si v 90. letech chtěl v zahradní kůlně postavit jaderný reaktor z hlásičů kouře, punčošek do lamp a starých hodin. Komiks o jedenácti panelech s fyzikou ke každému kroku.</p><button class="go" type="button" data-go="skaut">Otevřít příběh</button></div>
+        <div class="card2 here"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#ffe36e" stroke="#1d1d1f" stroke-width="2"/><path d="M15 9v7l4 3" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Úvod</h4><p>Právě jste tady: proč se jádra vůbec rozpadají, odkud se v přírodě vzaly radioaktivní izotopy a co se děje s látkou, která záření pohltí.</p></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="4" width="7" height="7" fill="#1d1d1f"/><rect x="11" y="11" width="7" height="7" fill="#1d1d1f"/><rect x="18" y="18" width="7" height="7" fill="#1d1d1f"/><rect x="4" y="11" width="7" height="7" fill="#ffc3b8"/><rect x="18" y="11" width="7" height="7" fill="#b9d0ff"/><rect x="11" y="18" width="7" height="7" fill="#b9d0ff"/></svg>Mapa 2D a Údolí 3D</h4><p>Mapa 2 824 atomových jader uspořádaných podle počtu protonů a neutronů. Stabilní jádra tvoří úzký pás, ve 3D „dno údolí“. Klikněte na libovolné jádro a uvidíte jeho rozpadovou řadu krok za krokem: druh záření, poločas a nové jádro.</p><button class="go" type="button" data-go="3d">Otevřít mapu</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="15" r="7" fill="#ffc3b8" stroke="#1d1d1f" stroke-width="2"/><circle cx="24" cy="8" r="3.5" fill="#2f9e44"/><path d="M17 12l4-3" stroke="#1d1d1f" stroke-width="2"/></svg>Přehled</h4><p>Animace druhů rozpadu (α, β⁻, β⁺, záchyt elektronu, γ, štěpení): co se děje v jádře, kam se jádro posune v mapě a co které záření zastaví. Poločas rozpadu se simulací 400 jader a škála poločasů od mikrosekund po miliardy let.</p><button class="go" type="button" data-go="prehled">Otevřít přehled</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#eef2fb" stroke="#1d1d1f" stroke-width="2"/><path d="M8 15h14M15 8v14" stroke="#e5483b" stroke-width="3"/></svg>Využití</h4><p>Dvanáct aplikací: PET, scintigrafie, radiojód, gama nůž, brachyterapie, radiofarmaka, hlásič kouře, kontrola svarů, sterilizace, datování uhlíkem, atomová baterie na Marsu a pro srovnání rentgen. U každé najdete izotop, druh záření, dávku a ochranu. Na konci stupnice dávek v mSv.</p><button class="go" type="button" data-go="vyuziti">Otevřít využití</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="7" r="4" fill="#fbfbfa" stroke="#1d1d1f" stroke-width="2"/><path d="M15 11v9M15 20l-5 7M15 20l5 7M15 14l-6 4M15 14l6 4" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Příběh</h4><p>David Hahn, americký skaut, který si v 90. letech chtěl v zahradní kůlně postavit jaderný reaktor z hlásičů kouře, punčošek do lamp a starých hodin. Komiks o jedenácti obrázcích, u každého s fyzikálním vysvětlením.</p><button class="go" type="button" data-go="skaut">Otevřít příběh</button></div>
       </div>
       <div class="s-bottom">
         <div class="s-left">
@@ -530,16 +530,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       </div>
       <div class="s-bottom">
         <div class="s-left">
-          <p class="s-caption">Jádro drží pohromadě <b>silná jaderná síla</b>. Je ze všech sil nejsilnější, ale působí jen na vzdálenost asi dvou průměrů nukleonu, takže každý nukleon drží jen své nejbližší sousedy. Protony se navíc <b>elektricky odpuzují</b>, a to na jakoukoli vzdálenost: každý proton odpuzuje všechny ostatní protony v jádře.</p>
-          <p class="s-caption">Lehká jádra proto mají protonů a neutronů zhruba stejně. Těžká potřebují neutronů víc, protože neutrony přidávají „lepidlo“ silné síly a nepřidávají odpuzování. Když je neutronů příliš, vyplatí se jednomu z nich změnit na proton (β⁻), při přebytku protonů naopak (β⁺). U nejtěžších jader už odpuzování převažuje a jádru se vyplatí zbavit se pevně svázaného kousku, částice α.</p>
-          <p class="s-caption">Rozpad nastane vždy, když mají produkty <b>dohromady menší hmotnost</b> než původní jádro. Rozdíl se uvolní jako energie podle E = mc². Kdy přesně se jedno jádro rozpadne, je náhoda, kterou řídí kvantová fyzika (u rozpadu α takzvaný tunelový jev). Proto umíme předpovědět jen pravděpodobnost, tedy poločas.</p>
+          <p class="s-caption">Jádro drží pohromadě <b>silná jaderná síla</b>. Je to nejsilnější ze známých sil, ale dosáhne jen asi na 2 fm, zhruba na průměr nukleonu. Každý nukleon proto drží jen své nejbližší sousedy. Protony se navíc <b>elektricky odpuzují</b>, a to na jakoukoli vzdálenost: každý proton odpuzuje všechny ostatní protony v jádře.</p>
+          <p class="s-caption">Protony a neutrony obsazují v jádře každé své energetické hladiny, podobně jako elektrony v obalu. Nejvýhodnější je proto, když jich je zhruba stejně: tak to vypadá u lehkých jader. Těžká jádra potřebují neutronů víc, protože neutrony přidávají „lepidlo“ silné síly, ale nepřidávají odpuzování. Když je neutronů příliš, vyplatí se jednomu z nich změnit na proton (β⁻), při přebytku protonů naopak (β⁺). U nejtěžších jader je odpuzování tak silné, že se jádru vyplatí zbavit se pevně svázaného kousku, částice α, nebo se rozštěpit.</p>
+          <p class="s-caption">Rozpad je možný jen tehdy, když mají produkty <b>dohromady menší hmotnost</b> než původní jádro. Rozdíl se uvolní jako energie podle E = mc². Tahle podmínka ale nestačí: některé možné rozpady trvají déle než stáří vesmíru. Kdy přesně se jedno jádro rozpadne, je náhoda, kterou řídí kvantová fyzika (u rozpadu α takzvaný tunelový jev). Proto umíme předpovědět jen pravděpodobnost, tedy poločas.</p>
         </div>
         <div class="fm">
           <div class="fm-row"><span class="it b">E</span><span>=</span><span>Δ<i>m</i></span><span>·</span><span><i>c</i>²</span></div>
           <div class="fm-row sub"><span>Δ<i>m</i> = <i>m</i>(²³⁸U) − <i>m</i>(²³⁴Th) − <i>m</i>(⁴He) ≈ 0,004&nbsp;58&nbsp;u</span></div>
           <div class="fm-row sub"><span class="b"><i>E</i></span><span>≈</span><span>0,004&nbsp;58 · 931,5&nbsp;MeV ≈</span><b class="res" style="font-weight:400">4,27 MeV</b></div>
           <dl class="fm-legend"><dt>E</dt><dd>uvolněná energie (pro rozpad α uranu-238)</dd><dt>Δm</dt><dd>úbytek hmotnosti v atomových jednotkách u</dd><dt>c</dt><dd>rychlost světla; 1 u · c² = 931,5 MeV</dd></dl>
-          <p class="fm-note">Úbytek je jen asi dvě tisíciny procenta hmotnosti jádra, ale na jeden atom je to milionkrát víc energie než při hoření.</p>
+          <p class="fm-note">Úbytek je jen asi dvě tisíciny procenta hmotnosti jádra, ale na jeden atom je to zhruba milionkrát víc energie, než uvolní jedna molekula při hoření.</p>
         </div>
       </div>
     </div>
@@ -555,8 +555,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       </div>
       <div class="s-bottom">
         <div class="s-left">
-          <p class="s-caption"><b>Velký třesk</b> vytvořil jen vodík, helium a trochu lithia. Těžší prvky až po železo vznikly <b>slučováním jader ve hvězdách</b>. Prvky těžší než železo vznikají hlavně pohlcováním neutronů: pomalu ve starých nafouklých hvězdách (obrech) a velmi rychle při výbuších supernov a srážkách neutronových hvězd. Jádra s přebytkem neutronů se pak řadou rozpadů β⁻ dostanou do údolí stability.</p>
-          <p class="s-caption">Z oblaku plynu a prachu s těmito prvky vznikla před 4,6 miliardy let Sluneční soustava a Země. Od té doby se radioaktivní jádra rozpadají a <b>dodnes zbyla jen ta s velmi dlouhým poločasem</b>: uran-238, uran-235, thorium-232, draslík-40. Krátce žijící přírodní izotopy jako radium, radon nebo polonium stále vznikají z rozpadu uranu a thoria. Uhlík-14 a tritium vyrábí kosmické záření v atmosféře.</p>
+          <p class="s-caption"><b>Velký třesk</b> vytvořil jen vodík, helium a trochu lithia. Těžší prvky až po železo vznikly <b>slučováním jader ve hvězdách</b>. Prvky těžší než železo vznikají hlavně pohlcováním neutronů: pomalu v nitru starých rudých obrů a velmi rychle při srážkách neutronových hvězd a možná i v některých supernovách. Jádra s přebytkem neutronů se pak řadou rozpadů β⁻ dostanou do údolí stability.</p>
+          <p class="s-caption">Z oblaku plynu a prachu s těmito prvky vznikla před 4,6 miliardy let Sluneční soustava a Země. Od té doby se radioaktivní jádra rozpadají a <b>dodnes zbyla jen ta s velmi dlouhým poločasem</b>, například uran-238, uran-235, thorium-232, draslík-40. Krátce žijící přírodní izotopy jako radium, radon nebo polonium stále vznikají z rozpadu uranu a thoria. Uhlík-14 a tritium vznikají v atmosféře působením kosmického záření.</p>
           <p class="s-caption">Izotopy pro medicínu a průmysl vyrábějí lidé: v <b>jaderných reaktorech</b> ozařováním neutrony nebo ze štěpení (kobalt-60, iridium-192, molybden-99 pro technecium, jód-131, lutecium-177, americium-241 z plutonia) a v <b>cyklotronech</b> ostřelováním protony (fluor-18 pro PET).</p>
         </div>
         <div class="fm">
@@ -580,9 +580,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       </div>
       <div class="s-bottom">
         <div class="s-left">
-          <p class="s-caption">Záření v látce předává svou energii <b>elektronům atomů</b>: vyrazí je z obalu (<b>ionizace</b>) nebo je vybudí na vyšší hladinu. Z neutrálního atomu tak vznikne kladný iont a volný elektron. Jedna ionizace stojí ve vzduchu v průměru asi 34 eV. Když částice předá všechnu energii, zastaví se: říkáme, že ji látka pohltila.</p>
+          <p class="s-caption">Záření v látce předává svou energii <b>elektronům atomů</b>: vyrazí je z obalu (<b>ionizace</b>) nebo je vybudí na vyšší hladinu. Z neutrálního atomu tak vznikne kladný iont a volný elektron. Na jednu ionizaci se ve vzduchu spotřebuje v průměru asi 34 eV (část energie jde i na vybuzení atomů). Když částice předá všechnu energii, zastaví se: říkáme, že ji látka pohltila.</p>
           <p class="s-caption" id="rTxt"></p>
-          <p class="s-caption"><b>Co se pak stane s atomy:</b> většina iontů a elektronů se během zlomku sekundy znovu spojí a energie se změní v nepatrné teplo. Rozbité chemické vazby ale mohou dát vzniknout novým molekulám: ve vodě vznikají velmi reaktivní radikály, v živé buňce se může poškodit DNA. Proto záření škodí. Látka se tím ale <b>radioaktivní nestává</b>, jádra atomů zůstanou stejná. Výjimkou jsou neutrony, které jádra pohlcují a mohou je změnit na radioaktivní.</p>
+          <p class="s-caption"><b>Co se pak stane s atomy:</b> většina iontů a elektronů se během zlomku sekundy znovu spojí a energie se změní v nepatrné teplo. Kde se ale rozbila chemická vazba, mohou vzniknout nové molekuly: ve vodě vznikají velmi reaktivní radikály, v živé buňce se může poškodit DNA. Proto záření škodí. Ozářením zářením α, β nebo γ běžných energií se ale látka <b>radioaktivní nestává</b>: jádra atomů zůstanou stejná. Výjimkou jsou neutrony, které jádra pohlcují a mohou je změnit na radioaktivní.</p>
         </div>
         <div class="fm" id="rFm"></div>
       </div>
@@ -902,7 +902,7 @@ function updateInfo(force){
     stp.max=1;stp.value=0;stp.disabled=true;stpOut.textContent='–';
     fm.innerHTML='<div class="fm-row sub" style="font-size:.8em;margin:0">Klikněte na jádro v mapě</div>'
       +'<p class="fm-text"><span class="c-b">β⁻</span>: neutron → proton, Z + 1, N − 1<br><span class="c-p">β⁺</span>: proton → neutron, Z − 1, N + 1<br><span class="c-a">α</span>: pryč 2 protony a 2 neutrony, Z − 2, N − 2</p>'
-      +'<p class="fm-note">Každý rozpad posune jádro o políčko nebo dvě směrem k černému pásu stabilních jader.</p>';
+      +'<p class="fm-note">Každý rozpad posune jádro o políčko nebo dvě. Řada jako celek míří k černému pásu stabilních jader.</p>';
     return;
   }
   const si=Math.min(Math.floor(state.s+1e-6),ch.n);
@@ -1161,8 +1161,8 @@ const TY={
   a:{name:'rozpad α',col:GREEN,from:'U-238',to:'Th-234',dN:-2,dZ:-2,shift:'posun v mapě: Z − 2, N − 2',
      gen:[PX_,sp('→'),pre('A − 4','Z − 2','<i>Y</i>'),sp('+'),pre('4','2','He','c-a')],
      ex:['→','+','<span class="c-a">α</span>'],
-     cap:'Z jádra vyletí <b>částice α</b>: dva protony a dva neutrony pevně spojené, tedy jádro helia. Jádro přijde o 4 nukleony a stane se z něj prvek o dvě místa dál vlevo v periodické tabulce. Typické je to pro těžká jádra, jako jsou uran, radium nebo polonium.',
-     pen:'Částice α je těžká a pomalá. <b>Zastaví ji list papíru</b> nebo pokožka. Nebezpečná je hlavně uvnitř těla, když látku vdechneme nebo sníme.',
+     cap:'Z jádra vyletí <b>částice α</b>: dva protony a dva neutrony pevně spojené, tedy jádro helia. Jádro přijde o 4 nukleony a stane se z něj prvek o dvě místa vlevo v periodické tabulce. Typické je to pro těžká jádra, jako jsou uran, radium nebo polonium.',
+     pen:'Částice α je těžká a ve srovnání s elektrony pomalá. <b>Zastaví ji list papíru</b> nebo pokožka. Nebezpečná je hlavně uvnitř těla, když látku vdechneme nebo sníme.',
      what:'Jádro vyšle částici α. Počet protonů klesne o 2, počet neutronů také o 2, nukleonové číslo o 4.',
      leg:[['α','částice α, jádro helia ⁴₂He']]},
   b:{name:'rozpad β⁻',col:BLUE,from:'C-14',to:'N-14',dN:-1,dZ:1,shift:'posun v mapě: Z + 1, N − 1',
@@ -1196,7 +1196,7 @@ const TY={
   f:{name:'samovolné štěpení',col:GRAY,from:'Cf-252',to:null,shift:'Z i N klesnou zhruba na polovinu',
      gen:[PX_,sp('→'),'<span><i>Y</i><sub>1</sub></span>',sp('+'),'<span><i>Y</i><sub>2</sub></span>',sp('+'),sp('2 až 4'),pre('1','0','n')],
      ex:null,
-     cap:'Velmi těžké jádro se může samo <b>rozdělit na dvě menší jádra</b> a uvolnit přitom 2 až 4 neutrony a velkou energii. Samovolně se to děje vzácně, například u kalifornia-252 jen ve 3 % rozpadů. Častější je štěpení, které vyvolá zásah neutronem: na něm běží jaderné elektrárny.',
+     cap:'Velmi těžké jádro se může samo <b>rozdělit na dvě menší jádra</b> a uvolnit přitom 2 až 4 neutrony a velkou energii. Samovolně se to děje vzácně, například u kalifornia-252 jen ve 3 % rozpadů. Mnohem důležitější je štěpení vyvolané zásahem neutronu: na něm běží jaderné elektrárny.',
      pen:'Úlomky jader se zastaví hned. Neutrony projdou papírem, hliníkem i olovem, <b>zpomalí a pohltí je až voda nebo beton</b>.',
      what:'Jádro se rozdělí na dvě menší. Součet nukleonů i protonů se zachová.',
      leg:[['Y₁, Y₂','dvě menší jádra (úlomky)'],['n','neutron']]}
@@ -1617,7 +1617,7 @@ const APPS=[
   rad:'β⁻ (léčí) a γ (dá se změřit zvenku)',act:'při zvýšené funkci obvykle 200 až 800 MBq, u nádorů až několik GBq',
   dose:'štítná žláza dostane stovky Gy, zbytek těla jen malou část',
   shield:'kapsle v olověném kontejneru; po vysoké aktivitě několik dní na izolovaném pokoji, moč odtéká do dozívacích nádrží',
-  fact:'Po haváriích v Černobylu a Fukušimě se rozdávaly tablety s obyčejným jódem: nasytí štítnou žlázu, takže radioaktivní jód už nepřijme.',
+  fact:'Po haváriích v Černobylu a Fukušimě se rozdávaly tablety jodidu draselného s obyčejným, neradioaktivním jódem: nasytí štítnou žlázu, takže radioaktivní jód už nepřijme.',
   cap:'Pacient spolkne kapsli s jódem-131. Štítná žláza bere jód z krve a radioaktivní od obyčejného nerozliší, takže se jód nahromadí <b>skoro jen v ní</b>. Elektrony β⁻ doletí jen asi na milimetr až dva a ničí žlázu zevnitř, okolní tkáň zůstane téměř bez poškození.',
   why:'Proč jód-131: tělo ho samo dopraví na správné místo, β zničí tkáň zblízka a γ dovolí změřit, kam se jód dostal.'},
  {id:'knife',name:'Gama nůž',iso:'Co-60',
@@ -1656,7 +1656,7 @@ const APPS=[
   cap:'Za svar se přiloží film nebo digitální detektor a ze druhé strany se na chvíli vysune zdroj γ. Kde je ve svaru bublina nebo trhlina, projde víc záření a <b>na snímku je tmavší skvrna</b>. Stejně se kontrolují potrubí, tlakové nádoby i mosty.',
   why:'Proč iridium-192: přenosný zdroj bez elektřiny, jehož γ projdou ocelí běžných svarů, a jde dobře stínit.'},
  {id:'steril',name:'Sterilizace zdravotnického materiálu',iso:'Co-60',
-  rad:'γ',act:'velká ozařovna až statisíce TBq',
+  rad:'γ',act:'velká ozařovna desítky až stovky tisíc TBq',
   dose:'zboží dostane asi 25 kGy (kilogray)',
   shield:'silné betonové zdi; mimo provoz se zdroje obvykle spustí do hlubokého bazénu s vodou',
   fact:'Ozářené zboží radioaktivní není: γ z kobaltu nemá dost energie, aby změnila jádra. Takto se sterilizuje přes 40 % jednorázových zdravotnických pomůcek.',
@@ -1667,7 +1667,7 @@ const APPS=[
   dose:'nic se neozařuje: měří se jen záření vzorku, nebo se atomy C-14 přímo spočítají',
   shield:'netřeba',
   fact:'Metodu vymyslel Willard Libby, dostal za ni Nobelovu cenu za chemii 1960. Funguje asi do 50 000 let, pak už zbude C-14 příliš málo.',
-  cap:'Kosmické záření v atmosféře mění dusík-14 na uhlík-14. Rostliny ho přijímají s CO₂ a zvířata s potravou, takže živé tělo má stálý podíl C-14. <b>Po smrti příjem skončí</b> a C-14 se rozpadá. Z toho, kolik ho zbývá, se spočítá stáří.',
+  cap:'Neutrony z kosmického záření mění v atmosféře dusík-14 na uhlík-14. Rostliny ho přijímají s CO₂ a zvířata s potravou, takže živé tělo má stálý podíl C-14. <b>Po smrti příjem skončí</b> a C-14 se rozpadá. Z toho, kolik ho zbývá, se spočítá stáří.',
   why:'Proč uhlík-14: má ho každý živý organismus a poločas 5 700 let se hodí na stáří od stovek do desítek tisíc let.'},
  {id:'rtg',name:'Atomová baterie na Marsu',iso:'Pu-238',
   rad:'α, skoro všechna energie se změní v teplo',act:'4,8 kg oxidu plutonia, na začátku asi 2 000 W tepla',
@@ -1689,7 +1689,7 @@ const APP={};APPS.forEach(a=>APP[a.id]=a);
 const TXT={
  pet:{rs:'β⁺, pozitron hned zanikne a vzniknou 2 fotony γ (511 keV)',
   cap:'Pacientovi se do žíly vstříkne <b>fluorodeoxyglukóza</b> (FDG): cukr, ve kterém je jeden atom nahrazen radioaktivním fluorem-18. Buňky, které spotřebují hodně cukru, si ho vezmou nejvíc. Takové jsou hlavně nádorové buňky, ale také mozek, srdce nebo místa se zánětem, proto lékař snímek vždy čte s ohledem na to, kde se cukr hromadí běžně.',
-  radText:'Fluor-18 se rozpadá <b>rozpadem β⁺</b>: proton v jádře se změní na neutron a jádro vyšle pozitron, kladně nabitou antičástici elektronu. Pozitron v těle uletí jen asi milimetr, narazí na obyčejný elektron a oba zaniknou (anihilace). Jejich hmotnost se změní na <b>dva fotony záření γ</b>, každý s energií 511 keV, které letí přesně opačnými směry. Přístroj tedy měří záření γ, ne samotné pozitrony.',
+  radText:'Fluor-18 se rozpadá <b>rozpadem β⁺</b>: proton v jádře se změní na neutron a jádro vyšle pozitron, kladně nabitou antičástici elektronu. Pozitron v těle uletí jen asi milimetr, narazí na obyčejný elektron a oba zaniknou (anihilace). Jejich hmotnost se přemění na energii <b>dvou fotonů záření γ</b>, každý s energií 511 keV, které letí téměř přesně opačnými směry. Přístroj tedy měří záření γ, ne samotné pozitrony.',
   proc:'Pacient přijde nalačno, po injekci asi hodinu odpočívá, aby se cukr rozvedl do těla, a pak 15 až 30 minut leží v přístroji. Prstenec detektorů zaznamenává jen dvojice fotonů, které dorazí ve stejném okamžiku. Každá dvojice určí přímku, na které rozpad proběhl, a počítač z milionů přímek složí trojrozměrný obraz. Dnes se PET skoro vždy spojuje s CT, které ukáže stavbu těla.'},
  scint:{rs:'γ (140 keV), skoro žádné částice',
   cap:'Technecium-99m se naváže na <b>fosfonát</b>, látku, která se ukládá do kosti. Nejvíc se jí uloží tam, kde kost právě roste nebo se opravuje: u zlomeniny, zánětu nebo nádorového ložiska. Gama kamera pak ukáže, kde je v kostře aktivita zvýšená.',
@@ -1697,7 +1697,7 @@ const TXT={
   proc:'Látka se vstříkne do žíly. Pak se 2 až 4 hodiny čeká a pacient má hodně pít, aby se nenavázaná látka vyloučila močí. Samotné snímání trvá asi půl hodiny. Kamera má olověný kolimátor s tisíci kanálky, který propustí jen fotony letící kolmo, takže obraz je ostrý.'},
  thyr:{rs:'β⁻ (léčí) a γ (364 keV, dá se změřit)',
   cap:'Štítná žláza potřebuje jód na výrobu hormonů a bere si ho z krve. Radioaktivní jód-131 od obyčejného nerozliší, takže se v ní <b>nahromadí</b>. Takto se léčí zvýšená funkce štítné žlázy a po operaci rakoviny štítné žlázy se jím zničí zbytky tkáně a metastázy.',
-  radText:'Jód-131 se rozpadá <b>rozpadem β⁻</b>: neutron v jádře se změní na proton a jádro vyšle rychlý elektron. Elektrony předají energii tkáni na vzdálenost jen asi 1 až 2 mm, takže ničí buňky žlázy zevnitř. Nově vzniklé jádro xenonu navíc vyzáří <b>foton γ</b> (hlavně 364 keV), který projde tělem ven. Díky němu se dá změřit, kam se jód dostal, ale kvůli němu musí pacient chvíli omezit kontakt s ostatními.',
+  radText:'Jód-131 se rozpadá <b>rozpadem β⁻</b>: neutron v jádře se změní na proton a jádro vyšle rychlý elektron. Elektrony předají energii tkáni na vzdálenost nejvýš asi 2 mm, takže ničí buňky žlázy zevnitř. Nově vzniklé jádro xenonu navíc vyzáří <b>foton γ</b> (hlavně 364 keV), který projde tělem ven. Díky němu se dá změřit, kam se jód dostal, ale kvůli němu musí pacient chvíli omezit kontakt s ostatními.',
   proc:'Pacient spolkne kapsli nebo roztok. Při menších aktivitách jde domů a několik dní dodržuje pravidla: spí sám a drží odstup od dětí a těhotných. Po vysoké aktivitě u nádorů zůstane několik dní na izolovaném pokoji se stíněnými stěnami, dokud aktivita v těle neklesne pod limit. Účinek na zvýšenou funkci žlázy se projeví za několik týdnů až měsíců.'},
  knife:{rs:'γ (1,17 a 1,33 MeV)',
   cap:'Gama nůž je přístroj na ozařování malých ložisek v mozku: nádorů, metastáz, cévních vad nebo nervu u silných bolestí obličeje. Hlava pacienta je přesně zaměřená a <b>192 svazků záření se protne v jednom bodě</b> s přesností pod milimetr.',
@@ -1705,11 +1705,11 @@ const TXT={
   proc:'Ošetření je jednorázové a bez řezu. Pacient leží s hlavou v přesně nastaveném rámu nebo masce a ozařování trvá desítky minut až hodiny podle velikosti ložiska. Každý svazek sám mozek téměř nepoškodí, ale tam, kde se všechny protnou, je dávka velmi vysoká. Pacient často odchází domů týž nebo druhý den.'},
  brachy:{rs:'γ (0,3 až 0,6 MeV)',
   cap:'Brachyterapie znamená <b>ozařování zblízka</b>. Místo aby záření přicházelo zvenku přes zdravou tkáň, vloží se zdroj přímo do nádoru nebo těsně k němu. Používá se hlavně u nádorů děložního čípku, prostaty, prsu nebo jícnu, často spolu s ozařováním zvenku.',
-  radText:'Iridium-192 se rozpadá většinou <b>rozpadem β⁻</b>, menší část záchytem elektronu. Elektrony β zůstanou v kovovém obalu zdroje. Léčí <b>záření γ</b>, které vznikající jádra vyzáří, s energiemi asi 0,3 až 0,6 MeV. Dávka klesá zhruba se čtvercem vzdálenosti: 2 cm od zdroje je asi čtyřikrát menší než 1 cm od něj, a proto okolní orgány dostanou málo.',
+  radText:'Iridium-192 se rozpadá většinou <b>rozpadem β⁻</b>, menší část záchytem elektronu. Elektrony β zůstanou v kovovém obalu zdroje. Léčí <b>záření γ</b>, které vyzáří nově vzniklá jádra, s energiemi asi 0,3 až 0,6 MeV. Dávka klesá zhruba se čtvercem vzdálenosti: 2 cm od zdroje je asi čtyřikrát menší než 1 cm od něj, a proto okolní orgány dostanou málo.',
   proc:'Do nádoru se zavedou tenké trubičky (aplikátory). Personál odejde z místnosti a přístroj (afterloader) na ocelovém drátku vysune zdroj do trubiček. Podle plánu z počítače ho zastaví na desítkách míst vždy na přesně spočítané sekundy. Po několika minutách se zdroj vrátí do trezoru a pacient radioaktivní není. Sezení se několikrát opakují.'},
  target:{rs:'β⁻ a slabé γ; radium-223 α',
   cap:'Radiofarmakum je lék ze dvou částí: z molekuly, která najde cíl, a z radioaktivního atomu, který ho zničí. U pokročilé rakoviny prostaty se používá molekula, která se váže na bílkovinu <b>PSMA</b> na povrchu nádorových buněk. Lék tak najde ložiska po celém těle, i ta, která na snímku nejsou vidět.',
-  radText:'Lutecium-177 se rozpadá <b>rozpadem β⁻</b>: vysílá elektrony, které v tkáni uletí méně než 2 mm, takže zasáhnou hlavně buňky, na kterých lék sedí, a jejich nejbližší okolí. Při rozpadu vznikají i slabé <b>fotony γ</b>, kterými se dá vyfotit, kam se lék dostal. Radium-223 vysílá <b>částice α</b>, které doletí jen na desetinu milimetru, ale tkáň ničí mnohem silněji.',
+  radText:'Lutecium-177 se rozpadá <b>rozpadem β⁻</b>: vysílá elektrony, které v tkáni uletí méně než 2 mm, takže zasáhnou hlavně buňky, na které se lék navázal, a jejich nejbližší okolí. Při rozpadu vznikají i slabé <b>fotony γ</b>, kterými se dá vyfotit, kam se lék dostal. Radium-223 vysílá <b>částice α</b>, které doletí jen na desetinu milimetru, ale tkáň ničí mnohem silněji.',
   proc:'Lék se podá do žíly, celé podání trvá asi půl hodiny. Pacient pak buď zůstane den v nemocnici, nebo jde domů s pravidly o odstupu od ostatních. Cykly se opakují po 6 týdnech, obvykle čtyřikrát až šestkrát.'},
  smoke:{rs:'α (a slabé γ)',
   radText:'Americium-241 se rozpadá <b>rozpadem α</b>: z jádra vyletí částice α, tedy jádro helia (2 protony a 2 neutrony). Ve vzduchu doletí jen asi 4 cm a cestou z molekul vzduchu vyráží elektrony, tedy vzduch ionizuje. Slabé záření γ, které americium vysílá také, pro funkci hlásiče nehraje roli.'},
@@ -1720,7 +1720,7 @@ const TXT={
  c14:{rs:'β⁻ (slabé)',
   radText:'Uhlík-14 se rozpadá slabým <b>rozpadem β⁻</b> na dusík-14: z jádra vyletí elektron s malou energií, který zastaví i tenká vrstva plastu. Proto se v laboratoři vzorek měří velmi citlivými přístroji, nebo se atomy C-14 rovnou spočítají v hmotnostním spektrometru.'},
  rtg:{rs:'α, energie se mění v teplo',
-  radText:'Plutonium-238 se rozpadá <b>rozpadem α</b>. Částice α předají skoro celou energii okolním atomům paliva hned po vzniku a palivo se tím zahřívá na stovky stupňů. Záření, které by mohlo ven, je slabé, takže stačí lehké stínění.'},
+  radText:'Plutonium-238 se rozpadá <b>rozpadem α</b>. Částice α odevzdají téměř celou energii hned v palivu, které se tím zahřívá na stovky stupňů. Ven pronikne jen slabé záření γ a trochu neutronů, takže stačí lehké stínění.'},
  xray:{rs:'rentgenové záření (fotony) z rentgenky',
   cap:'Pozor na záměnu: <b>rentgen ani CT nepoužívají radioaktivní látku</b>. Rentgenové záření vyrábí <b>rentgenka</b>: vakuová trubice se žhavenou katodou a kovovou anodou, obvykle z wolframu. Rozžhavená katoda uvolňuje elektrony a vysoké napětí 50 až 150 kV je urychlí proti anodě.',
   radText:'Na anodě vzniká záření dvěma způsoby. <b>Brzdné záření</b>: elektron se u jádra atomu wolframu prudce zabrzdí a vyzáří foton. Fotony mají všechny energie od nuly až po maximum dané napětím, při 100 kV nejvýš 100 keV. <b>Charakteristické záření</b>: elektron vyrazí elektron z vnitřní slupky atomu wolframu, na uvolněné místo přeskočí elektron z vyšší slupky a vyzáří foton přesně dané energie. Jen asi 1 % energie elektronů se změní v záření, zbytek je teplo, proto se anoda otáčí a chladí. Rentgenové záření i γ jsou fotony. Liší se původem: γ vzniká v jádře, rentgenové záření v obalu atomu a při brzdění elektronů.',
@@ -1959,8 +1959,8 @@ const S_=t=>'<span>'+t+'</span>';
 const P_=(A,Z,s,cls)=>'<span class="nuc'+(cls?' '+cls:'')+'"><span class="pre"><span>'+A+'</span><span>'+Z+'</span></span>'+s+'</span>';
 const PANELS=[
  {title:'Chemik v pokojíčku',meta:'Michigan, USA',
-  cap:'<p class="s-caption">David Hahn dostal jako kluk od nevlastního dědečka <b>Zlatou knihu chemických pokusů</b>. Míchal chemikálie, vyráběl ohňostroje a jednou se přiotravil chloroformem tak, že byl přes hodinu v bezvědomí. Otec doufal, že ho zaměstnají skauti.</p><p class="s-caption">David si usmyslel, že sesbírá vzorek <b>každého prvku z periodické tabulky</b>, i těch radioaktivních.</p>',
-  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Které prvky jsou radioaktivní?</b></p><p class="fm-text">Všechny od polonia (Z = 84) dál nemají žádný stabilní izotop. K nim patří ještě technecium (Z = 43) a promethium (Z = 61). Bismut (Z = 83) je radioaktivní jen nepatrně, s poločasem asi 10¹⁹ let.</p><p class="fm-note">Na mapě jader v záložce Údolí 3D jsou to všechny sloupky vpravo nahoře nad olovem.</p>',
+  cap:'<p class="s-caption">David Hahn dostal jako kluk od nevlastního dědečka <b>Zlatou knihu chemických pokusů</b>. Míchal chemikálie, vyráběl ohňostroje a jednou se přiotravil chloroformem tak, že byl přes hodinu v bezvědomí. Otec doufal, že ho zabaví skauti.</p><p class="s-caption">David si usmyslel, že sesbírá vzorek <b>každého prvku z periodické tabulky</b>, i těch radioaktivních.</p>',
+  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Které prvky nemají stabilní izotop?</b></p><p class="fm-text">Všechny od polonia (Z = 84) dál nemají žádný stabilní izotop. K nim patří ještě technecium (Z = 43) a promethium (Z = 61). Bismut (Z = 83) je radioaktivní jen nepatrně, s poločasem asi 10¹⁹ let.</p><p class="fm-note">Na mapě jader v záložce Údolí 3D jsou to všechny sloupky vpravo nahoře nad olovem.</p>',
   draw(c,t){
     wrect(c,120,70,540,250,'#ffffff',3);txt(c,'periodická tabulka',330,52,19,SOFT);
     const rows=[[0,17],[0,1,12,13,14,15,16,17]];for(let r=0;r<7;r++)for(let k=0;k<18;k++){if(r===0&&k>0&&k<17)continue;if((r===1||r===2)&&k>1&&k<12)continue;const x=134+k*22.4,y=84+r*23;c.strokeStyle='#b8bfcc';c.lineWidth=1.2;c.strokeRect(x,y,19,19);if(hash(r*18+k)<0.35){c.fillStyle=r>=5&&k>=13||r===6?'#c9ecc4':'#b9d0ff';c.fillRect(x+1,y+1,17,17);}}
@@ -1972,7 +1972,7 @@ const PANELS=[
     for(let k=0;k<6;k++){const a=k*TAU/6+t;c.strokeStyle=RED;c.lineWidth=2;c.beginPath();c.moveTo(880+Math.cos(a)*16,450+Math.sin(a)*16);c.lineTo(880+Math.cos(a)*26,450+Math.sin(a)*26);c.stroke();}
   }},
  {title:'Odborka Atomová energie',meta:'skauti',
-  cap:'<p class="s-caption">U skautů si David vybral jednu z nejtěžších odborek: <b>Atomová energie</b>. Jedním z úkolů bylo postavit si <b>Geigerův počítač</b>. Odznak získal, ale u něj neskončil.</p><p class="s-caption">S počítačem začal hledat, co všechno v obchodech a domácnostech je radioaktivní.</p>',
+  cap:'<p class="s-caption">U skautů si David vybral jednu z nejtěžších odborek: <b>Atomová energie</b>. Odznak získal, ale u něj neskončil: pořídil si <b>Geigerův počítač</b>.</p><p class="s-caption">S počítačem začal hledat, co všechno v obchodech a domácnostech je radioaktivní.</p>',
   fm:()=>'<p class="fm-text" style="margin-top:0"><b>Jak funguje Geigerův počítač</b></p><p class="fm-text">V trubici je plyn a mezi drátkem a stěnou vysoké napětí. Částice záření vyrazí z atomu plynu elektron, ten se v poli urychlí a vyrazí další: vznikne lavina a přístroj <b>cvakne</b>.</p><p class="fm-text">Počet cvaknutí za sekundu roste s počtem rozpadů v okolí. Aktivita se měří v becquerelech: 1 Bq = 1 rozpad za sekundu.</p>',
   draw(c,t){
     stick(c,300,600,3.2,{hat:'scout',ra:[24,-34]});
@@ -1983,7 +1983,7 @@ const PANELS=[
     if(Math.sin(t*9)>0.3)txt(c,'cvak!',830,440,24,RED);txt(c,'Geigerův počítač',660,570,20);
   }},
  {title:'Zdroj č. 1: hlásiče kouře',meta:'americium-241',
-  cap:'<p class="s-caption">David věděl, že v hlásičích kouře je malý zdroj <b>americia-241</b>. Psal firmám, že vyřazené hlásiče potřebuje na školní projekt, a nakonec jich získal stovky.</p><p class="s-caption">Jeden hlásič obsahuje jen nepatrné množství americia. I stovky hlásičů dohromady daly jen slabý zdroj.</p>',
+  cap:'<p class="s-caption">David věděl, že v hlásičích kouře je malý zdroj <b>americia-241</b>. Psal firmám, že vyřazené hlásiče potřebuje na školní projekt, a nakonec jich získal asi stovku.</p><p class="s-caption">Jeden hlásič obsahuje jen nepatrné množství americia. I stovka hlásičů dohromady dala jen slabý zdroj.</p>',
   fm:()=>eq([N('Am-241'),S_('→'),N('Np-237'),S_('+'),'<span class="c-a">α</span>'])+'<div class="fm-row sub"><span>poločas</span><i>T</i><span>=</span><b class="res" style="font-weight:400">'+hlText(info('Am-241').hl)+'</b></div><p class="fm-text">Hlásič mívá 37 kBq nebo méně. Gram americia má aktivitu asi 127 GBq. Na jeden gram by bylo potřeba</p><div class="fm-row sub"><span>127 GBq / 37 kBq ≈</span><b class="res" style="font-weight:400">3,4 milionu hlásičů</b></div>',
   draw(c,t){
     for(let k=0;k<26;k++){const x=520+(k%7)*62+(Math.floor(k/7)%2)*31,y=560-Math.floor(k/7)*34;c.beginPath();c.ellipse(x,y,30,13,0,0,TAU);c.fillStyle='#ffffff';c.fill();c.strokeStyle=INK;c.lineWidth=1.8;c.stroke();c.beginPath();c.ellipse(x,y-3,10,4,0,0,TAU);c.stroke();}
@@ -1996,7 +1996,7 @@ const PANELS=[
   }},
  {title:'Zdroj č. 2: punčošky do lamp',meta:'thorium-232',
   cap:'<p class="s-caption">Starší punčošky do plynových lamp na kempování obsahovaly <b>oxid thoria</b>, který v plameni jasně září. David jich koupil tisíce a pájecí lampou je spálil na popel, ve kterém se thorium nahromadilo.</p><p class="s-caption">Dnešní punčošky se většinou vyrábějí bez thoria.</p>',
-  fm:()=>eq([N('Th-232'),S_('→'),N('Ra-228'),S_('+'),'<span class="c-a">α</span>'])+'<div class="fm-row sub"><span>poločas</span><i>T</i><span>=</span><b class="res" style="font-weight:400">'+hlText(info('Th-232').hl)+'</b></div><p class="fm-text">Thorium-232 samo štěpitelné není. Ale když pohltí neutron, může se postupně změnit na uran-233, který štěpitelný je. Právě o to se David pokoušel.</p>',
+  fm:()=>eq([N('Th-232'),S_('→'),N('Ra-228'),S_('+'),'<span class="c-a">α</span>'])+'<div class="fm-row sub"><span>poločas</span><i>T</i><span>=</span><b class="res" style="font-weight:400">'+hlText(info('Th-232').hl)+'</b></div><p class="fm-text">Thorium-232 se pomalými neutrony neštěpí. Ale když pohltí neutron, může se postupně změnit na uran-233, který se štěpí snadno. Právě o to se David pokoušel.</p>',
   draw(c,t){
     [[200,330],[340,330],[480,330]].forEach((p,k)=>{wrect(c,p[0]-30,p[1]+60,p[0]+30,p[1]+80,STEEL,k);c.beginPath();c.ellipse(p[0],p[1]+10,38,52,0,0,TAU);c.fillStyle='#eef2fb';c.fill();c.strokeStyle=INK;c.lineWidth=2.2;c.stroke();
       c.beginPath();c.ellipse(p[0],p[1]+12,16,22,0,0,TAU);c.fillStyle=YEL;c.globalAlpha=0.6+0.3*Math.sin(t*6+k);c.fill();c.globalAlpha=1;c.stroke();wrect(c,p[0]-30,p[1]-52,p[0]+30,p[1]-40,STEEL,k+3);});
@@ -2020,19 +2020,19 @@ const PANELS=[
     badge(c,92,100,'Ra-226',36);badge(c,240,100,'H-3',30);
   }},
  {title:'Kůlna za domem',meta:'1994, Commerce Township, Michigan',
-  cap:'<p class="s-caption">V zahradní kůlně u maminky postavil David jednoduchý <b>zdroj neutronů</b> a kolem něj skládal thorium a uran do vyvrtaného olověného bloku. Chtěl si postavit <b>množivý reaktor</b>.</p><p class="s-caption">Reaktor nikdy nefungoval, ale v kůlně bylo podle odhadů víc než tisíckrát silnější záření než přírodní pozadí. Když mu počítač cvakal už pět domů daleko, dostal strach a začal vše rozebírat.</p>',
-  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Co chtěl udělat</b>: z thoria vyrobit štěpitelný uran-233.</p><div class="eqs">'
+  cap:'<p class="s-caption">V zahradní kůlně u maminky postavil David jednoduchý <b>zdroj neutronů</b> a kolem něj skládal thorium a uran do vyvrtaného olověného bloku. Chtěl si postavit <b>množivý reaktor</b>.</p><p class="s-caption">Reaktor nikdy nefungoval, ale věci v kůlně byly silně zamořené: přístroj přiložený k nim ukazoval až tisíckrát víc než přírodní pozadí. Když podle svých slov naměřil záření už pět domů daleko, dostal strach a začal vše rozebírat.</p>',
+  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Co chtěl udělat</b>: z thoria vyrobit štěpný uran-233.</p><div class="eqs">'
     +eq([P_('1','0','n'),S_('+'),N('Th-232'),S_('→'),N('Th-233')])
     +eq([N('Th-233'),S_('→'),N('Pa-233'),S_('+'),'<span class="c-b">e⁻</span>',S_('('+hlText(info('Th-233').hl)+')')])
     +eq([N('Pa-233'),S_('→'),N('U-233'),S_('+'),'<span class="c-b">e⁻</span>',S_('('+hlText(info('Pa-233').hl)+')')])+'</div>'
-    +'<p class="fm-text">Zdroje neutronů obecně využívají částice α, které z lehkých jader (například beryllia) vyrážejí neutrony. Tak objevil neutron James Chadwick v roce 1932. Davidův zdroj ale dával jen nepatrný zlomek neutronů, které jsou v reaktoru.</p>',
+    +'<p class="fm-text">Jednoduché zdroje neutronů využívají částice α, které z lehkých jader (například beryllia) vyrážejí neutrony. Tak objevil neutron James Chadwick v roce 1932. Davidův zdroj ale dával jen nepatrný zlomek neutronů, které jsou v reaktoru.</p>',
   draw(c,t){
     shed(c,260,260,300,260);wrect(c,360,400,460,470,LEAD,5,2.6);txt(c,'olověný blok',410,505,19,INK);
     for(let k=0;k<6;k++){const a=-Math.PI/2+(k-2.5)*0.45;gwave(c,410+Math.cos(a)*40,410+Math.sin(a)*40,410+Math.cos(a)*(140+20*Math.sin(t+k)),410+Math.sin(a)*(140+20*Math.sin(t+k)),t+k,GRAY,0.7,3);}
     [620,730,840,950].forEach((x,k)=>house(c,x-30,460,1.3,k+20));
-    arrow(c,560,560,980,560,INK,2,0);txt(c,'počítač cvaká i pět domů daleko',780,600,20);
+    arrow(c,560,560,980,560,INK,2,0);txt(c,'„cvaká to i pět domů daleko!“',780,600,20);
     stick(c,130,600,2.4,{la:[-22,-40],ra:[18,-46]});bubble(c,20,330,330,56,'„Moc radioaktivity na jednom místě.“',110,430);
-    txt(c,'víc než 1 000× přírodní pozadí',410,104,21,RED);
+    txt(c,'u zamořených věcí až 1 000× pozadí',410,104,21,RED);
   }},
  {title:'Policejní kontrola',meta:'31. srpna 1994',
   cap:'<p class="s-caption">Policie zastavila Davida kvůli něčemu úplně jinému. V kufru auta našla krabičky zabalené ve fólii se šedým práškem, punčošky do lamp, hodinový ciferník, rudy a nářadí. David sám řekl, že je to <b>radioaktivní</b>.</p><p class="s-caption">Policie se bála, že jde o atomovou bombu, a zavolala federální úřady: FBI a jaderný dozor NRC. Než dorazili, maminka ze strachu většinu věcí z kůlny vyhodila do běžného odpadu.</p>',
@@ -2047,7 +2047,7 @@ const PANELS=[
   }},
  {title:'Úklid jako po havárii',meta:'26.–28. června 1995',
   cap:'<p class="s-caption">Pozemek byl zařazen do programu <b>Superfund</b> pro nejhorší ekologické zátěže. Pracovníci agentury EPA v ochranných oblecích kůlnu rozebrali a vše uložili do sudů. Ty skončily na skládce radioaktivního odpadu v Utahu.</p><p class="s-caption">Úklid stál přes 60 000 dolarů. Podle EPA mohlo být v ohrožení až 40 000 obyvatel okolí.</p>',
-  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Proč se to muselo odvézt</b></p><div class="fm-row sub"><span>radium:</span><i>T</i><span>=</span><span>'+hlText(info('Ra-226').hl)+'</span></div><p class="fm-text">Po deseti poločasech zbude asi tisícina:</p><div class="fm-row sub"><span>10 · '+hlText(info('Ra-226').hl).replace(' let','')+' let ≈</span><b class="res" style="font-weight:400">16 000 let</b></div><p class="fm-text">Thorium-232 a americium-241 by v kůlně „vydržely“ ještě mnohem déle. Takovou zátěž nejde nechat na zahradě.</p>',
+  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Proč se to muselo odvézt</b></p><div class="fm-row sub"><span>radium:</span><i>T</i><span>=</span><span>'+hlText(info('Ra-226').hl)+'</span></div><p class="fm-text">Po deseti poločasech zbude asi tisícina:</p><div class="fm-row sub"><span>10 · '+hlText(info('Ra-226').hl).replace(' let','')+' let ≈</span><b class="res" style="font-weight:400">16 000 let</b></div><p class="fm-text">Americium-241 by v kůlně „vydrželo“ tisíce let, thorium-232 miliardy let. Takovou zátěž nejde nechat na zahradě.</p>',
   draw(c,t){
     for(let k=0;k<4;k++){const x=420+k*80;wrect(c,x,430,x+60,540,'#ffe36e',k+3,2.4);trefoil(c,x+30,485,18);}
     stick(c,250,600,2.6,{suit:true,ra:[24,-30]});stick(c,820,600,2.6,{suit:true,la:[-26,-34]});
@@ -2058,7 +2058,7 @@ const PANELS=[
   }},
  {title:'Kolik toho doopravdy bylo?',meta:'co se dá ověřit a co ne',
   cap:'<p class="s-caption">Úřady našly v kůlně předměty kontaminované americiem a thoriem. Údaj <b>„až tisíckrát víc než pozadí“</b> popisuje měření přístrojem přiloženým těsně ke kontaminovaným věcem. Neznamená, že tolik zářila celá kůlna nebo okolí.</p><p class="s-caption">Tvrzení, že počítač cvakal <b>„pět domů daleko“</b>, pochází jen od Davida a nikdo ho nezměřil. Fyzika ukazuje, že je nepravděpodobné: záření z malých zdrojů rychle slábne se vzdáleností. Hlavním nebezpečím nebylo záření na dálku, ale <b>prach s α zářiči</b>, který se mohl dostat do těla.</p>',
-  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Hrubý odhad podle zákona 1/r²</b></p><div class="fm-row"><span class="it b">N</span><span>=</span><span><i>N</i><sub>1</sub></span><span>·</span><span>(<span class="frac"><span class="num"><i>r</i><sub>1</sub></span><span class="den"><i>r</i></span></span>)²</span></div><div class="fm-row sub"><span>1 000 × pozadí · (1 cm / 60 m)² ≈</span><b class="res" style="font-weight:400">0,0003 × pozadí</b></div><p class="fm-text">Předmět, který u povrchu dává tisíckrát víc než pozadí, by už 30 cm od sebe splynul s pozadím. I sto takových předmětů by na vzdálenost pěti domů (asi 60 m) bylo zcela neměřitelných. Jde o zjednodušení: zdroj bereme jako bod a nepočítáme stínění.</p>',
+  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Hrubý odhad podle zákona 1/r²</b></p><div class="fm-row"><span class="it b">N</span><span>=</span><span><i>N</i><sub>1</sub></span><span>·</span><span>(<span class="frac"><span class="num"><i>r</i><sub>1</sub></span><span class="den"><i>r</i></span></span>)²</span></div><div class="fm-row sub"><span>1 000 × pozadí · (1 cm / 60 m)² ≈</span><b class="res" style="font-weight:400">0,00003 × pozadí</b></div><p class="fm-text">Předmět, který u povrchu dává tisíckrát víc než pozadí, by už 30 cm od sebe splynul s pozadím. I sto takových předmětů by na vzdálenost pěti domů (asi 60 m) bylo zcela neměřitelných. Jde o zjednodušení: zdroj bereme jako bod a nepočítáme stínění.</p>',
   draw(c,t){
     const OX=140,OY=560,GW=760,GH=400,lx=r=>OX+(Math.log10(r)+2)/6*GW,ly=v=>OY-(Math.log10(v)+5)/9*GH;
     c.strokeStyle=INK;c.lineWidth=2.4;wl(c,OX,OY,OX+GW+20,OY,3,1);chev(c,OX+GW+20,OY,0,11,0.5);wl(c,OX,OY,OX,OY-GH-20,5,1);chev(c,OX,OY-GH-20,-Math.PI/2,11,0.5);
@@ -2074,8 +2074,8 @@ const PANELS=[
     const p=(t*0.25)%1,r=Math.pow(10,-2+p*5),v=1000*Math.pow(0.01/r,2);if(v>1e-5){c.beginPath();c.arc(lx(r),ly(v),7,0,TAU);c.fillStyle=YEL;c.fill();c.strokeStyle=INK;c.lineWidth=2;c.stroke();}
   }},
  {title:'Co bylo dál',meta:'1995–2016',
-  cap:'<p class="s-caption">Krátce po úklidu se David stal <b>Eagle Scoutem</b>, nejvyšším skautským stupněm. Pak sloužil v námořnictvu, mimo jiné na letadlové lodi <b>USS Enterprise</b> s jadernými reaktory, a krátce u námořní pěchoty. Lékařskou prohlídku kvůli ozáření odmítl: řekl, že si nemyslí, že si ubral víc než pět let života.</p><p class="s-caption">Později se léčil s <b>duševní nemocí</b>, podle záznamů FBI s paranoidní schizofrenií. V roce 2007 ho zatkli za krádež 16 hlásičů kouře z domu, kde bydlel. Na policejní fotografii měl obličej plný ran; zda šlo o záření, kožní nemoc nebo drogy, se nevyjasnilo. Dostal 90 dní vězení. Zemřel 27. září 2016 ve 39 letech na otravu alkoholem v kombinaci s léky. Podle jeho otce smrt s pokusy nesouvisela.</p>',
-  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Ublížilo mu záření?</b></p><p class="fm-text">Odborníci z EPA se obávali, že si David zkrátil život, protože trávil dlouhé hodiny v malé uzavřené kůlně s radioaktivním prachem. Dávku ale nikdo nezměřil, protože prohlídku odmítl. Jisté je jen to, že jeho smrt nebyla způsobena zářením.</p><p class="fm-note">Nejhorší je, když se α zářič dostane do těla: vdechnutím prachu nebo jídlem. Tam má váhový faktor 20 a působí roky.</p>',
+  cap:'<p class="s-caption">Krátce po úklidu se David stal <b>Eagle Scoutem</b>, nejvyšším skautským stupněm. Pak sloužil v námořnictvu, mimo jiné na letadlové lodi <b>USS Enterprise</b> s jadernými reaktory, a krátce u námořní pěchoty. Lékařskou prohlídku kvůli ozáření odmítl: řekl, že si nemyslí, že si ubral víc než pět let života.</p><p class="s-caption">Později se léčil s <b>duševní nemocí</b>, podle záznamů FBI s paranoidní schizofrenií. V roce 2007 ho zatkli za krádež 16 hlásičů kouře z domu, kde bydlel. Na policejní fotografii měl obličej plný ran; zda šlo o záření, kožní nemoc nebo drogy, se nevyjasnilo. Dostal 90 dní vězení. Zemřel 27. září 2016 ve 39 letech na otravu alkoholem v kombinaci s fentanylem a lékem proti alergii. Podle jeho otce smrt s pokusy nesouvisela.</p>',
+  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Ublížilo mu záření?</b></p><p class="fm-text">Odborníci z EPA se obávali, že si David zkrátil život, protože trávil dlouhé hodiny v malé uzavřené kůlně s radioaktivním prachem. Dávku ale nikdo nezměřil, protože prohlídku odmítl. Jisté je jen to, že jeho smrt nebyla způsobena zářením.</p><p class="fm-note">Nejhorší je, když se α zářič dostane do těla: vdechnutím prachu nebo jídlem. Tam ozařuje živé buňky zblízka (váhový faktor 20) a může působit roky.</p>',
   draw(c,t){
     poly(c,[[120,450],[920,450],[880,520],[170,520]],'#d5d8de');wrect(c,620,390,700,450,'#ffffff',5);ln(c,660,390,660,350,INK,2.4,6);
     for(let k=0;k<8;k++){c.strokeStyle=BLUE;c.lineWidth=2;c.beginPath();c.arc(100+k*120+((t*30)%120),560,30,Math.PI*1.1,Math.PI*1.9);c.stroke();}
@@ -2086,7 +2086,7 @@ const PANELS=[
   }},
  {title:'Co si z toho vzít',meta:'poučení',
   cap:'<p class="s-caption">David byl zvídavý a vytrvalý, ale pracoval bez znalostí o bezpečnosti a bez dozoru. Nejvíc tím ohrozil sám sebe. Vědecké pokusy s radioaktivitou se dělají v laboratořích s měřením, stíněním a pravidly, a k těm se dá dostat i legálně: ve škole, na vysoké škole nebo v kroužcích.</p>',
-  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Poučení</b></p><ul class="lesson"><li>Z domácích zdrojů reaktor postavit nejde: k řetězové reakci chyběly řády.</li><li>Nebezpečné je, když se α zářič dostane <b>do těla</b> jako prach: uvnitř má váhový faktor 20.</li><li>Hlásiče, lampy a staré ciferníky jsou bezpečné, dokud jsou zavřené. Nerozebírat.</li><li>Záření nevidíme ani necítíme. Proto se měří, a proto existují pravidla.</li><li>Čísla z příběhů ověřujte: kdo je změřil a čím?</li></ul>',
+  fm:()=>'<p class="fm-text" style="margin-top:0"><b>Poučení</b></p><ul class="lesson"><li>Z domácích zdrojů reaktor postavit nejde: k řetězové reakci chybělo mnoho řádů.</li><li>Nebezpečné je, když se α zářič dostane <b>do těla</b> jako prach: uvnitř ozařuje živé buňky zblízka.</li><li>Hlásiče, lampy a staré ciferníky jsou bezpečné, dokud jsou zavřené. Nerozebírat.</li><li>Záření nevidíme ani necítíme. Proto se měří, a proto existují pravidla.</li><li>Čísla z příběhů ověřujte: kdo je změřil a čím?</li></ul>',
   draw(c,t){
     trefoil(c,520,250,110);
     [[180,500,'hlásič kouře'],[400,500,'punčoška do lampy'],[640,500,'svítící ciferník'],[860,500,'minerály']].forEach((q,k)=>{
@@ -2253,20 +2253,20 @@ function updN(){
     'U-235':'Rozpadá se asi šestkrát rychleji než uran-238. Zbylo ho jen něco přes 1 %, proto je dnes v přírodním uranu jen 0,7 % uranu-235 a pro elektrárny se musí obohacovat.',
     'Th-232':'Má nejdelší poločas, zbylo ho přes 80 %. Thoria je v zemské kůře asi třikrát víc než uranu.',
     'K-40':'Zbylo ho asi 8 %. Je v každém draslíku, tedy i v banánech a v našem těle: v dospělém člověku se ho každou sekundu rozpadne asi 4 000 jader.',
-    'Pu-244':'Poločas 80 milionů let je na stáří Země krátký: za 4,5 miliardy let proběhlo 57 poločasů a zbyla asi stotisícina miliardtiny. Plutonium pro reaktory a baterie vyrábějí lidé.',
-    'Ra-226':'Za stáří Země proběhly skoro 3 miliony poločasů, původní radium dávno zmizelo. Radium, které těžila Marie Curie, vzniklo z uranu-238 v posledních tisících let a stále znovu vzniká.'};
+    'Pu-244':'Poločas 80 milionů let je na stáří Země krátký: za 4,5 miliardy let proběhlo 57 poločasů a zbylo asi 10⁻¹⁷ původního množství. Plutonium pro reaktory (Pu-239) a pro baterie sond (Pu-238) vyrábějí lidé v reaktorech.',
+    'Ra-226':'Za stáří Země proběhly skoro 3 miliony poločasů, původní radium dávno zmizelo. Radium, které Marie Curie získala z jáchymovské uranové rudy, vzniklo z uranu-238 během posledních zhruba deseti tisíc let a stále znovu vzniká.'};
   $('nTxt').textContent=T[s[0]];
 }
 
 /* ---------- slid 3: pohlcení záření ---------- */
 const RT={
   a:{name:'α',col:GREEN,meta:'záření α · například americium-241, 5,5 MeV',v:240},
-  b:{name:'β',col:BLUE,meta:'záření β · například stroncium-90, elektrony do 2 MeV',v:420},
+  b:{name:'β',col:BLUE,meta:'záření β · například stroncium-90 s yttriem-90, elektrony až 2,3 MeV',v:420},
   g:{name:'γ',col:GRAY,meta:'záření γ · například cesium-137, 662 keV',v:600},
   n:{name:'n',col:INK,meta:'neutrony · například ze štěpení, asi 2 MeV',v:330}};
 const LAY=()=>{const w=Math.max(4,st.pb*36);return[
   {k:'papír',x0:236,x1:244,fill:'#ffffff',d:'0,1 mm'},
-  {k:'hliník',x0:390,x1:410,fill:'#d5d8de',d:'3 mm'},
+  {k:'hliník',x0:390,x1:410,fill:'#d5d8de',d:'5 mm'},
   {k:'olovo',x0:540,x1:540+w,fill:'#6b7080',d:cz(st.pb,1)+' cm'},
   {k:'voda',x0:800,x1:870,fill:'#b9d0ff',d:'20 cm'}];};
 const HVL=0.65,MU=Math.LN2/HVL;
@@ -2366,22 +2366,22 @@ function updR(){
   $('rSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===st.r?'true':'false'));
   $('pbSl').disabled=st.r!=='g';$('pbOut').textContent=cz(st.pb,1)+' cm';
   const C={
-    a:'<b>Záření α</b> je těžká částice se dvěma kladnými náboji. Táhne za sebou elektrony všech atomů kolem dráhy, takže ionizuje velmi hustě a energii ztrácí rychle: ve vzduchu doletí asi 4 cm, v tkáni jen asi 40 µm. Zastaví ji list papíru nebo odumřelá vrchní vrstva kůže. Nebezpečná je uvnitř těla, když ji vdechneme nebo spolkneme: tam celou energii předá několika živým buňkám.',
-    b:'<b>Záření β</b> tvoří rychlé elektrony (nebo pozitrony). Jsou lehké a mají jen jeden náboj, ionizují proto řidčeji a při srážkách s elektrony atomů se snadno odchýlí: jejich dráha se klikatí. V tkáni doletí několik milimetrů, ve vzduchu až metry. Zastaví je pár milimetrů hliníku nebo plexiskla. Olovo se nehodí, protože v těžkých kovech elektrony při brzdění vyzařují rentgenové záření.',
-    g:'<b>Záření γ</b> tvoří fotony bez náboje. Neionizují průběžně: většinou proletí mezi atomy a jen občas zasáhnou jeden elektron a předají mu energii celou (fotoefekt) nebo zčásti (Comptonův rozptyl). Ionizuje až tento vyražený elektron, stejně jako záření β. Proto γ nemá pevný dolet, jen ubývá: každá stejně silná vrstva zachytí stejný podíl. Nejlépe stíní husté látky s těžkými atomy jako olovo, protože mají nejvíc elektronů v daném objemu.',
-    n:'<b>Neutrony</b> nemají náboj a elektronů si nevšímají. Energii ztrácejí jen nárazy do jader. Od těžkého jádra olova se odrazí jako míček od zdi a energii si skoro celou nechají. Jádru vodíku, které váží stejně jako neutron, předají při nárazu v průměru velkou část energie. Proto neutrony zastaví voda, parafín, polyetylen nebo beton. Odražený proton pak ionizuje. Zpomalený neutron nakonec pohltí některé jádro, které se tím může stát radioaktivním.'};
+    a:'<b>Záření α</b> tvoří těžké částice se dvěma kladnými náboji. Svým nábojem přitahuje elektrony atomů, kolem kterých letí, a vytrhává je z obalu. Ionizuje proto velmi hustě a energii ztrácí rychle: ve vzduchu doletí asi 4 cm, v tkáni jen asi 40 µm. Zastaví ji list papíru nebo odumřelá vrchní vrstva kůže. Nebezpečná je uvnitř těla, když ji vdechneme nebo spolkneme: tam celou energii předá několika živým buňkám.',
+    b:'<b>Záření β</b> tvoří rychlé elektrony (nebo pozitrony). Jsou lehké a mají jen jeden náboj, ionizují proto řidčeji a při srážkách s elektrony atomů se snadno odchýlí: jejich dráha se klikatí. V tkáni doletí několik milimetrů, ve vzduchu až metry. Zastaví je několik milimetrů hliníku nebo asi centimetr plexiskla. Olovo se nehodí, protože v těžkých kovech elektrony při brzdění vyzařují rentgenové záření.',
+    g:'<b>Záření γ</b> tvoří fotony bez náboje. Neionizují průběžně: většinou proletí mezi atomy a jen občas zasáhnou jeden elektron a předají mu energii celou (fotoefekt) nebo zčásti (Comptonův rozptyl). Ionizuje až tento vyražený elektron, stejně jako záření β. Proto γ nemá pevný dolet, jen ubývá: každá stejně silná vrstva zachytí stejný podíl. Nejlépe stíní husté látky s těžkými atomy jako olovo: mají v daném objemu nejvíc elektronů a těžké atomy navíc mnohem častěji pohltí foton fotoefektem.',
+    n:'<b>Neutrony</b> nemají náboj a elektronů si nevšímají. Energii ztrácejí jen nárazy do jader. Od těžkého jádra olova se odrazí jako míček od zdi a energii si skoro celou nechají. Jádru vodíku, které váží stejně jako neutron, předají při nárazu v průměru polovinu energie. Proto neutrony nejlépe zpomalí voda, parafín, polyetylen nebo beton. Odražený proton pak ionizuje. Zpomalený neutron nakonec pohltí některé jádro, které se tím může stát radioaktivním.'};
   $('rTxt').innerHTML=C[st.r];
   const F=$('rFm');
-  if(st.r==='a'||st.r==='b'){const E=st.r==='a'?5000000:1000000,n=Math.round(E/34/1000)*1000;
+  if(st.r==='a'||st.r==='b'){const E=st.r==='a'?5500000:1000000,n=Math.round(E/34/1000)*1000;
     F.innerHTML='<div class="fm-row"><span class="it b">n</span><span>=</span><span class="frac"><span class="num"><i>E</i></span><span class="den"><i>W</i></span></span></div>'+
-      '<div class="fm-row sub"><span>'+(st.r==='a'?'5 000 000 eV':'1 000 000 eV')+' / 34 eV ≈</span><b class="res" style="font-weight:400">'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ionizací</b></div>'+
-      '<dl class="fm-legend"><dt>n</dt><dd>kolik atomů částice ionizuje, než se zastaví</dd><dt>E</dt><dd>energie částice ('+(st.r==='a'?'α s energií 5 MeV':'elektron s energií 1 MeV')+')</dd><dt>W</dt><dd>průměrná energie na jednu ionizaci, ve vzduchu 34 eV</dd></dl>'+
+      '<div class="fm-row sub"><span>'+(st.r==='a'?'5 500 000 eV':'1 000 000 eV')+' / 34 eV ≈</span><b class="res" style="font-weight:400">'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ionizací</b></div>'+
+      '<dl class="fm-legend"><dt>n</dt><dd>kolik atomů částice ionizuje, než se zastaví</dd><dt>E</dt><dd>energie částice ('+(st.r==='a'?'α s energií 5,5 MeV':'elektron s energií 1 MeV')+')</dd><dt>W</dt><dd>průměrná energie na jednu ionizaci, ve vzduchu 34 eV</dd></dl>'+
       '<p class="fm-note">'+(st.r==='a'?'Všechny ionizace na dráze 40 µm v tkáni, tedy zhruba přes čtyři buňky. Proto je α uvnitř těla tak škodlivá.':'Ionizace jsou rozložené na několik milimetrů, na jednu buňku jich tedy připadá mnohem méně než u α.')+'</p>';}
   else if(st.r==='g'){const f=Math.pow(0.5,st.pb/HVL);
     F.innerHTML='<div class="fm-row"><span class="it b">I</span><span>/</span><span><i>I</i><sub>0</sub></span><span>=</span><span>(<span class="frac"><span class="num">1</span><span class="den">2</span></span>)<sup><i>x</i> / <i>d</i><sub>½</sub></sup></span></div>'+
       '<div class="fm-row sub"><span>(½)<sup>'+cz(st.pb,1)+' / 0,65</sup> =</span><b class="res" style="font-weight:400">'+cz(f,f<0.01?4:2)+' (projde '+(f<0.001?cz(f*100,3):cz(f*100,f<0.1?1:0))+' %)</b></div>'+
-      '<dl class="fm-legend"><dt>x</dt><dd>tloušťka olova (posuvník)</dd><dt>d½</dt><dd>polotloušťka: vrstva, která zachytí polovinu fotonů. Pro γ cesia-137 je to v olovu 0,65 cm, v betonu asi 5 cm, ve vodě asi 9 cm</dd><dt>I/I₀</dt><dd>podíl fotonů, které projdou</dd></dl>'+
-      '<p class="fm-note">Na nulu záření γ nikdy neklesne. Stínění se navrhuje tak, aby prošlo dost málo.</p>';}
+      '<dl class="fm-legend"><dt>x</dt><dd>tloušťka olova (posuvník)</dd><dt>d½</dt><dd>polotloušťka: vrstva, která zachytí polovinu fotonů. Pro γ cesia-137 je to v olovu 0,65 cm, v betonu asi 5 cm, ve vodě asi 8 cm</dd><dt>I/I₀</dt><dd>podíl fotonů, které projdou</dd></dl>'+
+      '<p class="fm-note">Na nulu záření γ nikdy neklesne. Stínění se proto navrhuje tak, aby prošel jen bezpečně malý podíl.</p>';}
   else{F.innerHTML='<div class="fm-row"><span class="it b">k</span><span>≈</span><span class="frac"><span class="num">ln(<i>E</i><sub>0</sub> / <i>E</i>)</span><span class="den">ξ</span></span></div>'+
       '<div class="fm-row sub"><span>vodík (ξ = 1): ln(2 MeV / 0,025 eV) ≈</span><b class="res" style="font-weight:400">18 srážek</b></div>'+
       '<div class="fm-row sub"><span>olovo (ξ ≈ 0,0096): asi 1 900 srážek</span></div>'+
