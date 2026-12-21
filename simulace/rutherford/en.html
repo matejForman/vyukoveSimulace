@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is inside the atom?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<header><nav class="lang" aria-label="Jazyk / Language"><a href="index.html" data-l="cs" lang="cs">CZ</a><a href="en.html" data-l="en" lang="en">EN</a></nav><h1>What is inside the atom?</h1><p>A detective story in six steps based on the experiments of Geiger, Marsden and Rutherford, with a bonus detour about the first accelerator.</p></header>
+<div class="bar">
+  <nav class="steps" id="steps" aria-label="Story steps"></nav>
+</div>
+<section class="slide">
+  <div class="top"><h2 id="title"></h2><span id="meta"></span></div>
+  <div class="intro" id="intro"></div>
+  <div class="grp" id="ctl"></div>
+  <canvas id="cv" width="1040" height="660" role="img"></canvas>
+  <div class="bottom"><div class="story" id="story"></div><div class="fm" id="fm"></div></div>
+</section>
+<div class="foot">
+  <p><button id="unlock" type="button">For teachers: unlock all steps</button> <button id="reset" type="button">Start again</button></p>
+  <p><b>Unplugged, before step 1:</b> hide an unknown shape under a board, roll marbles under it and guess from the bounces what is there.</p>
+  <p><b>Model and simplifications:</b> paths are computed from the Coulomb force with the heavy nucleus at rest. Flash counts follow the ratios of Rutherford’s formula with random fluctuation; absolute values are chosen for comfortable counting. Deflections in the pudding model are exaggerated in the drawing. The departure from the formula in step 5 is only a qualitative model of nuclear forces. Sources: H. Geiger, E. Marsden, Phil. Mag. 25 (1913) 604; E. Rutherford, Phil. Mag. 21 (1911) 669. For the detour: J. D. Cockcroft, E. T. S. Walton, Proc. R. Soc. A 137 (1932) 229; B. Cathcart, The Fly in the Cathedral (2004).</p>
+</div>
+  <footer class="pfoot">
+    <p>What is inside the atom? · an interactive teaching supplement. Published under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a> licence.</p>
+    <p>Suggestions and comments are welcome: write to the author at matej.forman at gmail.com.</p>
+  </footer>
+</div>
+<script src="js/lang.js"></script>
+<script src="js/texty-en.js"></script>
+<script src="js/fyzika.js"></script>
+<script src="js/stav.js"></script>
+<script src="js/kresleni.js"></script>
+<script src="js/kroky.js"></script>
+<script src="js/ovladani.js"></script>
+</body>
+</html>
