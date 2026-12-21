@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valley of Stability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <nav class="lang" aria-label="Jazyk / Language"><a href="index.html" data-l="cs" lang="cs">CZ</a><a href="en.html" data-l="en" lang="en">EN</a></nav>
+    <h1>Valley of Stability</h1>
+    <p>An interactive supplement to physics lessons for secondary schools: radioactivity, the stability of atomic nuclei and how they decay. Suitable both for class and for self-study.</p>
+  </header>
+
+  <div class="bar" id="bar" data-mode="map" role="group" aria-label="Animation controls">
+    <div class="seg" role="group" aria-label="View">
+      <button id="bI" type="button" aria-pressed="false">Intro</button>
+      <button id="b2" type="button" aria-pressed="false">2D map</button>
+      <button id="b3" type="button" aria-pressed="true">3D valley</button>
+      <button id="bP" type="button" aria-pressed="false">Overview</button>
+      <button id="bX" type="button" aria-pressed="false">Builder</button>
+      <button id="bU" type="button" aria-pressed="false">Applications</button>
+      <button id="bS" type="button" aria-pressed="false">Story</button>
+    </div>
+    <div class="ctl c-map">
+      <label for="ex">Nucleus</label>
+      <select id="ex">
+        <option value="">by clicking on the map…</option>
+        <option value="U-238">uranium-238</option>
+        <option value="U-235">uranium-235</option>
+        <option value="Th-232">thorium-232</option>
+        <option value="Pu-239">plutonium-239</option>
+        <option value="Am-241">americium-241</option>
+        <option value="Ra-226">radium-226</option>
+        <option value="Rn-222">radon-222</option>
+        <option value="Po-210">polonium-210</option>
+        <option value="Cs-137">caesium-137</option>
+        <option value="I-131">iodine-131</option>
+        <option value="Sr-90">strontium-90</option>
+        <option value="Co-60">cobalt-60</option>
+        <option value="K-40">potassium-40</option>
+        <option value="Na-22">sodium-22</option>
+        <option value="F-18">fluorine-18</option>
+        <option value="C-14">carbon-14</option>
+        <option value="H-3">tritium (hydrogen-3)</option>
+      </select>
+    </div>
+    <div class="ctl c-map">
+      <label for="stp">Step</label>
+      <input id="stp" type="range" min="0" max="1" step="1" value="0">
+      <output id="stpOut" for="stp">0 z 0</output>
+    </div>
+    <button id="pause" type="button">Pause</button>
+    <div class="grp c-ov" role="group" aria-label="Druh rozpadu">
+      <span class="lbl">Decay</span>
+      <div class="seg" id="tSeg">
+        <button type="button" data-t="a" aria-pressed="true">α</button>
+        <button type="button" data-t="b" aria-pressed="false">β⁻</button>
+        <button type="button" data-t="p" aria-pressed="false">β⁺</button>
+        <button type="button" data-t="e" aria-pressed="false">e⁻ capture</button>
+        <button type="button" data-t="g" aria-pressed="false">γ</button>
+        <button type="button" data-t="f" aria-pressed="false">fission</button>
+      </div>
+    </div>
+    <div class="ctl c-ov">
+      <label for="hlSel">Half-life</label>
+      <select id="hlSel">
+        <option value="I-131">iodine-131</option>
+        <option value="Rn-222">radon-222</option>
+        <option value="F-18">fluorine-18</option>
+        <option value="Co-60">cobalt-60</option>
+        <option value="Cs-137">caesium-137</option>
+        <option value="C-14">carbon-14</option>
+        <option value="U-238">uranium-238</option>
+      </select>
+    </div>
+    <div class="ctl c-ov">
+      <label for="tau">Time</label>
+      <input id="tau" type="range" min="0" max="5" step="0.01" value="0">
+      <output id="tauOut" for="tau">0 T</output>
+    </div>
+    <button class="c-ov" id="again" type="button">Again</button>
+    <div class="ctl c-use">
+      <label for="appSel">Use</label>
+      <select id="appSel"></select>
+    </div>
+    <div class="ctl c-use">
+      <label for="wrSel">Radiation</label>
+      <select id="wrSel">
+        <option value="1">γ, X-rays, β (w = 1)</option>
+        <option value="2">protons (w = 2)</option>
+        <option value="20">α (w = 20)</option>
+      </select>
+    </div>
+    <div class="ctl c-use">
+      <label for="dSl">Dose D</label>
+      <input id="dSl" type="range" min="0" max="100" step="1" value="50">
+      <output id="dOut" for="dSl">1 mGy</output>
+    </div>
+    <div class="grp c-sto" role="group" aria-label="Story panels">
+      <button id="stPrev" type="button" aria-label="Previous panel">◀ Back</button>
+      <output id="stOut">1 / 9</output>
+      <button id="stNext" type="button" aria-label="Next panel">Next ▶</button>
+    </div>
+
+    <div class="grp c-bld" role="group" aria-label="Protony">
+      <span class="lbl pp" style="color:#c0392b">Protons</span>
+      <span class="bld"><button type="button" id="pM" aria-label="Ubrat proton">−</button><output id="pOut">6</output><button type="button" id="pP" aria-label="Add a proton">+</button></span>
+    </div>
+    <div class="grp c-bld" role="group" aria-label="Neutrony">
+      <span class="lbl" style="color:#2c5fd6">Neutrons</span>
+      <span class="bld"><button type="button" id="nM" aria-label="Ubrat neutron">−</button><output id="nOut">6</output><button type="button" id="nP" aria-label="Add a neutron">+</button></span>
+    </div>
+    <div class="ctl c-bld">
+      <label for="preSel">Start from</label>
+      <select id="preSel">
+        <option value="">custom</option>
+        <option value="1,0">hydrogen-1</option>
+        <option value="2,2">helium-4</option>
+        <option value="6,6">carbon-12</option>
+        <option value="6,8">carbon-14</option>
+        <option value="19,21">potassium-40</option>
+        <option value="26,30">iron-56</option>
+        <option value="50,70">tin-120</option>
+        <option value="82,126">lead-208</option>
+        <option value="92,146">uranium-238</option>
+      </select>
+    </div>
+
+    <div class="grp c-int" role="group" aria-label="Radiation type">
+      <span class="lbl">Radiation</span>
+      <div class="seg" id="rSeg">
+        <button type="button" data-r="a" aria-pressed="true">α</button>
+        <button type="button" data-r="b" aria-pressed="false">β</button>
+        <button type="button" data-r="g" aria-pressed="false">γ</button>
+        <button type="button" data-r="n" aria-pressed="false">neutrons</button>
+      </div>
+    </div>
+    <div class="ctl c-int">
+      <label for="pbSl">Lead (γ)</label>
+      <input id="pbSl" type="range" min="0" max="5" step="0.1" value="1.3">
+      <output id="pbOut" for="pbSl">1.3 cm</output>
+    </div>
+    <div class="ctl c-int">
+      <label for="isoSel">Isotope</label>
+      <select id="isoSel">
+        <option value="U-238">uranium-238</option>
+        <option value="U-235">uranium-235</option>
+        <option value="Th-232">thorium-232</option>
+        <option value="K-40">potassium-40</option>
+        <option value="Pu-244">plutonium-244</option>
+        <option value="Ra-226">radium-226</option>
+      </select>
+    </div>
+    <div class="grp c-map" role="group" aria-label="Colouring">
+      <span class="lbl">Colour</span>
+      <div class="seg">
+        <button id="cMode" type="button" aria-pressed="true">Decay type</button>
+        <button id="cHl" type="button" aria-pressed="false">Half-life</button>
+      </div>
+    </div>
+    <div class="grp c-map" role="group" aria-label="Zoom">
+      <button id="zo" type="button" aria-label="Zoom out">−</button>
+      <button id="zi" type="button" aria-label="Zoom in">+</button>
+      <button id="zall" type="button">Whole</button>
+    </div>
+    <div class="grp c-map" id="g3" role="group" aria-label="Pohled">
+      <span class="lbl">View</span>
+      <button id="vObl" type="button">Oblique</button>
+      <button id="vAlong" type="button">Along the valley</button>
+      <button id="vSide" type="button">Side</button>
+      <button id="auto" type="button" aria-pressed="false">Rotate</button>
+    </div>
+    <span class="pol c-map" id="pol"></span>
+  </div>
+
+  <section class="variant" id="secMap" aria-label="Scene">
+    <div class="slide" id="slide" data-mode="3d" data-color="mode">
+      <div class="s-top">
+        <h3 class="s-title">Valley of stability and decay chains</h3>
+        <p class="s-meta" id="meta"></p>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="cv" role="img" aria-label="Chart of atomic nuclei by number of neutrons and protons with the decay chain marked"></canvas>
+        <p class="hint">click a nucleus: decay chain · click elsewhere: pause · <span class="m2">drag to pan</span><span class="m3">drag to rotate</span></p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption m3">Each column is one nucleus. Its height shows how much energy the nucleus will still release through its decays. <b>Stable nuclei lie at the bottom of the valley.</b> The others decay and with each decay step down a little, until they end up at the bottom.</p>
+          <p class="s-caption m2">Each square is one nucleus: number of neutrons across, number of protons up. <b>Stable nuclei form a narrow band.</b> Light ones have roughly equal numbers of neutrons and protons, heavy ones need more neutrons. Nuclei outside the band decay towards it.</p>
+          <ul class="legend">
+            <li><span class="sw sw-s"></span>stable</li>
+            <li class="lm"><span class="sw sw-b"></span>too many neutrons: β⁻</li>
+            <li class="lm"><span class="sw sw-p"></span>too many protons: β⁺ or e⁻ capture</li>
+            <li class="lm"><span class="sw sw-a"></span>too heavy: α</li>
+            <li class="lm"><span class="sw sw-x"></span>other decay</li>
+            <li class="lh"><span class="sw sw-grad"></span>half-life: fraction of a second → billions of years</li>
+            <li><span class="sw sw-dot"></span>nucleus being followed</li>
+          </ul>
+          <p class="s-caption map-expl"><b>What the colours mean.</b> Blue “too many neutrons” does not mean more neutrons than protons; all heavier nuclei have that. It means more neutrons than the stable isotopes of the same element have: the nucleus sits next to the black band on the neutron side, and β⁻ decay moves it back towards the band. Red is the same on the proton side.</p>
+          <p class="s-caption">Green “too heavy” are nuclei that undergo α decay. They include all nuclei beyond lead and bismuth. Their neutron number may be just right, but the black band ends there: with 84 or more protons, electric repulsion no longer allows any stable nucleus. The nucleus therefore shrinks by α decay, which removes 2 protons and 2 neutrons. This raises the ratio of neutrons to protons, and the nucleus ends up with too many neutrons. That is why the uranium chain alternates green α steps and blue β⁻ steps. Some lighter neutron-deficient nuclei also decay by α; on the map these are the green squares above the red ones.</p>
+        </div>
+        <div class="fm" id="fm" aria-live="polite"></div>
+      </div>
+      <p class="fm-note" style="margin:0">Each nucleus shows only its most common decay mode. Animation steps all take the same time; real half-lives range from fractions of a second to billions of years. Column height is the energy the nucleus releases through all decays down to a stable nucleus (uranium-238 about 52 MeV). Data: 2,824 nuclei with Z ≤ 100 and half-life longer than a microsecond. Common nuclei from ICRP 107 (radioactivedecay library), map edges from the NUBASE and AME tables (mendeleev package). Detailed chart: <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html" target="_blank" rel="noopener">IAEA Live Chart of Nuclides</a>.</p>
+    </div>
+  </section>
+
+  <section class="variant" id="ov" aria-label="Overview of decays and half-life" hidden>
+    <div class="slide" id="sA">
+      <div class="s-top">
+        <h3 class="s-title">Druhy rozpadu: <span id="aName">α decay</span></h3>
+        <p class="s-meta" id="aMeta"></p>
+      </div>
+      <div class="stage" id="stA">
+        <canvas id="cvA" role="img" aria-label="Animation of the selected decay type: what happens in the nucleus, where the nucleus moves on the chart and what stops the radiation"></canvas>
+        <p class="hint">click the picture: pause and play</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption" id="aCap"></p>
+          <p class="s-caption" id="aPen"></p>
+          <ul class="legend">
+            <li><span class="sw sw-pr"></span>proton</li>
+            <li><span class="sw sw-ne"></span>neutron</li>
+            <li><span class="sw sw-r" style="background:#2f9e44"></span>α particle</li>
+            <li><span class="sw sw-r" style="background:#2c5fd6"></span>electron e⁻</li>
+            <li><span class="sw sw-r" style="background:#e5483b"></span>positron e⁺</li>
+            <li><svg class="ic" viewBox="0 0 30 16" aria-hidden="true" style="stroke:#7d8493"><path d="M2 8c3-6 5-6 7 0s4 6 7 0 5-6 7 0"/><path d="M23 4l5 4-5 4"/></svg>photon γ</li>
+            <li><svg class="ic" viewBox="0 0 30 16" aria-hidden="true" style="stroke:#7d8493"><circle cx="15" cy="8" r="5.5" stroke-dasharray="3 2.5"/></svg>neutrino ν</li>
+          </ul>
+        </div>
+        <div class="fm" id="aFm"></div>
+      </div>
+    </div>
+
+
+    <div class="slide" id="sK">
+      <div class="s-top">
+        <h3 class="s-title">One nucleus, several paths: potassium-40</h3>
+        <p class="s-meta">branching decay · T = 1.25 billion years</p>
+      </div>
+      <div class="stage" id="stK">
+        <canvas id="cvK" role="img" aria-label="Potassium-40 decays by two paths: to calcium-40 and to argon-40, with a decay counter"></canvas>
+        <p class="hint">click the picture: pause and play</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">Some nuclei can decay in more than one way. Potassium-40 has 19 protons and 21 neutrons, both odd numbers. Both of its neighbours, <b>calcium-40</b> (20 + 20) and <b>argon-40</b> (18 + 22), have even numbers and are more tightly bound. So potassium-40 can head towards either one.</p>
+          <p class="s-caption">Which path a particular nucleus takes is random, but <b>the probabilities are fixed</b>: about 89 % of nuclei turn into calcium by β⁻ decay, about 11 % into argon by electron capture. The half-life of 1.25 billion years belongs to the nucleus as a whole, not separately to each path.</p>
+          <p class="s-caption">Argon, which makes up almost 1 % of air, is nearly all argon-40 from the decay of potassium in rocks. The ratio of potassium to argon in a rock therefore tells its age (<b>potassium–argon dating</b>). The chart of nuclides always shows only the most common path.</p>
+        </div>
+        <div class="fm">
+          <div class="fm-row sub" style="font-size:.7em"><span><sup>40</sup>K → <sup>40</sup>Ca + e⁻ + ν̄</span><b class="res" style="font-weight:400">89.3 %</b></div>
+          <div class="fm-row sub" style="font-size:.7em"><span><sup>40</sup>K + e⁻ → <sup>40</sup>Ar + ν</span><b class="res" style="font-weight:400">10.7 %</b></div>
+          <div class="fm-row sub" style="font-size:.7em"><span><sup>40</sup>K → <sup>40</sup>Ar + e⁺ + ν</span><span>0.001 %</span></div>
+          <p class="fm-text" id="kTxt"></p>
+          <dl class="fm-legend"><dt>β⁻</dt><dd>neutron → proton, calcium forms</dd><dt>e⁻ capture</dt><dd>the nucleus absorbs an electron from the shell, proton → neutron, argon forms</dd><dt>γ</dt><dd>argon-40 is usually formed excited and emits a 1.46 MeV γ photon</dd></dl>
+          <p class="fm-note">The 1.46 MeV photons are used to measure potassium in rocks, food and the human body.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sB">
+      <div class="s-top">
+        <h3 class="s-title">Half-life</h3>
+        <p class="s-meta" id="bMeta"></p>
+      </div>
+      <div class="stage" id="stB">
+        <canvas id="cvB" role="img" aria-label="Simulation of the decay of 400 nuclei and a graph of undecayed nuclei over time"></canvas>
+        <p class="hint">click the picture: pause and play</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">The half-life <i>T</i> is the time it takes for <b>half of the nuclei</b> in a sample to decay. During the next half-life half of the rest decays, leaving a quarter, then an eighth, and so on. After ten half-lives roughly a thousandth is left.</p>
+          <p class="s-caption">A single nucleus decays <b>at random</b>. The yellow nucleus may decay right away or last much longer than <i>T</i>. The half-life is a property of the kind of nucleus. It practically does not depend on the amount of material, temperature, pressure or the compound the atom is in.</p>
+          <ul class="legend">
+            <li><span class="sw sw-r" style="background:#2c5fd6"></span>nucleus not yet decayed</li>
+            <li><span class="sw sw-r" style="background:#e3e5ea"></span>decayed nucleus</li>
+            <li><span class="sw sw-r" style="background:#fff;border:3px solid #ffd43b"></span>followed nucleus</li>
+          </ul>
+        </div>
+        <div class="fm" id="bFm">
+          <div class="fm-row"><span class="sym b it">N</span><span>=</span><span><i>N</i><sub>0</sub></span><span>·</span><span>(<span class="frac"><span class="num">1</span><span class="den">2</span></span>)<sup><i>t</i>/<i>T</i></sup></span></div>
+          <div class="fm-row sub"><span class="b"><i>N</i></span><span>=</span><span>400 · (1/2)<sup id="bExp">0</sup></span><span>≈</span><b class="res" style="font-weight:400" id="bRes">400</b></div>
+          <p class="fm-text">The simulation has <b id="bSim">400</b> nuclei left. <span id="bTt"></span></p>
+          <dl class="fm-legend"><dt>N</dt><dd>number of nuclei not yet decayed</dd><dt>N₀</dt><dd>number of nuclei at the start (here 400)</dd><dt>t</dt><dd>elapsed time</dd><dt>T</dt><dd>half-life</dd></dl>
+          <p class="fm-note">The formula holds for a large number of nuclei. About a single nucleus we can only say that it decays within one half-life with probability 1/2.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sC">
+      <div class="s-top">
+        <h3 class="s-title">How long half-lives can be</h3>
+        <p class="s-meta">logarithmic axis</p>
+      </div>
+      <div class="stage" id="stC" style="aspect-ratio:1040/400">
+        <canvas id="cvC" role="img" aria-label="Half-lives of selected nuclei on a logarithmic axis from microseconds to billions of years"></canvas>
+        <p class="hint">click a nucleus: its decay chain on the map</p>
+      </div>
+      <p class="s-caption" style="margin:0">Half-lives differ by more than twenty orders of magnitude. For the same number of nuclei, a substance with a short half-life is strongly radioactive but soon gone. A substance with a long half-life is weakly radioactive but lasts millions to billions of years. That is why uranium-238 and thorium-232 are still in the Earth since its formation. Short-lived nuclei such as radon-222 or polonium-214 are found only because they keep forming from the decay of uranium.</p>
+    </div>
+  </section>
+
+  <section class="variant" id="use" aria-label="Applications of radioactivity" hidden>
+    <div class="slide" id="sU">
+      <div class="s-top">
+        <h3 class="s-title" id="uTitle">Applications</h3>
+        <p class="s-meta" id="uMeta"></p>
+      </div>
+      <div class="stage" id="stU">
+        <canvas id="cvU" role="img" aria-label="Sketch of the selected application of radioactivity"></canvas>
+        <p class="hint">click the picture: pause and play</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <div id="uCap"></div>
+          <div id="uWhy"></div>
+        </div>
+        <div class="fm" id="uFm"></div>
+      </div>
+    </div>
+
+    <div class="slide" id="sD">
+      <div class="s-top">
+        <h3 class="s-title">How much is a lot: radiation doses</h3>
+        <p class="s-meta">effective dose in mSv, logarithmic axis</p>
+      </div>
+      <div class="stage" id="stD" style="aspect-ratio:1040/420">
+        <canvas id="cvD" role="img" aria-label="Effective doses from common examinations, nature and limits on a logarithmic axis"></canvas>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">The <b>becquerel</b> (Bq) says how many nuclei decay per second. The <b>gray</b> (Gy) says how much energy the radiation deposits in one kilogram of tissue. The <b>sievert</b> (Sv) also takes the type of radiation into account: α particles damage tissue about twenty times more than γ rays depositing the same energy.</p>
+          <p class="s-caption">We cannot avoid radiation. In the Czech Republic we receive roughly 3 to 6 mSv a year from natural sources, most of it from radon in homes. Radiotherapy gives a tumour tens of Gy, but only to a small volume, so it is not compared with whole-body doses on this axis.</p>
+        </div>
+        <div class="fm" id="dFm">
+          <div class="fm-row"><span class="sym b it">H</span><span>=</span><span><span class="it">w</span><sub>R</sub></span><span>·</span><span class="it">D</span></div>
+          <div class="fm-row sub"><span class="b"><i>H</i></span><span>=</span><b id="dW" style="font-weight:400">1</b><span>·</span><b id="dD" style="font-weight:400">1 mGy</b><span>=</span><b class="res" style="font-weight:400" id="dH">1 mSv</b></div>
+          <p class="fm-text" id="dTxt"></p>
+          <dl class="fm-legend"><dt>D</dt><dd>absorbed dose, gray: 1 Gy = 1 J/kg</dd><dt>w<sub>R</sub></dt><dd>radiation weighting factor: γ, X-rays and β 1, protons 2, α 20, neutrons 2.5 to 20 depending on energy</dd><dt>H</dt><dd>equivalent dose, sievert (Sv)</dd><dt>A</dt><dd>activity, becquerel: 1 Bq = 1 decay per second</dd></dl>
+          <p class="fm-note">For the whole body the effective dose is used: doses to individual organs are added up with tissue weighting factors. The numbers on the axis are effective doses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="variant" id="sto" aria-label="The story of the radioactive boy scout" hidden>
+    <div class="slide" id="sS">
+      <div class="s-top">
+        <h3 class="s-title" id="sTitle">The radioactive boy scout</h3>
+        <p class="s-meta" id="sMeta"></p>
+      </div>
+      <div class="stage" id="stS">
+        <canvas id="cvS" role="img" aria-label="Comic panel from the story of David Hahn"></canvas>
+        <p class="hint">click the picture: next panel</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <div id="sCap"></div>
+        </div>
+        <div class="fm" id="sFm"></div>
+      </div>
+      <p class="fm-note" style="margin:0">Based on: Ken Silverstein, <i>The Radioactive Boy Scout</i> (<a href="https://harpers.org/archive/1998/11/the-radioactive-boy-scout/" target="_blank" rel="noopener">Harper’s Magazine 1998</a>, <a href="https://www.penguinrandomhouse.com/books/167319/the-radioactive-boy-scout-by-ken-silverstein/" target="_blank" rel="noopener">book 2004</a>), <a href="https://en.wikipedia.org/wiki/David_Hahn" target="_blank" rel="noopener">Wikipedia (David Hahn)</a>, <a href="https://world-nuclear-news.org/Articles/Radioactive-Boy-Scout-arrested" target="_blank" rel="noopener">World Nuclear News 2007</a>, <a href="https://www.foxnews.com/story/radioactive-boy-scout-sentenced-to-90-days-for-stealing-smoke-detectors" target="_blank" rel="noopener">AP 2007</a>, Ars Technica <a href="https://arstechnica.com/science/2016/11/this-fall-the-radioactive-boy-scout-died-at-age-39/" target="_blank" rel="noopener">2016</a> and <a href="https://tagteam.harvard.edu/hub_feeds/3381/feed_items/2223636" target="_blank" rel="noopener">2017</a>. The figure is drawn schematically. Never take apart smoke detectors, lantern mantles or luminous dials: the main danger is dust with an alpha emitter getting into the body.</p>
+    </div>
+  </section>
+
+  <section class="variant" id="intro" aria-label="Introduction" hidden>
+    <div class="slide" id="sI">
+      <div class="s-top">
+        <h3 class="s-title">Introduction: what you will find on this page</h3>
+        <p class="s-meta">radioactivity from the nucleus to applications</p>
+      </div>
+      <div class="cards">
+        <div class="card2 here"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#ffe36e" stroke="#1d1d1f" stroke-width="2"/><path d="M15 9v7l4 3" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Intro</h4><p>You are here: why nuclei decay at all, where the radioactive isotopes in nature came from and what happens to matter that absorbs radiation.</p></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="4" width="7" height="7" fill="#1d1d1f"/><rect x="11" y="11" width="7" height="7" fill="#1d1d1f"/><rect x="18" y="18" width="7" height="7" fill="#1d1d1f"/><rect x="4" y="11" width="7" height="7" fill="#ffc3b8"/><rect x="18" y="11" width="7" height="7" fill="#b9d0ff"/><rect x="11" y="18" width="7" height="7" fill="#b9d0ff"/></svg>2D map and 3D valley</h4><p>A map of 2,824 atomic nuclei arranged by number of protons and neutrons. Stable nuclei form a narrow band, in 3D the “valley floor”. Click any nucleus to see its decay chain step by step: radiation type, half-life and the new nucleus.</p><button class="go" type="button" data-go="3d">Open the map</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="15" r="7" fill="#ffc3b8" stroke="#1d1d1f" stroke-width="2"/><circle cx="24" cy="8" r="3.5" fill="#2f9e44"/><path d="M17 12l4-3" stroke="#1d1d1f" stroke-width="2"/></svg>Overview</h4><p>Animations of the decay types (α, β⁻, β⁺, electron capture, γ, fission): what happens in the nucleus, where it moves on the map and what stops each kind of radiation. The half-life with a simulation of 400 nuclei and a scale of half-lives from microseconds to billions of years.</p><button class="go" type="button" data-go="prehled">Open the overview</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="12" r="6" fill="#ffc3b8" stroke="#1d1d1f" stroke-width="1.8"/><circle cx="19" cy="12" r="6" fill="#b9d0ff" stroke="#1d1d1f" stroke-width="1.8"/><circle cx="15" cy="20" r="6" fill="#ffc3b8" stroke="#1d1d1f" stroke-width="1.8"/></svg>Builder</h4><p>Add protons and neutrons and see which element and isotope you made, whether it is stable and how it decays if not. Next to it is a section of the chart of nuclides and three tasks to try.</p><button class="go" type="button" data-go="stavebnice">Open the builder</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#eef2fb" stroke="#1d1d1f" stroke-width="2"/><path d="M8 15h14M15 8v14" stroke="#e5483b" stroke-width="3"/></svg>Applications</h4><p>Twelve applications: PET, bone scintigraphy, radioiodine, gamma knife, brachytherapy, radiopharmaceuticals, smoke detector, weld inspection, sterilization, carbon dating, a nuclear battery on Mars and, for comparison, X-rays. For each you will find the isotope, radiation type, dose and protection. At the end, a scale of doses in mSv.</p><button class="go" type="button" data-go="vyuziti">Open applications</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="7" r="4" fill="#fbfbfa" stroke="#1d1d1f" stroke-width="2"/><path d="M15 11v9M15 20l-5 7M15 20l5 7M15 14l-6 4M15 14l6 4" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Story</h4><p>David Hahn, an American boy scout who in the 1990s wanted to build a nuclear reactor in his garden shed out of smoke detectors, lantern mantles and old clocks. A comic in twelve pictures, each with a physics explanation.</p><button class="go" type="button" data-go="skaut">Open the story</button></div>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption"><b>Suggested order for self-study:</b> Introduction, Overview, Map, Builder, Applications and finally Story. Each part also makes sense on its own.</p>
+        </div>
+        <div>
+          <ul class="howto">
+            <li>The control bar is at the top. Controls belonging to the slide on your screen have a <b>blue outline</b>, the rest are grey.</li>
+            <li>Click an animation to pause or play it.</li>
+            <li>The formula box below right of the picture always uses the numbers from the current settings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sW">
+      <div class="s-top">
+        <h3 class="s-title">Why nuclei decay</h3>
+        <p class="s-meta">strong nuclear force versus electric repulsion</p>
+      </div>
+      <div class="stage" id="stW">
+        <canvas id="cvW" role="img" aria-label="Sketch of a nucleus with forces and a graph of binding energy per nucleon"></canvas>
+        <p class="hint">click the picture: pause and play</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">The nucleus is held together by the <b>strong nuclear force</b>. It is the strongest known force, but it reaches only about 2 fm, roughly the diameter of a nucleon. So each nucleon holds only its nearest neighbours. Protons also <b>repel each other electrically</b>, at any distance: every proton repels all the other protons in the nucleus.</p>
+          <p class="s-caption">Protons and neutrons each fill their own energy levels in the nucleus, much like electrons in the atomic shell. So it is most favourable to have roughly equal numbers of them, which is what light nuclei look like. Heavy nuclei need more neutrons, because neutrons add the “glue” of the strong force but add no repulsion. With too many neutrons it pays for one of them to turn into a proton (β⁻); with too many protons, the reverse (β⁺). In the heaviest nuclei repulsion is so strong that it pays to get rid of a tightly bound piece, an α particle, or to split.</p>
+          <p class="s-caption">Decay is possible only if the products together have <b>less mass</b> than the original nucleus. The difference is released as energy according to E = mc². This condition is not enough, though: some possible decays take longer than the age of the universe. Exactly when a single nucleus decays is random, governed by quantum physics (for α decay the so-called tunnel effect). That is why we can predict only a probability, that is, the half-life.</p>
+        </div>
+        <div class="fm">
+          <div class="fm-row"><span class="it b">E</span><span>=</span><span>Δ<i>m</i></span><span>·</span><span><i>c</i>²</span></div>
+          <div class="fm-row sub"><span>Δ<i>m</i> = <i>m</i>(²³⁸U) − <i>m</i>(²³⁴Th) − <i>m</i>(⁴He) ≈ 0.004&nbsp;58&nbsp;u</span></div>
+          <div class="fm-row sub"><span class="b"><i>E</i></span><span>≈</span><span>0.004&nbsp;58 · 931.5&nbsp;MeV ≈</span><b class="res" style="font-weight:400">4.27 MeV</b></div>
+          <dl class="fm-legend"><dt>E</dt><dd>energy released (for α decay of uranium-238)</dd><dt>Δm</dt><dd>mass loss in atomic mass units u</dd><dt>c</dt><dd>speed of light; 1 u · c² = 931.5 MeV</dd></dl>
+          <p class="fm-note">The loss is only about two thousandths of a percent of the nucleus’s mass, yet per atom it is about a million times more energy than one molecule releases when burning.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sN">
+      <div class="s-top">
+        <h3 class="s-title">Where isotopes came from</h3>
+        <p class="s-meta" id="nMeta"></p>
+      </div>
+      <div class="stage" id="stN">
+        <canvas id="cvN" role="img" aria-label="Timeline of element formation and bars showing how much of each radioactive isotope is left since the Earth formed"></canvas>
+        <p class="hint">click the picture: pause and play</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">The <b>Big Bang</b> made only hydrogen, helium and a little lithium. Heavier elements up to iron formed by <b>fusion of nuclei in stars</b>. Elements heavier than iron form mainly by neutron capture: slowly inside old red giants and very rapidly in collisions of neutron stars and perhaps in some supernovae. Nuclei with too many neutrons then reach the valley of stability through a series of β⁻ decays.</p>
+          <p class="s-caption">The Solar System and the Earth formed 4.6 billion years ago from a cloud of gas and dust containing these elements. Since then the radioactive nuclei have been decaying, and <b>only those with very long half-lives are left today</b>, for example uranium-238, uranium-235, thorium-232, potassium-40. Short-lived natural isotopes such as radium, radon or polonium keep forming from the decay of uranium and thorium. Carbon-14 and tritium are produced in the atmosphere by cosmic rays.</p>
+          <p class="s-caption">Isotopes for medicine and industry are made by people: in <b>nuclear reactors</b> by neutron irradiation or from fission (cobalt-60, iridium-192, molybdenum-99 for technetium, iodine-131, lutetium-177, americium-241 from plutonium) and in <b>cyclotrons</b> by proton bombardment (fluorine-18 for PET).</p>
+        </div>
+        <div class="fm">
+          <div class="fm-row"><span class="sym b it">N</span><span>/</span><span><i>N</i><sub>0</sub></span><span>=</span><span>(<span class="frac"><span class="num">1</span><span class="den">2</span></span>)<sup><i>t</i>/<i>T</i></sup></span></div>
+          <div class="fm-row sub"><span id="nSub"></span><b class="res" style="font-weight:400" id="nRes"></b></div>
+          <p class="fm-text" id="nTxt"></p>
+          <dl class="fm-legend"><dt>t</dt><dd>age of the Earth, about 4.54 billion years</dd><dt>T</dt><dd>half-life of the isotope</dd><dt>N/N₀</dt><dd>fraction of nuclei left since the Earth formed</dd></dl>
+          <p class="fm-note">Valid only for nuclei that have not been newly formed since the Earth formed. Radium keeps forming from uranium, so we find it in nature even though it would otherwise have decayed long ago.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sR">
+      <div class="s-top">
+        <h3 class="s-title">What it means that matter “stops” radiation</h3>
+        <p class="s-meta" id="rMeta"></p>
+      </div>
+      <div class="stage" id="stR">
+        <canvas id="cvR" role="img" aria-label="Radiation passing through layers of matter and a close-up of ionized atoms"></canvas>
+        <p class="hint">click the picture: pause and play</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">Radiation passes its energy in matter to the <b>electrons of atoms</b>: it knocks them out of the atom (<b>ionization</b>) or excites them to a higher level. A neutral atom thus becomes a positive ion and a free electron. In air one ionization costs about 34 eV on average (part of the energy also goes into exciting atoms). When the particle has given up all its energy, it stops: we say the matter has absorbed it.</p>
+          <p class="s-caption" id="rTxt"></p>
+          <p class="s-caption"><b>What then happens to the atoms:</b> most ions and electrons recombine within a fraction of a second and the energy turns into a tiny amount of heat. Where a chemical bond was broken, however, new molecules can form: in water very reactive radicals appear, in a living cell DNA can be damaged. That is why radiation is harmful. Irradiation by α, β or γ radiation of ordinary energies does not, however, make matter <b>radioactive</b>: the nuclei of the atoms stay the same. The exception is neutrons, which nuclei absorb and which can turn them radioactive.</p>
+        </div>
+        <div class="fm" id="rFm"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="variant" id="stav" aria-label="Stavebnice jader" hidden>
+    <div class="slide" id="sX">
+      <div class="s-top">
+        <h3 class="s-title">Build a nucleus</h3>
+        <p class="s-meta" id="xMeta"></p>
+      </div>
+      <div class="stage" id="stX">
+        <canvas id="cvX" role="img" aria-label="A nucleus built from protons and neutrons, the electron shell and a section of the chart of nuclides around it"></canvas>
+        <p class="hint">click the picture: pause and play</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">Use the buttons at the top to add and remove <b>protons</b> and <b>neutrons</b>. The number of protons Z determines the <b>element</b>: six protons always make carbon. The number of neutrons only decides which <b>isotope</b> of that element it is. A neutral atom also has as many electrons as there are protons in the nucleus.</p>
+          <p class="s-caption">On the right you see a section of the chart of nuclides around your nucleus. Black squares are stable nuclei, coloured ones radioactive. See how little it takes for a stable nucleus to become radioactive.</p>
+          <ol class="tasks">
+            <li>How many neutrons can carbon hold before it starts to decay? By which decay?</li>
+            <li>Find the element with the most stable isotopes. (Hint: look around Z = 50.)</li>
+            <li>Build lead-208 and add one proton. Why is nothing beyond bismuth stable?</li>
+          </ol>
+        </div>
+        <div class="fm" id="xFm"></div>
+      </div>
+    </div>
+  </section>
+  <footer class="pfoot">
+    <p>Valley of Stability · an interactive teaching supplement for secondary schools. Published under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a> licence.</p>
+    <p>Suggestions and comments are welcome: write to the author at <a href="mailto:matej.forman@gmail.com">matej.forman@gmail.com</a>.</p>
+  </footer>
+</div>
+
+<script src="js/lang.js"></script>
+<script src="js/data.js"></script>
+<script src="js/texty-en.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/prehled.js"></script>
+<script src="js/vyuziti-pribeh.js"></script>
+<script src="js/uvod.js"></script>
+<script src="js/stavebnice.js"></script>
+<script src="js/ovladani.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>

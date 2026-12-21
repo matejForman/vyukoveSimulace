@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Údolí stability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <nav class="lang" aria-label="Jazyk / Language"><a href="index.html" data-l="cs" lang="cs">CZ</a><a href="en.html" data-l="en" lang="en">EN</a></nav>
+    <h1>Údolí stability</h1>
+    <p>Interaktivní doplněk výuky fyziky určený pro střední školy: radioaktivita, stabilita atomových jader a jejich rozpad. Hodí se do hodiny i k samostudiu.</p>
+  </header>
+
+  <div class="bar" id="bar" data-mode="map" role="group" aria-label="Ovládání animace">
+    <div class="seg" role="group" aria-label="Zobrazení">
+      <button id="bI" type="button" aria-pressed="false">Úvod</button>
+      <button id="b2" type="button" aria-pressed="false">Mapa 2D</button>
+      <button id="b3" type="button" aria-pressed="true">Údolí 3D</button>
+      <button id="bP" type="button" aria-pressed="false">Přehled</button>
+      <button id="bX" type="button" aria-pressed="false">Stavebnice</button>
+      <button id="bU" type="button" aria-pressed="false">Využití</button>
+      <button id="bS" type="button" aria-pressed="false">Příběh</button>
+    </div>
+    <div class="ctl c-map">
+      <label for="ex">Jádro</label>
+      <select id="ex">
+        <option value="">kliknutím v mapě…</option>
+        <option value="U-238">uran-238</option>
+        <option value="U-235">uran-235</option>
+        <option value="Th-232">thorium-232</option>
+        <option value="Pu-239">plutonium-239</option>
+        <option value="Am-241">americium-241</option>
+        <option value="Ra-226">radium-226</option>
+        <option value="Rn-222">radon-222</option>
+        <option value="Po-210">polonium-210</option>
+        <option value="Cs-137">cesium-137</option>
+        <option value="I-131">jod-131</option>
+        <option value="Sr-90">stroncium-90</option>
+        <option value="Co-60">kobalt-60</option>
+        <option value="K-40">draslík-40</option>
+        <option value="Na-22">sodík-22</option>
+        <option value="F-18">fluor-18</option>
+        <option value="C-14">uhlík-14</option>
+        <option value="H-3">tritium (vodík-3)</option>
+      </select>
+    </div>
+    <div class="ctl c-map">
+      <label for="stp">Krok</label>
+      <input id="stp" type="range" min="0" max="1" step="1" value="0">
+      <output id="stpOut" for="stp">0 z 0</output>
+    </div>
+    <button id="pause" type="button">Pozastavit</button>
+    <div class="grp c-ov" role="group" aria-label="Druh rozpadu">
+      <span class="lbl">Rozpad</span>
+      <div class="seg" id="tSeg">
+        <button type="button" data-t="a" aria-pressed="true">α</button>
+        <button type="button" data-t="b" aria-pressed="false">β⁻</button>
+        <button type="button" data-t="p" aria-pressed="false">β⁺</button>
+        <button type="button" data-t="e" aria-pressed="false">záchyt e⁻</button>
+        <button type="button" data-t="g" aria-pressed="false">γ</button>
+        <button type="button" data-t="f" aria-pressed="false">štěpení</button>
+      </div>
+    </div>
+    <div class="ctl c-ov">
+      <label for="hlSel">Poločas</label>
+      <select id="hlSel">
+        <option value="I-131">jod-131</option>
+        <option value="Rn-222">radon-222</option>
+        <option value="F-18">fluor-18</option>
+        <option value="Co-60">kobalt-60</option>
+        <option value="Cs-137">cesium-137</option>
+        <option value="C-14">uhlík-14</option>
+        <option value="U-238">uran-238</option>
+      </select>
+    </div>
+    <div class="ctl c-ov">
+      <label for="tau">Čas</label>
+      <input id="tau" type="range" min="0" max="5" step="0.01" value="0">
+      <output id="tauOut" for="tau">0 T</output>
+    </div>
+    <button class="c-ov" id="again" type="button">Znovu</button>
+    <div class="ctl c-use">
+      <label for="appSel">Použití</label>
+      <select id="appSel"></select>
+    </div>
+    <div class="ctl c-use">
+      <label for="wrSel">Záření</label>
+      <select id="wrSel">
+        <option value="1">γ, rentgen, β (w = 1)</option>
+        <option value="2">protony (w = 2)</option>
+        <option value="20">α (w = 20)</option>
+      </select>
+    </div>
+    <div class="ctl c-use">
+      <label for="dSl">Dávka D</label>
+      <input id="dSl" type="range" min="0" max="100" step="1" value="50">
+      <output id="dOut" for="dSl">1 mGy</output>
+    </div>
+    <div class="grp c-sto" role="group" aria-label="Panely příběhu">
+      <button id="stPrev" type="button" aria-label="Předchozí panel">◀ Zpět</button>
+      <output id="stOut">1 / 9</output>
+      <button id="stNext" type="button" aria-label="Další panel">Dál ▶</button>
+    </div>
+
+    <div class="grp c-bld" role="group" aria-label="Protony">
+      <span class="lbl pp" style="color:#c0392b">Protony</span>
+      <span class="bld"><button type="button" id="pM" aria-label="Ubrat proton">−</button><output id="pOut">6</output><button type="button" id="pP" aria-label="Přidat proton">+</button></span>
+    </div>
+    <div class="grp c-bld" role="group" aria-label="Neutrony">
+      <span class="lbl" style="color:#2c5fd6">Neutrony</span>
+      <span class="bld"><button type="button" id="nM" aria-label="Ubrat neutron">−</button><output id="nOut">6</output><button type="button" id="nP" aria-label="Přidat neutron">+</button></span>
+    </div>
+    <div class="ctl c-bld">
+      <label for="preSel">Začít od</label>
+      <select id="preSel">
+        <option value="">vlastní</option>
+        <option value="1,0">vodík-1</option>
+        <option value="2,2">helium-4</option>
+        <option value="6,6">uhlík-12</option>
+        <option value="6,8">uhlík-14</option>
+        <option value="19,21">draslík-40</option>
+        <option value="26,30">železo-56</option>
+        <option value="50,70">cín-120</option>
+        <option value="82,126">olovo-208</option>
+        <option value="92,146">uran-238</option>
+      </select>
+    </div>
+
+    <div class="grp c-int" role="group" aria-label="Druh záření">
+      <span class="lbl">Záření</span>
+      <div class="seg" id="rSeg">
+        <button type="button" data-r="a" aria-pressed="true">α</button>
+        <button type="button" data-r="b" aria-pressed="false">β</button>
+        <button type="button" data-r="g" aria-pressed="false">γ</button>
+        <button type="button" data-r="n" aria-pressed="false">neutrony</button>
+      </div>
+    </div>
+    <div class="ctl c-int">
+      <label for="pbSl">Olovo (γ)</label>
+      <input id="pbSl" type="range" min="0" max="5" step="0.1" value="1.3">
+      <output id="pbOut" for="pbSl">1,3 cm</output>
+    </div>
+    <div class="ctl c-int">
+      <label for="isoSel">Izotop</label>
+      <select id="isoSel">
+        <option value="U-238">uran-238</option>
+        <option value="U-235">uran-235</option>
+        <option value="Th-232">thorium-232</option>
+        <option value="K-40">draslík-40</option>
+        <option value="Pu-244">plutonium-244</option>
+        <option value="Ra-226">radium-226</option>
+      </select>
+    </div>
+    <div class="grp c-map" role="group" aria-label="Obarvení">
+      <span class="lbl">Barva</span>
+      <div class="seg">
+        <button id="cMode" type="button" aria-pressed="true">Druh rozpadu</button>
+        <button id="cHl" type="button" aria-pressed="false">Poločas</button>
+      </div>
+    </div>
+    <div class="grp c-map" role="group" aria-label="Přiblížení">
+      <button id="zo" type="button" aria-label="Oddálit">−</button>
+      <button id="zi" type="button" aria-label="Přiblížit">+</button>
+      <button id="zall" type="button">Celek</button>
+    </div>
+    <div class="grp c-map" id="g3" role="group" aria-label="Pohled">
+      <span class="lbl">Pohled</span>
+      <button id="vObl" type="button">Šikmo</button>
+      <button id="vAlong" type="button">Podél údolí</button>
+      <button id="vSide" type="button">Z boku</button>
+      <button id="auto" type="button" aria-pressed="false">Otáčet</button>
+    </div>
+    <span class="pol c-map" id="pol"></span>
+  </div>
+
+  <section class="variant" id="secMap" aria-label="Scéna">
+    <div class="slide" id="slide" data-mode="3d" data-color="mode">
+      <div class="s-top">
+        <h3 class="s-title">Údolí stability a rozpadové řady</h3>
+        <p class="s-meta" id="meta"></p>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="cv" role="img" aria-label="Mapa atomových jader podle počtu neutronů a protonů s vyznačenou rozpadovou řadou"></canvas>
+        <p class="hint">klik na jádro: rozpadová řada · klik vedle: pauza · <span class="m2">tažením posun</span><span class="m3">tažením otáčení</span></p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption m3">Každý sloupek je jedno jádro. Jeho výška ukazuje, kolik energie jádro svými rozpady ještě uvolní. <b>Stabilní jádra leží na dně údolí.</b> Ostatní se rozpadají a každým rozpadem sestoupí o kus níž, dokud neskončí na dně.</p>
+          <p class="s-caption m2">Každý čtvereček je jedno jádro: vodorovně počet neutronů, svisle počet protonů. <b>Stabilní jádra tvoří úzký pás.</b> Lehká mají neutronů a protonů zhruba stejně, těžká potřebují neutronů víc. Jádra mimo pás se rozpadají směrem k němu.</p>
+          <ul class="legend">
+            <li><span class="sw sw-s"></span>stabilní</li>
+            <li class="lm"><span class="sw sw-b"></span>moc neutronů: β⁻</li>
+            <li class="lm"><span class="sw sw-p"></span>moc protonů: β⁺ nebo záchyt e⁻</li>
+            <li class="lm"><span class="sw sw-a"></span>příliš těžké: α</li>
+            <li class="lm"><span class="sw sw-x"></span>jiný rozpad</li>
+            <li class="lh"><span class="sw sw-grad"></span>poločas: zlomek sekundy → miliardy let</li>
+            <li><span class="sw sw-dot"></span>právě sledované jádro</li>
+          </ul>
+          <p class="s-caption map-expl"><b>Co znamenají barvy.</b> Modrá „moc neutronů“ neznamená víc neutronů než protonů, to mají všechna těžší jádra. Znamená víc neutronů, než mají stabilní izotopy téhož prvku: jádro leží v mapě vedle černého pásu na straně neutronů a rozpad β⁻ ho posune zpět k pásu. Červená je totéž na straně protonů.</p>
+          <p class="s-caption">Zelená „příliš těžká“ jsou jádra, která se rozpadají α. Patří k nim všechna jádra za olovem a bismutem. Neutronů mohou mít tak akorát, jenže černý pás tam končí: s 84 a více protony už elektrické odpuzování nedovolí žádné stabilní jádro. Jádro se proto zmenšuje rozpadem α, který ubere 2 protony i 2 neutrony. Poměr neutronů k protonům se tím zvětší a jádru začnou neutrony přebývat. Proto se v řadě uranu střídají zelené kroky α a modré kroky β⁻. Rozpadem α se rozpadají i některá lehčí jádra s nedostatkem neutronů, v mapě jsou to zelená políčka nad červenými.</p>
+        </div>
+        <div class="fm" id="fm" aria-live="polite"></div>
+      </div>
+      <p class="fm-note" style="margin:0">U každého jádra je zobrazen jen jeho nejčastější způsob rozpadu. Kroky animace trvají stejně dlouho, skutečné poločasy se liší od zlomků sekundy po miliardy let. Výška sloupku je energie, kterou jádro uvolní všemi rozpady až ke stabilnímu jádru (uran-238 asi 52 MeV). Data: 2 824 jader se Z ≤ 100 a poločasem delším než mikrosekunda. Běžná jádra podle ICRP 107 (knihovna radioactivedecay), okraje mapy podle tabulek NUBASE a AME (balíček mendeleev). Podrobná mapa: <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html" target="_blank" rel="noopener">IAEA Live Chart of Nuclides</a>.</p>
+    </div>
+  </section>
+
+  <section class="variant" id="ov" aria-label="Přehled rozpadů a poločasu" hidden>
+    <div class="slide" id="sA">
+      <div class="s-top">
+        <h3 class="s-title">Druhy rozpadu: <span id="aName">rozpad α</span></h3>
+        <p class="s-meta" id="aMeta"></p>
+      </div>
+      <div class="stage" id="stA">
+        <canvas id="cvA" role="img" aria-label="Animace vybraného druhu rozpadu: co se děje v jádře, kam se jádro posune v mapě jader a co záření zastaví"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption" id="aCap"></p>
+          <p class="s-caption" id="aPen"></p>
+          <ul class="legend">
+            <li><span class="sw sw-pr"></span>proton</li>
+            <li><span class="sw sw-ne"></span>neutron</li>
+            <li><span class="sw sw-r" style="background:#2f9e44"></span>částice α</li>
+            <li><span class="sw sw-r" style="background:#2c5fd6"></span>elektron e⁻</li>
+            <li><span class="sw sw-r" style="background:#e5483b"></span>pozitron e⁺</li>
+            <li><svg class="ic" viewBox="0 0 30 16" aria-hidden="true" style="stroke:#7d8493"><path d="M2 8c3-6 5-6 7 0s4 6 7 0 5-6 7 0"/><path d="M23 4l5 4-5 4"/></svg>foton γ</li>
+            <li><svg class="ic" viewBox="0 0 30 16" aria-hidden="true" style="stroke:#7d8493"><circle cx="15" cy="8" r="5.5" stroke-dasharray="3 2.5"/></svg>neutrino ν</li>
+          </ul>
+        </div>
+        <div class="fm" id="aFm"></div>
+      </div>
+    </div>
+
+
+    <div class="slide" id="sK">
+      <div class="s-top">
+        <h3 class="s-title">Jedno jádro, více cest: draslík-40</h3>
+        <p class="s-meta">větvení rozpadu · T = 1,25 mld. let</p>
+      </div>
+      <div class="stage" id="stK">
+        <canvas id="cvK" role="img" aria-label="Draslík-40 se rozpadá dvěma cestami: na vápník-40 a na argon-40, s počítadlem rozpadů"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">Některá jádra se mohou rozpadnout více způsoby. Draslík-40 má 19 protonů a 21 neutronů, obojí liché číslo. Oba jeho sousedé, <b>vápník-40</b> (20 + 20) a <b>argon-40</b> (18 + 22), mají sudé počty a jsou pevněji vázané. Draslík-40 se proto může vydat k jednomu i k druhému.</p>
+          <p class="s-caption">Kterou cestou se konkrétní jádro vydá, je náhoda, ale <b>pravděpodobnosti jsou pevné</b>: asi 89 % jader se rozpadem β⁻ změní na vápník, asi 11 % záchytem elektronu na argon. Poločas 1,25 miliardy let platí pro jádro jako celek, ne zvlášť pro každou cestu.</p>
+          <p class="s-caption">Argon, který tvoří skoro 1 % vzduchu, je téměř celý argon-40 z rozpadu draslíku v horninách. Poměr draslíku a argonu v hornině proto slouží k určení jejího stáří (<b>draslíko-argonová metoda</b>). Mapa jader ukazuje vždy jen nejčastější cestu.</p>
+        </div>
+        <div class="fm">
+          <div class="fm-row sub" style="font-size:.7em"><span><sup>40</sup>K → <sup>40</sup>Ca + e⁻ + ν̄</span><b class="res" style="font-weight:400">89,3 %</b></div>
+          <div class="fm-row sub" style="font-size:.7em"><span><sup>40</sup>K + e⁻ → <sup>40</sup>Ar + ν</span><b class="res" style="font-weight:400">10,7 %</b></div>
+          <div class="fm-row sub" style="font-size:.7em"><span><sup>40</sup>K → <sup>40</sup>Ar + e⁺ + ν</span><span>0,001 %</span></div>
+          <p class="fm-text" id="kTxt"></p>
+          <dl class="fm-legend"><dt>β⁻</dt><dd>neutron → proton, vzniká vápník</dd><dt>e⁻ záchyt</dt><dd>jádro pohltí elektron z obalu, proton → neutron, vzniká argon</dd><dt>γ</dt><dd>argon-40 většinou vznikne vybuzený a vyzáří foton γ 1,46 MeV</dd></dl>
+          <p class="fm-note">Podle fotonů 1,46 MeV se měří draslík v horninách, potravinách i v lidském těle.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sB">
+      <div class="s-top">
+        <h3 class="s-title">Poločas rozpadu</h3>
+        <p class="s-meta" id="bMeta"></p>
+      </div>
+      <div class="stage" id="stB">
+        <canvas id="cvB" role="img" aria-label="Simulace rozpadu 400 jader a graf počtu nerozpadlých jader v čase"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">Poločas rozpadu <i>T</i> je doba, za kterou se rozpadne <b>polovina jader</b> ve vzorku. Za další poločas se rozpadne polovina ze zbytku, takže zbude čtvrtina, potom osmina a tak dál. Po deseti poločasech zbude zhruba tisícina.</p>
+          <p class="s-caption">Jedno jádro se rozpadá <b>náhodně</b>. Žluté jádro se může rozpadnout hned, nebo vydržet mnohem déle než <i>T</i>. Poločas je vlastnost daného druhu jádra. Prakticky nezávisí na množství látky, teplotě, tlaku ani na tom, v jaké sloučenině atom je.</p>
+          <ul class="legend">
+            <li><span class="sw sw-r" style="background:#2c5fd6"></span>ještě nerozpadlé jádro</li>
+            <li><span class="sw sw-r" style="background:#e3e5ea"></span>rozpadlé jádro</li>
+            <li><span class="sw sw-r" style="background:#fff;border:3px solid #ffd43b"></span>sledované jádro</li>
+          </ul>
+        </div>
+        <div class="fm" id="bFm">
+          <div class="fm-row"><span class="sym b it">N</span><span>=</span><span><i>N</i><sub>0</sub></span><span>·</span><span>(<span class="frac"><span class="num">1</span><span class="den">2</span></span>)<sup><i>t</i>/<i>T</i></sup></span></div>
+          <div class="fm-row sub"><span class="b"><i>N</i></span><span>=</span><span>400 · (1/2)<sup id="bExp">0</sup></span><span>≈</span><b class="res" style="font-weight:400" id="bRes">400</b></div>
+          <p class="fm-text">V simulaci zbývá <b id="bSim">400</b> jader. <span id="bTt"></span></p>
+          <dl class="fm-legend"><dt>N</dt><dd>počet jader, která se ještě nerozpadla</dd><dt>N₀</dt><dd>počet jader na začátku (tady 400)</dd><dt>t</dt><dd>uplynulý čas</dd><dt>T</dt><dd>poločas rozpadu</dd></dl>
+          <p class="fm-note">Vzorec platí pro velký počet jader. O jednom jádru lze říct jen to, že se během jednoho poločasu rozpadne s pravděpodobností 1/2.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sC">
+      <div class="s-top">
+        <h3 class="s-title">Jak dlouhé bývají poločasy</h3>
+        <p class="s-meta">logaritmická osa</p>
+      </div>
+      <div class="stage" id="stC" style="aspect-ratio:1040/400">
+        <canvas id="cvC" role="img" aria-label="Poločasy vybraných jader na logaritmické ose od mikrosekund po miliardy let"></canvas>
+        <p class="hint">klikněte na jádro: jeho rozpadová řada v mapě</p>
+      </div>
+      <p class="s-caption" style="margin:0">Poločasy se liší o víc než dvacet řádů. Při stejném počtu jader září látka s krátkým poločasem silně, ale rychle zmizí. Látka s dlouhým poločasem září slabě, zato miliony až miliardy let. Proto jsou v Zemi od jejího vzniku dodnes uran-238 a thorium-232. Krátce žijící jádra jako radon-222 nebo polonium-214 najdeme jen proto, že pořád vznikají z rozpadu uranu.</p>
+    </div>
+  </section>
+
+  <section class="variant" id="use" aria-label="Využití radioaktivity" hidden>
+    <div class="slide" id="sU">
+      <div class="s-top">
+        <h3 class="s-title" id="uTitle">Využití</h3>
+        <p class="s-meta" id="uMeta"></p>
+      </div>
+      <div class="stage" id="stU">
+        <canvas id="cvU" role="img" aria-label="Náčrt vybraného využití radioaktivity"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <div id="uCap"></div>
+          <div id="uWhy"></div>
+        </div>
+        <div class="fm" id="uFm"></div>
+      </div>
+    </div>
+
+    <div class="slide" id="sD">
+      <div class="s-top">
+        <h3 class="s-title">Kolik je kolik: dávky záření</h3>
+        <p class="s-meta">efektivní dávka v mSv, logaritmická osa</p>
+      </div>
+      <div class="stage" id="stD" style="aspect-ratio:1040/420">
+        <canvas id="cvD" role="img" aria-label="Efektivní dávky z běžných vyšetření, přírody a limity na logaritmické ose"></canvas>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption"><b>Becquerel</b> (Bq) říká, kolik jader se za sekundu rozpadne. <b>Gray</b> (Gy) říká, kolik energie záření předá jednomu kilogramu tkáně. <b>Sievert</b> (Sv) navíc zohlední druh záření: částice α poškodí tkáň asi dvacetkrát víc než γ se stejnou předanou energií.</p>
+          <p class="s-caption">Ozáření se nevyhneme. V Česku dostaneme z přírody za rok zhruba 3 až 6 mSv, většinu z radonu v domech. Radioterapie dává nádoru desítky Gy, ale jen do malého objemu, proto ji na této ose nesrovnáváme s dávkou pro celé tělo.</p>
+        </div>
+        <div class="fm" id="dFm">
+          <div class="fm-row"><span class="sym b it">H</span><span>=</span><span><span class="it">w</span><sub>R</sub></span><span>·</span><span class="it">D</span></div>
+          <div class="fm-row sub"><span class="b"><i>H</i></span><span>=</span><b id="dW" style="font-weight:400">1</b><span>·</span><b id="dD" style="font-weight:400">1 mGy</b><span>=</span><b class="res" style="font-weight:400" id="dH">1 mSv</b></div>
+          <p class="fm-text" id="dTxt"></p>
+          <dl class="fm-legend"><dt>D</dt><dd>absorbovaná dávka, gray: 1 Gy = 1 J/kg</dd><dt>w<sub>R</sub></dt><dd>radiační váhový faktor: γ, rentgen a β 1, protony 2, α 20, neutrony 2,5 až 20 podle energie</dd><dt>H</dt><dd>ekvivalentní dávka, sievert (Sv)</dd><dt>A</dt><dd>aktivita, becquerel: 1 Bq = 1 rozpad za sekundu</dd></dl>
+          <p class="fm-note">Pro celé tělo se počítá efektivní dávka: dávky v jednotlivých orgánech se sečtou s tkáňovými váhovými faktory. Čísla na ose jsou efektivní dávky.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="variant" id="sto" aria-label="Příběh radioaktivního skauta" hidden>
+    <div class="slide" id="sS">
+      <div class="s-top">
+        <h3 class="s-title" id="sTitle">Radioaktivní skaut</h3>
+        <p class="s-meta" id="sMeta"></p>
+      </div>
+      <div class="stage" id="stS">
+        <canvas id="cvS" role="img" aria-label="Komiksový panel z příběhu Davida Hahna"></canvas>
+        <p class="hint">klikněte do obrázku: další panel</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <div id="sCap"></div>
+        </div>
+        <div class="fm" id="sFm"></div>
+      </div>
+      <p class="fm-note" style="margin:0">Podle: Ken Silverstein, <i>The Radioactive Boy Scout</i> (<a href="https://harpers.org/archive/1998/11/the-radioactive-boy-scout/" target="_blank" rel="noopener">Harper's Magazine 1998</a>, <a href="https://www.penguinrandomhouse.com/books/167319/the-radioactive-boy-scout-by-ken-silverstein/" target="_blank" rel="noopener">kniha 2004</a>), <a href="https://en.wikipedia.org/wiki/David_Hahn" target="_blank" rel="noopener">Wikipedie (David Hahn)</a>, <a href="https://world-nuclear-news.org/Articles/Radioactive-Boy-Scout-arrested" target="_blank" rel="noopener">World Nuclear News 2007</a>, <a href="https://www.foxnews.com/story/radioactive-boy-scout-sentenced-to-90-days-for-stealing-smoke-detectors" target="_blank" rel="noopener">AP 2007</a>, Ars Technica <a href="https://arstechnica.com/science/2016/11/this-fall-the-radioactive-boy-scout-died-at-age-39/" target="_blank" rel="noopener">2016</a> a <a href="https://tagteam.harvard.edu/hub_feeds/3381/feed_items/2223636" target="_blank" rel="noopener">2017</a>. Postava je kreslená schematicky. Hlásiče kouře, punčošky ani svítící ciferníky nikdy nerozebírejte: nebezpečný je hlavně prach s alfa zářičem, který se dostane do těla.</p>
+    </div>
+  </section>
+
+  <section class="variant" id="intro" aria-label="Úvod" hidden>
+    <div class="slide" id="sI">
+      <div class="s-top">
+        <h3 class="s-title">Úvod: co na této stránce najdete</h3>
+        <p class="s-meta">radioaktivita od jádra po aplikace</p>
+      </div>
+      <div class="cards">
+        <div class="card2 here"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#ffe36e" stroke="#1d1d1f" stroke-width="2"/><path d="M15 9v7l4 3" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Úvod</h4><p>Právě jste tady: proč se jádra vůbec rozpadají, odkud se v přírodě vzaly radioaktivní izotopy a co se děje s látkou, která záření pohltí.</p></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="4" width="7" height="7" fill="#1d1d1f"/><rect x="11" y="11" width="7" height="7" fill="#1d1d1f"/><rect x="18" y="18" width="7" height="7" fill="#1d1d1f"/><rect x="4" y="11" width="7" height="7" fill="#ffc3b8"/><rect x="18" y="11" width="7" height="7" fill="#b9d0ff"/><rect x="11" y="18" width="7" height="7" fill="#b9d0ff"/></svg>Mapa 2D a Údolí 3D</h4><p>Mapa 2 824 atomových jader uspořádaných podle počtu protonů a neutronů. Stabilní jádra tvoří úzký pás, ve 3D „dno údolí“. Klikněte na libovolné jádro a uvidíte jeho rozpadovou řadu krok za krokem: druh záření, poločas a nové jádro.</p><button class="go" type="button" data-go="3d">Otevřít mapu</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="15" r="7" fill="#ffc3b8" stroke="#1d1d1f" stroke-width="2"/><circle cx="24" cy="8" r="3.5" fill="#2f9e44"/><path d="M17 12l4-3" stroke="#1d1d1f" stroke-width="2"/></svg>Přehled</h4><p>Animace druhů rozpadu (α, β⁻, β⁺, záchyt elektronu, γ, štěpení): co se děje v jádře, kam se jádro posune v mapě a co které záření zastaví. Poločas rozpadu se simulací 400 jader a škála poločasů od mikrosekund po miliardy let.</p><button class="go" type="button" data-go="prehled">Otevřít přehled</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="12" r="6" fill="#ffc3b8" stroke="#1d1d1f" stroke-width="1.8"/><circle cx="19" cy="12" r="6" fill="#b9d0ff" stroke="#1d1d1f" stroke-width="1.8"/><circle cx="15" cy="20" r="6" fill="#ffc3b8" stroke="#1d1d1f" stroke-width="1.8"/></svg>Stavebnice</h4><p>Přidávejte protony a neutrony a sledujte, jaký prvek a izotop vznikl, jestli je stabilní a jak se případně rozpadá. Vedle je výřez mapy jader a tři úkoly k vyzkoušení.</p><button class="go" type="button" data-go="stavebnice">Otevřít stavebnici</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="#eef2fb" stroke="#1d1d1f" stroke-width="2"/><path d="M8 15h14M15 8v14" stroke="#e5483b" stroke-width="3"/></svg>Využití</h4><p>Dvanáct aplikací: PET, scintigrafie, radiojód, gama nůž, brachyterapie, radiofarmaka, hlásič kouře, kontrola svarů, sterilizace, datování uhlíkem, atomová baterie na Marsu a pro srovnání rentgen. U každé najdete izotop, druh záření, dávku a ochranu. Na konci stupnice dávek v mSv.</p><button class="go" type="button" data-go="vyuziti">Otevřít využití</button></div>
+        <div class="card2"><h4><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="7" r="4" fill="#fbfbfa" stroke="#1d1d1f" stroke-width="2"/><path d="M15 11v9M15 20l-5 7M15 20l5 7M15 14l-6 4M15 14l6 4" stroke="#1d1d1f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Příběh</h4><p>David Hahn, americký skaut, který si v 90. letech chtěl v zahradní kůlně postavit jaderný reaktor z hlásičů kouře, punčošek do lamp a starých hodin. Komiks o dvanácti obrázcích, u každého s fyzikálním vysvětlením.</p><button class="go" type="button" data-go="skaut">Otevřít příběh</button></div>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption"><b>Doporučené pořadí pro samostudium:</b> Úvod, Přehled, Mapa, Stavebnice, Využití a nakonec Příběh. Každá část ale dává smysl i samostatně.</p>
+        </div>
+        <div>
+          <ul class="howto">
+            <li>Nahoře je lišta s ovládáním. Ovládání patřící ke slidu, který máte na obrazovce, je <b>orámované modře</b>, ostatní je šedé.</li>
+            <li>Kliknutím do animace ji pozastavíte nebo spustíte.</li>
+            <li>Rámeček se vzorcem vpravo pod obrázkem vždy počítá s čísly z aktuálního nastavení.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sW">
+      <div class="s-top">
+        <h3 class="s-title">Proč se jádra rozpadají</h3>
+        <p class="s-meta">silná jaderná síla proti elektrickému odpuzování</p>
+      </div>
+      <div class="stage" id="stW">
+        <canvas id="cvW" role="img" aria-label="Náčrt jádra se silami a graf vazebné energie na nukleon"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">Jádro drží pohromadě <b>silná jaderná síla</b>. Je to nejsilnější ze známých sil, ale dosáhne jen asi na 2 fm, zhruba na průměr nukleonu. Každý nukleon proto drží jen své nejbližší sousedy. Protony se navíc <b>elektricky odpuzují</b>, a to na jakoukoli vzdálenost: každý proton odpuzuje všechny ostatní protony v jádře.</p>
+          <p class="s-caption">Protony a neutrony obsazují v jádře každé své energetické hladiny, podobně jako elektrony v obalu. Nejvýhodnější je proto, když jich je zhruba stejně: tak to vypadá u lehkých jader. Těžká jádra potřebují neutronů víc, protože neutrony přidávají „lepidlo“ silné síly, ale nepřidávají odpuzování. Když je neutronů příliš, vyplatí se jednomu z nich změnit na proton (β⁻), při přebytku protonů naopak (β⁺). U nejtěžších jader je odpuzování tak silné, že se jádru vyplatí zbavit se pevně svázaného kousku, částice α, nebo se rozštěpit.</p>
+          <p class="s-caption">Rozpad je možný jen tehdy, když mají produkty <b>dohromady menší hmotnost</b> než původní jádro. Rozdíl se uvolní jako energie podle E = mc². Tahle podmínka ale nestačí: některé možné rozpady trvají déle než stáří vesmíru. Kdy přesně se jedno jádro rozpadne, je náhoda, kterou řídí kvantová fyzika (u rozpadu α takzvaný tunelový jev). Proto umíme předpovědět jen pravděpodobnost, tedy poločas.</p>
+        </div>
+        <div class="fm">
+          <div class="fm-row"><span class="it b">E</span><span>=</span><span>Δ<i>m</i></span><span>·</span><span><i>c</i>²</span></div>
+          <div class="fm-row sub"><span>Δ<i>m</i> = <i>m</i>(²³⁸U) − <i>m</i>(²³⁴Th) − <i>m</i>(⁴He) ≈ 0,004&nbsp;58&nbsp;u</span></div>
+          <div class="fm-row sub"><span class="b"><i>E</i></span><span>≈</span><span>0,004&nbsp;58 · 931,5&nbsp;MeV ≈</span><b class="res" style="font-weight:400">4,27 MeV</b></div>
+          <dl class="fm-legend"><dt>E</dt><dd>uvolněná energie (pro rozpad α uranu-238)</dd><dt>Δm</dt><dd>úbytek hmotnosti v atomových jednotkách u</dd><dt>c</dt><dd>rychlost světla; 1 u · c² = 931,5 MeV</dd></dl>
+          <p class="fm-note">Úbytek je jen asi dvě tisíciny procenta hmotnosti jádra, ale na jeden atom je to zhruba milionkrát víc energie, než uvolní jedna molekula při hoření.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sN">
+      <div class="s-top">
+        <h3 class="s-title">Odkud se izotopy vzaly</h3>
+        <p class="s-meta" id="nMeta"></p>
+      </div>
+      <div class="stage" id="stN">
+        <canvas id="cvN" role="img" aria-label="Časová osa vzniku prvků a sloupce, kolik radioaktivních jader zbylo od vzniku Země"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption"><b>Velký třesk</b> vytvořil jen vodík, helium a trochu lithia. Těžší prvky až po železo vznikly <b>slučováním jader ve hvězdách</b>. Prvky těžší než železo vznikají hlavně pohlcováním neutronů: pomalu v nitru starých rudých obrů a velmi rychle při srážkách neutronových hvězd a možná i v některých supernovách. Jádra s přebytkem neutronů se pak řadou rozpadů β⁻ dostanou do údolí stability.</p>
+          <p class="s-caption">Z oblaku plynu a prachu s těmito prvky vznikla před 4,6 miliardy let Sluneční soustava a Země. Od té doby se radioaktivní jádra rozpadají a <b>dodnes zbyla jen ta s velmi dlouhým poločasem</b>, například uran-238, uran-235, thorium-232, draslík-40. Krátce žijící přírodní izotopy jako radium, radon nebo polonium stále vznikají z rozpadu uranu a thoria. Uhlík-14 a tritium vznikají v atmosféře působením kosmického záření.</p>
+          <p class="s-caption">Izotopy pro medicínu a průmysl vyrábějí lidé: v <b>jaderných reaktorech</b> ozařováním neutrony nebo ze štěpení (kobalt-60, iridium-192, molybden-99 pro technecium, jód-131, lutecium-177, americium-241 z plutonia) a v <b>cyklotronech</b> ostřelováním protony (fluor-18 pro PET).</p>
+        </div>
+        <div class="fm">
+          <div class="fm-row"><span class="sym b it">N</span><span>/</span><span><i>N</i><sub>0</sub></span><span>=</span><span>(<span class="frac"><span class="num">1</span><span class="den">2</span></span>)<sup><i>t</i>/<i>T</i></sup></span></div>
+          <div class="fm-row sub"><span id="nSub"></span><b class="res" style="font-weight:400" id="nRes"></b></div>
+          <p class="fm-text" id="nTxt"></p>
+          <dl class="fm-legend"><dt>t</dt><dd>stáří Země, asi 4,54 miliardy let</dd><dt>T</dt><dd>poločas izotopu</dd><dt>N/N₀</dt><dd>jaká část jader od vzniku Země zbyla</dd></dl>
+          <p class="fm-note">Platí jen pro jádra, která od vzniku Země nově nevznikají. Radium vzniká stále z uranu, proto ho v přírodě najdeme, i když by se jinak dávno rozpadlo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="sR">
+      <div class="s-top">
+        <h3 class="s-title">Co znamená, že látka záření „zastaví“</h3>
+        <p class="s-meta" id="rMeta"></p>
+      </div>
+      <div class="stage" id="stR">
+        <canvas id="cvR" role="img" aria-label="Průchod záření vrstvami látky a zvětšený pohled na ionizaci atomů"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">Záření v látce předává svou energii <b>elektronům atomů</b>: vyrazí je z obalu (<b>ionizace</b>) nebo je vybudí na vyšší hladinu. Z neutrálního atomu tak vznikne kladný iont a volný elektron. Na jednu ionizaci se ve vzduchu spotřebuje v průměru asi 34 eV (část energie jde i na vybuzení atomů). Když částice předá všechnu energii, zastaví se: říkáme, že ji látka pohltila.</p>
+          <p class="s-caption" id="rTxt"></p>
+          <p class="s-caption"><b>Co se pak stane s atomy:</b> většina iontů a elektronů se během zlomku sekundy znovu spojí a energie se změní v nepatrné teplo. Kde se ale rozbila chemická vazba, mohou vzniknout nové molekuly: ve vodě vznikají velmi reaktivní radikály, v živé buňce se může poškodit DNA. Proto záření škodí. Ozářením zářením α, β nebo γ běžných energií se ale látka <b>radioaktivní nestává</b>: jádra atomů zůstanou stejná. Výjimkou jsou neutrony, které jádra pohlcují a mohou je změnit na radioaktivní.</p>
+        </div>
+        <div class="fm" id="rFm"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="variant" id="stav" aria-label="Stavebnice jader" hidden>
+    <div class="slide" id="sX">
+      <div class="s-top">
+        <h3 class="s-title">Postav si jádro</h3>
+        <p class="s-meta" id="xMeta"></p>
+      </div>
+      <div class="stage" id="stX">
+        <canvas id="cvX" role="img" aria-label="Jádro složené z protonů a neutronů, elektronový obal a výřez mapy jader kolem postaveného jádra"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div class="s-left">
+          <p class="s-caption">Tlačítky nahoře přidávejte a ubírejte <b>protony</b> a <b>neutrony</b>. Počet protonů Z určuje, o jaký <b>prvek</b> jde: šest protonů má vždy uhlík. Počet neutronů rozhoduje jen o tom, který je to <b>izotop</b> daného prvku. Neutrální atom má navíc tolik elektronů, kolik je v jádře protonů.</p>
+          <p class="s-caption">Vpravo vidíte výřez mapy jader kolem vašeho jádra. Černá políčka jsou stabilní jádra, barevná radioaktivní. Zkuste, jak málo stačí, aby se stabilní jádro stalo radioaktivním.</p>
+          <ol class="tasks">
+            <li>Kolik neutronů unese uhlík, než se začne rozpadat? Kterým rozpadem?</li>
+            <li>Najděte prvek, který má nejvíc stabilních izotopů. (Nápověda: hledejte kolem Z = 50.)</li>
+            <li>Postavte olovo-208 a přidejte jeden proton. Proč už nic nad bismutem není stabilní?</li>
+          </ol>
+        </div>
+        <div class="fm" id="xFm"></div>
+      </div>
+    </div>
+  </section>
+  <footer class="pfoot">
+    <p>Údolí stability · interaktivní doplněk výuky pro střední školy. Vydáno pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener license">Creative Commons Uveďte původ-Zachovejte licenci 4.0 (CC BY-SA 4.0)</a>.</p>
+    <p>Podněty a připomínky pište autorovi na <a href="mailto:matej.forman@gmail.com">matej.forman@gmail.com</a>.</p>
+  </footer>
+</div>
+
+<script src="js/lang.js"></script>
+<script src="js/data.js"></script>
+<script src="js/texty-cs.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/prehled.js"></script>
+<script src="js/vyuziti-pribeh.js"></script>
+<script src="js/uvod.js"></script>
+<script src="js/stavebnice.js"></script>
+<script src="js/ovladani.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>
