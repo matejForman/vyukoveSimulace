@@ -200,6 +200,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .lang a{font:600 14px/1 system-ui,sans-serif;letter-spacing:.04em;padding:7px 10px;border-radius:8px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);color:inherit;text-decoration:none}
 .lang a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang a:not([aria-current]):hover{border-color:var(--accent)}
+.pfoot{margin:48px 0 24px;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:14px;line-height:1.5;opacity:.8}
+.pfoot p{margin:.25em 0}
+.pfoot a{color:inherit}
 </style>
 </head>
 <body>
@@ -207,7 +210,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <header class="intro">
     <nav class="lang" aria-label="Jazyk / Language"><a href="udoliStability.html" data-l="cs" lang="cs">CZ</a><a href="udoliStability-en.html" data-l="en" lang="en">EN</a></nav>
     <h1>Valley of Stability</h1>
-    <p>A map of atomic nuclei. Click a nucleus to see how it decays step by step, what radiation it emits and how long it takes. The Introduction explains why nuclei decay, where isotopes come from and what happens when radiation is absorbed. Overview describes the individual decay types and the half-life, Applications shows what radioactivity is used for and what the doses are, and Story tells of a boy scout who wanted to build a reactor at home.</p>
+    <p>An interactive supplement to physics lessons for secondary schools: radioactivity, the stability of atomic nuclei and how they decay. Suitable both for class and for self-study.</p>
   </header>
 
   <div class="bar" id="bar" data-mode="map" role="group" aria-label="Animation controls">
@@ -686,6 +689,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       </div>
     </div>
   </section>
+  <footer class="pfoot">
+    <p>Valley of Stability · an interactive teaching supplement for secondary schools. Published under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution 4.0 (CC BY 4.0)</a> licence.</p>
+    <p>Suggestions and comments are welcome: write to the author at <a href="mailto:matej.forman@gmail.com">matej.forman@gmail.com</a>.</p>
+  </footer>
 </div>
 
 <script>

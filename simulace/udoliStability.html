@@ -200,6 +200,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .lang a{font:600 14px/1 system-ui,sans-serif;letter-spacing:.04em;padding:7px 10px;border-radius:8px;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);color:inherit;text-decoration:none}
 .lang a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
 .lang a:not([aria-current]):hover{border-color:var(--accent)}
+.pfoot{margin:48px 0 24px;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:14px;line-height:1.5;opacity:.8}
+.pfoot p{margin:.25em 0}
+.pfoot a{color:inherit}
 </style>
 </head>
 <body>
@@ -207,7 +210,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <header class="intro">
     <nav class="lang" aria-label="Jazyk / Language"><a href="udoliStability.html" data-l="cs" lang="cs">CZ</a><a href="udoliStability-en.html" data-l="en" lang="en">EN</a></nav>
     <h1>Údolí stability</h1>
-    <p>Mapa atomových jader. Klikněte na jádro a uvidíte, jak se krok za krokem rozpadá, jaké záření přitom vysílá a jak dlouho to trvá. Úvod vysvětluje, proč se jádra rozpadají, odkud se izotopy vzaly a co se děje při pohlcení záření. Přehled popisuje jednotlivé druhy rozpadu a poločas rozpadu, Využití ukazuje, k čemu se radioaktivita používá a jaké jsou dávky, a Příběh vypráví o skautovi, který si chtěl doma postavit reaktor.</p>
+    <p>Interaktivní doplněk výuky fyziky určený pro střední školy: radioaktivita, stabilita atomových jader a jejich rozpad. Hodí se do hodiny i k samostudiu.</p>
   </header>
 
   <div class="bar" id="bar" data-mode="map" role="group" aria-label="Ovládání animace">
@@ -686,6 +689,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       </div>
     </div>
   </section>
+  <footer class="pfoot">
+    <p>Údolí stability · interaktivní doplněk výuky pro střední školy. Vydáno pod licencí <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noopener license">Creative Commons Uveďte původ 4.0 (CC BY 4.0)</a>.</p>
+    <p>Podněty a připomínky pište autorovi na <a href="mailto:matej.forman@gmail.com">matej.forman@gmail.com</a>.</p>
+  </footer>
 </div>
 
 <script>
