@@ -1,639 +1,192 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-Arm Pendulum with Path Tracing</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 20px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        h1 {
-            text-align: center;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        .subtitle {
-            text-align: center;
-            font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 20px;
-        }
-        .controls {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            backdrop-filter: blur(10px);
-        }
-        .control-row {
-            display: flex;
-            gap: 30px;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-        }
-        .control-group {
-            flex: 1;
-            min-width: 200px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            font-size: 14px;
-        }
-        input[type="range"] {
-            width: 100%;
-            height: 6px;
-            border-radius: 3px;
-            background: rgba(255, 255, 255, 0.3);
-            outline: none;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #4CAF50;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-        input[type="range"]::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #4CAF50;
-            cursor: pointer;
-            border: none;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-        .value-display {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: bold;
-            min-width: 50px;
-            text-align: center;
-        }
-        .buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 15px;
-        }
-        button {
-            padding: 12px 24px;
-            font-size: 16px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-        }
-        #startBtn {
-            background: #4CAF50;
-            color: white;
-        }
-        #pauseBtn {
-            background: #ff9800;
-            color: white;
-        }
-        #clearBtn {
-            background: #f44336;
-            color: white;
-        }
-        #resetBtn {
-            background: #2196F3;
-            color: white;
-        }
-        canvas {
-            display: block;
-            margin: 0 auto;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-        }
-        .info {
-            text-align: center;
-            margin-top: 15px;
-            font-size: 13px;
-            opacity: 0.8;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaotické kyvadlo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="spolecne/nacrtek.css">
 </head>
 <body>
-    <!-- Navigace - vlož na začátek <body> v kyvadlo.html -->
-<style>
-.nav-back {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 1000;
-}
+<div class="wrap">
+  <header class="intro">
+    <a class="back" href="../index.html">← Výukové simulace</a>
+    <h1>Chaotické kyvadlo</h1>
+    <p>Kyvadlo z několika ramen spojených klouby. Jeho pohyb je přesně dán fyzikálními zákony, a přesto ho nelze dlouhodobě předpovědět: nepatrná změna na začátku vede k úplně jinému pohybu.</p>
+  </header>
 
-.nav-back a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 20px;
-    background: rgba(255, 255, 255, 0.95);
-    color: #667eea;
-    text-decoration: none;
-    border-radius: 10px;
-    font-weight: 600;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+  <div class="bar" role="group" aria-label="Ovládání simulace">
+    <button type="button" id="run">Pozastavit</button>
+    <button type="button" id="reset">Znovu</button>
+    <button type="button" id="clear">Smazat stopy</button>
+    <div class="ctl"><span style="font-weight:600">Ramena</span><div class="seg" id="seg"><button type="button" data-n="1">1</button><button type="button" data-n="2" aria-pressed="true">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button></div></div>
+    <div class="ctl"><label for="sa">Výchylka</label><input id="sa" type="range" min="5" max="180" step="1" value="120"><output id="oa" for="sa"></output></div>
+    <div class="ctl"><label for="sl">Poslední rameno</label><input id="sl" type="range" min="0.5" max="2" step="0.1" value="1"><output id="ol" for="sl"></output></div>
+    <div class="ctl"><label for="sm">Poslední závaží</label><input id="sm" type="range" min="0.5" max="3" step="0.1" value="1"><output id="om" for="sm"></output></div>
+    <div class="ctl"><label><input type="checkbox" id="twin" checked> Dvojče</label></div>
+    <div class="ctl"><label for="ss">Rychlost</label><select id="ss"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select></div>
+  </div>
 
-.nav-back a:hover {
-    background: #667eea;
-    color: white;
-    transform: translateX(-3px);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-}
-
-.nav-back .arrow {
-    font-size: 1.2em;
-    transition: transform 0.3s ease;
-}
-
-.nav-back a:hover .arrow {
-    transform: translateX(-3px);
-}
-</style>
-
-<nav class="nav-back">
-    <a href="../index.html">
-        <span class="arrow">←</span>
-        <span>Zpět na přehled</span>
-    </a>
-</nav>
-    
-    <div class="container">
-        <h1>🎯 Multi-Arm Pendulum Simulator</h1>
-        <p class="subtitle">Watch deterministic chaos emerge with 3+ arms</p>
-        
-        <div class="controls">
-            <div class="control-row">
-                <div class="control-group">
-                    <label>Number of Arms: <span class="value-display" id="armsValue">2</span></label>
-                    <input type="range" id="armsSlider" min="1" max="5" value="2" step="1">
-                </div>
-                <div class="control-group">
-                    <label>Last Weight Mass: <span class="value-display" id="massValue">1.0</span> kg</label>
-                    <input type="range" id="massSlider" min="0.5" max="3" value="1" step="0.1">
-                </div>
-                <div class="control-group">
-                    <label>Animation Speed: <span class="value-display" id="speedValue">1.0</span>×</label>
-                    <input type="range" id="speedSlider" min="0.1" max="3" value="1" step="0.1">
-                </div>
-            </div>
-            <div class="control-row">
-                <div class="control-group">
-                    <label>Second-to-Last Arm Length: <span class="value-display" id="length2Value">100</span> px</label>
-                    <input type="range" id="length2Slider" min="50" max="200" value="100" step="5">
-                </div>
-                <div class="control-group">
-                    <label>Last Arm Length: <span class="value-display" id="length1Value">100</span> px</label>
-                    <input type="range" id="length1Slider" min="50" max="200" value="100" step="5">
-                </div>
-            </div>
-            <div class="buttons">
-                <button id="startBtn">▶ Start</button>
-                <button id="pauseBtn">⏸ Pause</button>
-                <button id="clearBtn">🗑 Clear Paths</button>
-                <button id="resetBtn">↻ Reset</button>
-            </div>
+  <main class="variant">
+    <div class="slide">
+      <div class="s-top">
+        <h2 class="s-title">Deterministický chaos</h2>
+        <p class="s-meta" id="meta"></p>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="cv" role="img" aria-label="Víceramenné kyvadlo se stopou posledního závaží, jeho dvojče a graf, jak rychle se od sebe vzdalují"></canvas>
+        <p class="hint">klikněte do obrázku: pauza a spuštění</p>
+      </div>
+      <div class="s-bottom">
+        <div>
+          <p class="s-caption">Pohyb kyvadla je <b>deterministický</b>: z polohy a rychlosti všech ramen v jednom okamžiku jednoznačně plyne celý další pohyb. Už dvojité kyvadlo je ale <b>chaotické</b>. Malá odchylka na začátku se při velkých výchylkách zhruba exponenciálně zvětšuje, takže za pár sekund kyvadla vypadají úplně jinak.</p>
+          <p class="s-caption"><b>Dvojče</b> (červené) začíná o pouhou setinu stupně jinak. Graf vpravo dole ukazuje, jak se konce obou kyvadel od sebe vzdalují. Svislá osa je logaritmická, takže přímka v grafu znamená exponenciální růst.</p>
+          <p class="s-caption">Zkuste malou výchylku, třeba 10°: pohyb je pravidelný a dvojčata zůstanou u sebe. Chaos se objeví až s dostatkem energie. Jedno rameno je obyčejné kyvadlo a chaotické nikdy není.</p>
+          <ul class="legend">
+            <li><span class="sw" style="background:#2c5fd6"></span><span>stopa konce kyvadla</span></li>
+            <li><span class="sw" style="background:#e5483b"></span><span>dvojče a jeho stopa</span></li>
+          </ul>
         </div>
-
-        <canvas id="pendulumCanvas" width="900" height="700"></canvas>
-        
-        <p class="info">
-            💡 Tip: With 3+ arms, tiny differences lead to dramatically different paths (chaos theory). Arms can rotate fully 360°!
-        </p>
+        <div class="fm">
+          <div class="fm-row"><span class="it">E</span><span>=</span><span class="c-red"><i>E</i><sub>k</sub></span><span>+</span><span class="c-blue"><i>E</i><sub>p</sub></span><span>=</span><span>konst.</span></div>
+          <div class="fm-row sub"><span id="fE"></span><b class="res" style="font-weight:400" id="fEr"></b></div>
+          <p class="fm-text" id="fdE"></p>
+          <p class="fm-text" id="fd"></p>
+          <dl class="fm-legend">
+            <dt>E<sub>k</sub></dt><dd>pohybová energie všech závaží, ½·Σ <i>m</i>·<i>v</i>²</dd>
+            <dt>E<sub>p</sub></dt><dd>polohová energie, Σ <i>m</i>·<i>g</i>·<i>y</i>, nula ve výšce závěsu</dd>
+            <dt>d</dt><dd>vzdálenost konců kyvadla a jeho dvojčete</dd>
+          </dl>
+          <p class="fm-note">Model: hmotné body na nehmotných tuhých tyčích, bez tření. Pohybové rovnice plynou z Lagrangeových rovnic a řeší se numericky metodou Runge–Kutta 4. řádu s krokem 0,5 ms. Stálá celková energie je kontrolou, že výpočet je přesný. Ostatní ramena měří 1 m, ostatní závaží 1 kg.</p>
+        </div>
+      </div>
     </div>
+  </main>
 
-    <script>
-        const canvas = document.getElementById('pendulumCanvas');
-        const ctx = canvas.getContext('2d');
-        
-        // Control elements
-        const armsSlider = document.getElementById('armsSlider');
-        const massSlider = document.getElementById('massSlider');
-        const speedSlider = document.getElementById('speedSlider');
-        const length1Slider = document.getElementById('length1Slider');
-        const length2Slider = document.getElementById('length2Slider');
-        const armsValue = document.getElementById('armsValue');
-        const massValue = document.getElementById('massValue');
-        const speedValue = document.getElementById('speedValue');
-        const length1Value = document.getElementById('length1Value');
-        const length2Value = document.getElementById('length2Value');
-        const startBtn = document.getElementById('startBtn');
-        const pauseBtn = document.getElementById('pauseBtn');
-        const clearBtn = document.getElementById('clearBtn');
-        const resetBtn = document.getElementById('resetBtn');
+  <footer class="pfoot">
+    <p>Výukové simulace · Waldorfské lyceum Brno · podněty a připomínky: matej.forman at gmail.com</p>
+  </footer>
+</div>
 
-        // Physics constants
-        const g = 9.81; // gravity
-        const origin = { x: canvas.width / 2, y: 150 };
-        
-        // State variables
-        let numArms = 2;
-        let lastMass = 1.0;
-        let animationSpeed = 1.0;
-        let isRunning = false;
-        let animationId = null;
-        
-        // Pendulum state
-        let angles = [];
-        let angularVelocities = [];
-        let masses = [];
-        let lengths = [];
-        let paths = []; // Array of arrays to store path for each bob
-        
-        // Initialize pendulum
-        function initPendulum() {
-            angles = [];
-            angularVelocities = [];
-            masses = [];
-            lengths = [];
-            paths = [];
-            
-            const lastLength = parseInt(length1Slider.value);
-            const secondLastLength = parseInt(length2Slider.value);
-            
-            for (let i = 0; i < numArms; i++) {
-                // Start with angles that allow for interesting motion
-                angles.push(Math.PI / 2 + (i * 0.2));
-                angularVelocities.push(0);
-                masses.push(i === numArms - 1 ? lastMass : 1.0);
-                
-                // Set lengths based on sliders for last two arms
-                if (i === numArms - 1) {
-                    lengths.push(lastLength);
-                } else if (i === numArms - 2) {
-                    lengths.push(secondLastLength);
-                } else {
-                    lengths.push(100);
-                }
-                
-                paths.push([]);
-            }
-        }
-        
-        // Calculate positions of all bobs
-        function calculatePositions() {
-            const positions = [];
-            let x = origin.x;
-            let y = origin.y;
-            
-            for (let i = 0; i < numArms; i++) {
-                x += lengths[i] * Math.sin(angles[i]);
-                y += lengths[i] * Math.cos(angles[i]);
-                positions.push({ x, y });
-            }
-            
-            return positions;
-        }
-        
-        // Compute equations of motion using Lagrangian mechanics
-        // This properly conserves energy
-        function deriv(angles, velocities) {
-            const n = angles.length;
-            
-            // Build mass matrix M and force vector F
-            // Equation: M * acceleration = F
-            const M = [];
-            const F = [];
-            
-            for (let i = 0; i < n; i++) {
-                M[i] = [];
-                
-                // Calculate mass matrix elements M[i][j]
-                for (let j = 0; j < n; j++) {
-                    let m_ij = 0;
-                    
-                    // Sum over all masses affected by both angles i and j
-                    for (let k = Math.max(i, j); k < n; k++) {
-                        if (i === j) {
-                            m_ij += masses[k] * lengths[i] * lengths[i];
-                        } else {
-                            m_ij += masses[k] * lengths[i] * lengths[j] * Math.cos(angles[i] - angles[j]);
-                        }
-                    }
-                    
-                    M[i][j] = m_ij;
-                }
-                
-                // Calculate force vector F[i]
-                let force = 0;
-                
-                // Gravity term
-                let massSum = 0;
-                for (let k = i; k < n; k++) {
-                    massSum += masses[k];
-                }
-                force -= massSum * g * lengths[i] * Math.sin(angles[i]);
-                
-                // Coriolis and centrifugal terms
-                for (let j = 0; j < n; j++) {
-                    if (i !== j) {
-                        let massSumCor = 0;
-                        for (let k = Math.max(i, j); k < n; k++) {
-                            massSumCor += masses[k];
-                        }
-                        force -= massSumCor * lengths[i] * lengths[j] * velocities[j] * velocities[j] * 
-                                Math.sin(angles[i] - angles[j]);
-                        
-                        // Coriolis term (velocity coupling)
-                        for (let l = 0; l < n; l++) {
-                            if (l !== i && l !== j) {
-                                let massSumCor2 = 0;
-                                for (let k = Math.max(Math.max(i, j), l); k < n; k++) {
-                                    massSumCor2 += masses[k];
-                                }
-                                if (massSumCor2 > 0) {
-                                    force -= massSumCor2 * lengths[i] * lengths[j] * velocities[j] * velocities[l] * 
-                                            Math.sin(angles[j] - angles[l]) * 0; // This term is actually zero for this system
-                                }
-                            }
-                        }
-                    }
-                }
-                
-                F[i] = force;
-            }
-            
-            // Solve M * acceleration = F using Gaussian elimination
-            const accelerations = solveLinearSystem(M, F);
-            
-            return accelerations;
-        }
-        
-        // Solve linear system Ax = b using Gaussian elimination with partial pivoting
-        function solveLinearSystem(A, b) {
-            const n = A.length;
-            // Create augmented matrix
-            const aug = A.map((row, i) => [...row, b[i]]);
-            
-            // Forward elimination with partial pivoting
-            for (let i = 0; i < n; i++) {
-                // Find pivot
-                let maxRow = i;
-                for (let k = i + 1; k < n; k++) {
-                    if (Math.abs(aug[k][i]) > Math.abs(aug[maxRow][i])) {
-                        maxRow = k;
-                    }
-                }
-                
-                // Swap rows
-                [aug[i], aug[maxRow]] = [aug[maxRow], aug[i]];
-                
-                // Make all rows below this one 0 in current column
-                for (let k = i + 1; k < n; k++) {
-                    const factor = aug[k][i] / aug[i][i];
-                    for (let j = i; j <= n; j++) {
-                        aug[k][j] -= factor * aug[i][j];
-                    }
-                }
-            }
-            
-            // Back substitution
-            const x = new Array(n);
-            for (let i = n - 1; i >= 0; i--) {
-                x[i] = aug[i][n];
-                for (let j = i + 1; j < n; j++) {
-                    x[i] -= aug[i][j] * x[j];
-                }
-                x[i] /= aug[i][i];
-            }
-            
-            return x;
-        }
-        
-        // Update physics using RK4
-        function updatePhysics(dt) {
-            const n = numArms;
-            
-            // RK4 integration
-            const k1_angles = angularVelocities.slice();
-            const k1_velocities = deriv(angles, angularVelocities);
-            
-            const angles2 = angles.map((a, i) => a + 0.5 * dt * k1_angles[i]);
-            const velocities2 = angularVelocities.map((v, i) => v + 0.5 * dt * k1_velocities[i]);
-            const k2_angles = velocities2.slice();
-            const k2_velocities = deriv(angles2, velocities2);
-            
-            const angles3 = angles.map((a, i) => a + 0.5 * dt * k2_angles[i]);
-            const velocities3 = angularVelocities.map((v, i) => v + 0.5 * dt * k2_velocities[i]);
-            const k3_angles = velocities3.slice();
-            const k3_velocities = deriv(angles3, velocities3);
-            
-            const angles4 = angles.map((a, i) => a + dt * k3_angles[i]);
-            const velocities4 = angularVelocities.map((v, i) => v + dt * k3_velocities[i]);
-            const k4_angles = velocities4.slice();
-            const k4_velocities = deriv(angles4, velocities4);
-            
-            // Update state
-            for (let i = 0; i < n; i++) {
-                angles[i] += (dt / 6) * (k1_angles[i] + 2*k2_angles[i] + 2*k3_angles[i] + k4_angles[i]);
-                angularVelocities[i] += (dt / 6) * (k1_velocities[i] + 2*k2_velocities[i] + 
-                                                     2*k3_velocities[i] + k4_velocities[i]);
-            }
-        }
-        
-        // Draw everything
-        function draw() {
-            // Draw paths first (don't clear them)
-            const colors = ['#ff00ff', '#00ffff', '#ffff00', '#ff6600', '#00ff00'];
-            
-            for (let i = 0; i < paths.length; i++) {
-                if (paths[i].length > 1) {
-                    ctx.strokeStyle = colors[i % colors.length];
-                    ctx.lineWidth = 2;
-                    ctx.globalAlpha = 0.6;
-                    ctx.beginPath();
-                    ctx.moveTo(paths[i][0].x, paths[i][0].y);
-                    for (let j = 1; j < paths[i].length; j++) {
-                        ctx.lineTo(paths[i][j].x, paths[i][j].y);
-                    }
-                    ctx.stroke();
-                    ctx.globalAlpha = 1.0;
-                }
-            }
-            
-            // Clear only the pendulum area (not the paths)
-            const positions = calculatePositions();
-            
-            // Draw pendulum arms
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(origin.x, origin.y);
-            for (let i = 0; i < positions.length; i++) {
-                ctx.lineTo(positions[i].x, positions[i].y);
-            }
-            ctx.stroke();
-            
-            // Draw pivot
-            ctx.fillStyle = '#666';
-            ctx.beginPath();
-            ctx.arc(origin.x, origin.y, 8, 0, 2 * Math.PI);
-            ctx.fill();
-            
-            // Draw bobs
-            for (let i = 0; i < positions.length; i++) {
-                const isLast = i === positions.length - 1;
-                const radius = isLast ? 8 + (lastMass - 0.5) * 4 : 8;
-                
-                // Glow effect for last bob
-                if (isLast) {
-                    ctx.shadowBlur = 20;
-                    ctx.shadowColor = colors[i % colors.length];
-                }
-                
-                ctx.fillStyle = colors[i % colors.length];
-                ctx.beginPath();
-                ctx.arc(positions[i].x, positions[i].y, radius, 0, 2 * Math.PI);
-                ctx.fill();
-                
-                ctx.shadowBlur = 0;
-                
-                // Stroke
-                ctx.strokeStyle = 'white';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-            }
-        }
-        
-        // Animation loop
-        let lastTime = 0;
-        function animate(currentTime) {
-            if (!isRunning) return;
-            
-            const deltaTime = lastTime ? (currentTime - lastTime) / 1000 : 0.016;
-            lastTime = currentTime;
-            
-            // Update physics multiple times per frame for stability
-            // Smaller time steps are crucial for energy conservation
-            const steps = 10;
-            const dt = (deltaTime * animationSpeed) / steps;
-            for (let i = 0; i < steps; i++) {
-                updatePhysics(dt);
-            }
-            
-            // Store path points
-            const positions = calculatePositions();
-            for (let i = 0; i < positions.length; i++) {
-                paths[i].push({ x: positions[i].x, y: positions[i].y });
-                // Limit path length to prevent memory issues
-                if (paths[i].length > 5000) {
-                    paths[i].shift();
-                }
-            }
-            
-            // Clear canvas and draw
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            draw();
-            
-            animationId = requestAnimationFrame(animate);
-        }
-        
-        // Control handlers
-        armsSlider.addEventListener('input', (e) => {
-            const newNumArms = parseInt(e.target.value);
-            armsValue.textContent = newNumArms;
-            if (newNumArms !== numArms) {
-                numArms = newNumArms;
-                if (!isRunning) {
-                    initPendulum();
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    draw();
-                }
-            }
-        });
-        
-        massSlider.addEventListener('input', (e) => {
-            lastMass = parseFloat(e.target.value);
-            massValue.textContent = lastMass.toFixed(1);
-            if (numArms > 0) {
-                masses[numArms - 1] = lastMass;
-            }
-        });
-        
-        speedSlider.addEventListener('input', (e) => {
-            animationSpeed = parseFloat(e.target.value);
-            speedValue.textContent = animationSpeed.toFixed(1);
-        });
-        
-        length1Slider.addEventListener('input', (e) => {
-            const newLength = parseInt(e.target.value);
-            length1Value.textContent = newLength;
-            if (numArms >= 1) {
-                lengths[numArms - 1] = newLength;
-            }
-        });
-        
-        length2Slider.addEventListener('input', (e) => {
-            const newLength = parseInt(e.target.value);
-            length2Value.textContent = newLength;
-            if (numArms >= 2) {
-                lengths[numArms - 2] = newLength;
-            }
-        });
-        
-        startBtn.addEventListener('click', () => {
-            if (!isRunning) {
-                isRunning = true;
-                lastTime = 0;
-                animate(0);
-            }
-        });
-        
-        pauseBtn.addEventListener('click', () => {
-            isRunning = false;
-            if (animationId) {
-                cancelAnimationFrame(animationId);
-            }
-        });
-        
-        clearBtn.addEventListener('click', () => {
-            for (let i = 0; i < paths.length; i++) {
-                paths[i] = [];
-            }
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            draw();
-        });
-        
-        resetBtn.addEventListener('click', () => {
-            isRunning = false;
-            if (animationId) {
-                cancelAnimationFrame(animationId);
-            }
-            initPendulum();
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            draw();
-        });
-        
-        // Initialize
-        initPendulum();
-        draw();
-    </script>
+<script src="spolecne/nacrtek.js"></script>
+<script>
+'use strict';
+const {INK,BLUE,RED,SOFT,TAU,wl,ring,txt,wrect,cz}=NK;
+const $=id=>document.getElementById(id);
+const G=9.81,H=0.0005,PX=520,PY=300,REACH=270,DTH=0.01*Math.PI/180;
+const S=NK.stage($('stage'),$('cv'));
+const p={n:2,a0:120,lN:1,mN:1,twin:true,speed:1};
+let A,B,L,M,trA,trB,dist,t,acc,run=true,E0=1;
+
+/* zrychlení všech ramen: M(θ)·θ'' = F(θ, θ')  (Lagrangeovy rovnice pro řetěz hmotných bodů) */
+function accel(th,om){
+  const n=th.length,Mx=[],F=[];
+  const mu=(k)=>{let s=0;for(let j=k;j<n;j++)s+=M[j];return s;};   // hmotnost od ramene k dál
+  for(let i=0;i<n;i++){Mx[i]=[];let f=-mu(i)*G*L[i]*Math.sin(th[i]);
+    for(let j=0;j<n;j++){const mm=mu(Math.max(i,j));
+      Mx[i][j]=mm*L[i]*L[j]*Math.cos(th[i]-th[j]);
+      if(j!==i)f-=mm*L[i]*L[j]*om[j]*om[j]*Math.sin(th[i]-th[j]);}
+    F[i]=f;}
+  return solve(Mx,F);
+}
+function solve(a,b){const n=b.length,m=a.map((r,i)=>r.concat(b[i]));
+  for(let i=0;i<n;i++){let p=i;for(let k=i+1;k<n;k++)if(Math.abs(m[k][i])>Math.abs(m[p][i]))p=k;[m[i],m[p]]=[m[p],m[i]];
+    for(let k=i+1;k<n;k++){const f=m[k][i]/m[i][i];for(let j=i;j<=n;j++)m[k][j]-=f*m[i][j];}}
+  const x=new Array(n);for(let i=n-1;i>=0;i--){let s=m[i][n];for(let j=i+1;j<n;j++)s-=m[i][j]*x[j];x[i]=s/m[i][i];}return x;}
+function rk4(s,h){
+  const add=(u,v,k)=>u.map((x,i)=>x+k*v[i]);
+  const a1=accel(s.th,s.om),v1=s.om;
+  const th2=add(s.th,v1,h/2),om2=add(s.om,a1,h/2),a2=accel(th2,om2);
+  const th3=add(s.th,om2,h/2),om3=add(s.om,a2,h/2),a3=accel(th3,om3);
+  const th4=add(s.th,om3,h),om4=add(s.om,a3,h),a4=accel(th4,om4);
+  for(let i=0;i<s.th.length;i++){s.th[i]+=h/6*(v1[i]+2*om2[i]+2*om3[i]+om4[i]);s.om[i]+=h/6*(a1[i]+2*a2[i]+2*a3[i]+a4[i]);}
+}
+/* polohy závaží (y nahoru) a energie */
+function pos(s){let x=0,y=0;return s.th.map((a,i)=>{x+=L[i]*Math.sin(a);y-=L[i]*Math.cos(a);return[x,y];});}
+function energy(s){let vx=0,vy=0,x=0,y=0,Ek=0,Ep=0;
+  for(let i=0;i<s.th.length;i++){vx+=L[i]*Math.cos(s.th[i])*s.om[i];vy+=L[i]*Math.sin(s.th[i])*s.om[i];y-=L[i]*Math.cos(s.th[i]);
+    Ek+=0.5*M[i]*(vx*vx+vy*vy);Ep+=M[i]*G*y;}
+  return{Ek,Ep};}
+function reset(){
+  L=[];M=[];for(let i=0;i<p.n;i++){L.push(i===p.n-1?p.lN:1);M.push(i===p.n-1?p.mN:1);}
+  const a=p.a0*Math.PI/180;
+  A={th:L.map(()=>a),om:L.map(()=>0)};B={th:L.map((_,i)=>a+(i===0?DTH:0)),om:L.map(()=>0)};
+  trA=[];trB=[];dist=[];t=0;acc=0;const e=energy(A);E0=e.Ek+e.Ep;
+}
+const K=()=>REACH/L.reduce((s,x)=>s+x,0);
+const toPx=(q)=>[PX+q[0]*K(),PY-q[1]*K()];
+
+function drawPend(c,s,col,alpha,seed){
+  const P=pos(s).map(toPx);c.globalAlpha=alpha;
+  c.strokeStyle=col;c.lineWidth=3;let x0=PX,y0=PY;
+  P.forEach((q,i)=>{wl(c,x0,y0,q[0],q[1],seed+i,0.4);x0=q[0];y0=q[1];});
+  P.forEach((q,i)=>ring(c,q[0],q[1],7+5*Math.cbrt(M[i]),col===INK?'#eef2fb':'#ffd9d3',seed+i*3,2.2,col));
+  c.globalAlpha=1;
+}
+function drawTrail(c,tr,col){
+  if(tr.length<2)return;c.strokeStyle=col;c.lineWidth=1.8;
+  const n=tr.length;for(let i=1;i<n;i++){c.globalAlpha=0.08+0.62*i/n;c.beginPath();c.moveTo(tr[i-1][0],tr[i-1][1]);c.lineTo(tr[i][0],tr[i][1]);c.stroke();}
+  c.globalAlpha=1;
+}
+function draw(){
+  const c=S.begin();
+  c.strokeStyle=INK;c.lineWidth=3;wl(c,PX-50,PY,PX+50,PY,3,0.6);
+  for(let k=-4;k<=4;k++){c.lineWidth=1.6;wl(c,PX+k*11,PY,PX+k*11+9,PY-10,k+9,0.2);}
+  c.setLineDash([5,7]);c.strokeStyle='#d5d8de';c.lineWidth=1.2;c.beginPath();c.arc(PX,PY,REACH,0,TAU);c.stroke();c.setLineDash([]);
+  drawTrail(c,trA,BLUE);if(p.twin)drawTrail(c,trB,RED);
+  if(p.twin)drawPend(c,B,RED,0.75,40);
+  drawPend(c,A,INK,1,1);
+  ring(c,PX,PY,5,INK,1,1.5);
+  /* graf vzdálenosti dvojčat */
+  if(p.twin){const gx0=770,gx1=1015,gy0=630,gy1=470,lo=-6,hi=1;
+    wrect(c,gx0-48,gy1-36,gx1+12,gy0+14,'rgba(251,251,250,.9)',31,1.6);
+    txt(c,'d (m), log',gx0-40,gy1-20,16,INK,'left');
+    c.strokeStyle=INK;c.lineWidth=1.8;wl(c,gx0,gy0,gx1,gy0,32,0.3);wl(c,gx0,gy0,gx0,gy1,33,0.3);
+    [[-6,'10⁻⁶'],[-3,'10⁻³'],[0,'1']].forEach(q=>{const y=gy0-(q[0]-lo)/(hi-lo)*(gy0-gy1);txt(c,q[1],gx0-6,y,14,SOFT,'right');});
+    const T=Math.max(10,t);txt(c,'t = '+Math.round(T)+' s',gx1,gy0-12,14,SOFT,'right');
+    if(dist.length>1){c.strokeStyle=RED;c.lineWidth=2;c.beginPath();
+      dist.forEach((q,i)=>{const X=gx0+q[0]/T*(gx1-gx0),Y=gy0-(Math.max(lo,Math.min(hi,Math.log10(q[1]+1e-12)))-lo)/(hi-lo)*(gy0-gy1);i?c.lineTo(X,Y):c.moveTo(X,Y);});c.stroke();}}
+  if(!run)txt(c,'pozastaveno · klikněte pro spuštění',1026,24,18,SOFT,'right');
+}
+function cap(){
+  const e=energy(A),E=e.Ek+e.Ep;
+  $('fE').textContent=cz(e.Ek,2)+' J + ('+cz(e.Ep,2)+' J) =';$('fEr').textContent=cz(E,3)+' J';
+  const rel=Math.abs(E-E0)/Math.max(1e-9,Math.abs(E0)+e.Ek+Math.abs(e.Ep));
+  $('fdE').innerHTML='Změna celkové energie od začátku: '+cz(E-E0,5)+' J. Tak malá je chyba numerického výpočtu.';
+  if(p.twin){const a=pos(A),b=pos(B),q=a[a.length-1],r=b[b.length-1],d=Math.hypot(q[0]-r[0],q[1]-r[1]);
+    $('fd').innerHTML='Dvojčata začala o 0,01° jinak. Teď jsou jejich konce od sebe <i>d</i> = '+(d<0.001?cz(d*1000,3)+' mm':cz(d,2)+' m')+'.';}
+  else $('fd').textContent='';
+  $('meta').textContent=p.n+(p.n===1?' rameno':p.n<5?' ramena':' ramen')+' · výchylka '+p.a0+'° · t = '+cz(t,1)+' s';
+}
+/* ovládání */
+function readP(){p.a0=+$('sa').value;p.lN=+$('sl').value;p.mN=+$('sm').value;p.twin=$('twin').checked;p.speed=+$('ss').value;
+  $('oa').textContent=p.a0+'°';$('ol').textContent=cz(p.lN,1)+' m';$('om').textContent=cz(p.mN,1)+' kg';}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p.n=+b.dataset.n;
+  $('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));reset();});
+['sa','sl','sm'].forEach(id=>$(id).addEventListener('input',()=>{readP();reset();}));
+$('twin').addEventListener('change',()=>{readP();reset();});$('ss').addEventListener('change',readP);
+function setRun(r){run=r;$('run').textContent=r?'Pozastavit':'Spustit';$('run').setAttribute('aria-pressed',r?'false':'true');}
+$('run').addEventListener('click',()=>setRun(!run));
+$('reset').addEventListener('click',()=>{readP();reset();});
+$('clear').addEventListener('click',()=>{trA=[];trB=[];});
+$('cv').addEventListener('click',()=>setRun(!run));
+/* smyčka: pevný krok výpočtu nezávislý na snímkové frekvenci */
+let last=performance.now(),capT=0;
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(run){acc+=dt*p.speed;let k=0;while(acc>=H&&k<200){rk4(A,H);if(p.twin)rk4(B,H);t+=H;acc-=H;k++;}
+    const qa=toPx(pos(A).pop());trA.push(qa);if(trA.length>1500)trA.shift();
+    if(p.twin){const qb=toPx(pos(B).pop());trB.push(qb);if(trB.length>1500)trB.shift();
+      const a=pos(A).pop(),b=pos(B).pop();const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+      if(!dist.length||t-dist[dist.length-1][0]>0.05)dist.push([t,d]);if(dist.length>4000)dist.shift();}}
+  draw();capT+=dt;if(capT>0.15){capT=0;cap();}
+  requestAnimationFrame(frame);
+}
+readP();reset();cap();
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)setRun(false);
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>

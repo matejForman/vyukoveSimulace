@@ -1,214 +1,123 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interaktivní fyzikální a informatické simulace</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            width: 100%;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 50px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .subtitle {
-            font-size: 1.2em;
-            color: #666;
-            font-weight: 300;
-        }
-
-        .simulations-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .simulation-card {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            border-radius: 15px;
-            padding: 30px;
-            text-decoration: none;
-            color: #333;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .simulation-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            border-color: #667eea;
-        }
-
-        .simulation-card h2 {
-            font-size: 1.5em;
-            margin-bottom: 15px;
-            color: #667eea;
-        }
-
-        .simulation-card p {
-            line-height: 1.6;
-            color: #555;
-            margin-bottom: 15px;
-        }
-
-        .simulation-card .topics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 15px;
-        }
-
-        .topic-tag {
-            background: #667eea;
-            color: white;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: 500;
-        }
-
-        .icon {
-            font-size: 3em;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            padding-top: 30px;
-            border-top: 1px solid #e0e0e0;
-            color: #999;
-            font-size: 0.9em;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 30px 20px;
-            }
-
-            h1 {
-                font-size: 2em;
-            }
-
-            .simulations-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Výukové simulace z fyziky a informatiky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="simulace/spolecne/nacrtek.css">
+<style>
+.sec{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.sec-h h2{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.01em}
+.sec-h p{margin:0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(14px,2vw,22px)}
+.card{
+  position:relative;display:flex;flex-direction:column;gap:8px;
+  --ink:#1d1d1f;--paper:#fbfbfa;--soft:#646b78;
+  background:var(--paper);color:var(--ink);font-family:"Patrick Hand","Comic Sans MS","Comic Neue",cursive;
+  border:2.5px solid var(--ink);border-radius:14px 9px 16px 8px;box-shadow:5px 6px 0 rgba(29,29,31,.14);
+  padding:16px 18px 18px;transition:transform .15s,box-shadow .15s;
+}
+.card:nth-child(2n){border-radius:9px 15px 8px 14px}
+.card:nth-child(3n){border-radius:16px 8px 12px 10px}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 8px 0 rgba(29,29,31,.18)}
+.card:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.card svg.ic{width:74px;height:58px;flex:none}
+.card h3{margin:0;font-size:clamp(24px,2.6vw,28px);font-weight:400;line-height:1.1}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card p{margin:0;font-size:19px;line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:16px;line-height:1.2;padding:2px 9px;border:1.6px solid var(--ink);border-radius:8px 5px 9px 6px;background:#fff}
+.lang{position:relative;z-index:1;font-size:17px;color:var(--soft)}
+.lang a{color:#2c5fd6}
+.t-mech{background:#eef2fb}.t-en{background:#ffe9d6}.t-jad{background:#c9ecc4}.t-mag{background:#ffc3b8}.t-inf{background:#ffe36e}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🔬 Interaktivní fyzikální simulace</h1>
-            <p class="subtitle">Jednoduché fyzikální simulace zobrazující některé specifické fyzikální principy.</p>
-        </header>
+<div class="wrap">
+  <header class="intro">
+    <h1>Výukové simulace</h1>
+    <p>Interaktivní simulace a animace do fyziky a informatiky pro střední školy. Vznikají pro výuku na Waldorfském lyceu v Brně a hodí se do hodiny i k samostudiu.</p>
+  </header>
 
-        <div class="simulations-grid">
-            <a href="simulace/kyvadlo.html" class="simulation-card">
-                <span class="icon">⚖️</span>
-                <h2>Chaotické víceramenné kyvadlo</h2>
-                <p>Sledujte, jak nepatrné změny počátečních podmínek vedou k dramaticky odlišným trajektoriím. 
-                  Zvolte počet ramen, váhu posledního závaží kyvadla, rychlost simulace a sledujte vliv parametrů na dráhu kyvadla. </p>
-                <div class="topics">
-                    <span class="topic-tag">Mechanika</span>
-                    <span class="topic-tag">Chaos</span>
-                    <span class="topic-tag">Energie</span>
-                </div>
-            </a>
+  <section class="sec" aria-labelledby="h-fyz">
+    <div class="sec-h"><h2 id="h-fyz">Fyzika</h2><p>jednoduché modely, na kterých je vidět jeden fyzikální princip</p></div>
+    <div class="cards">
 
-            <!-- Další simulace budou přidány zde -->
-            <a href="simulace/kyvadloEnergie.html" class="simulation-card">
-                <span class="icon">⚖️</span>
-                <h2>Mechanická energie kyvadla</h2>
-                <p>Sledujte, jak kyvadlo převádí potenciální energii na kinetickou a zpět. Simulace ukazuje bilanci mechanické energie. 
-                    Pomocí táhel můžete změnit délku kyvadla a jeho váhu.</p>
-                <div class="topics">
-                    <span class="topic-tag">Mechanika</span>
-                   
-                    <span class="topic-tag">Energie</span>
-                </div>
-            </a>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 6 L60 6"/><path d="M37 6 L22 26 L44 44"/>
+          <circle cx="22" cy="26" r="5" fill="#eef2fb"/><circle cx="44" cy="44" r="6" fill="#eef2fb"/>
+          <path d="M44 44 C56 50 64 36 52 30 C40 24 50 12 62 18" stroke="#2c5fd6" stroke-width="1.8"/>
+        </svg>
+        <h3><a href="simulace/kyvadlo.html">Chaotické kyvadlo</a></h3>
+        <p>Kyvadlo z jednoho až pěti ramen a jeho „dvojče“, které začíná o setinu stupně jinak. Za pár sekund se pohyby úplně rozejdou: deterministický chaos.</p>
+        <div class="tags"><span class="tag t-mech">Mechanika</span><span class="tag t-en">Chaos</span><span class="tag t-mech">Energie</span></div>
+      </article>
 
-            <a href="simulace/magnetickePoleZeme.html" class="simulation-card">
-                <span class="icon">🧭</span>
-                <h2>Magnetické pole Země</h2>
-                <p>Jak se během staletí měnila poloha magnetických pólů? Siločáry zjednodušeného modelu nakloněného dipólu,
-                    jehož osa se počítá z historických a současných měření (modely gufm1 a IGRF, roky 1590 až dnes).</p>
-                <div class="topics">
-                    <span class="topic-tag">Magnetismus</span>
-                    <span class="topic-tag">Země</span>
-                    <span class="topic-tag">Historie měření</span>
-                </div>
-            </a>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 6 L40 6"/><path d="M24 6 L36 40"/><circle cx="36" cy="40" r="7" fill="#eef2fb"/>
+          <path d="M14 42 C18 50 30 54 42 52" stroke-dasharray="3 4"/>
+          <rect x="52" y="14" width="7" height="36" fill="#2c5fd6" stroke="none"/><rect x="59" y="30" width="7" height="20" fill="#e5483b" stroke="none"/>
+          <path d="M50 50 L68 50"/>
+        </svg>
+        <h3><a href="simulace/kyvadloEnergie.html">Mechanická energie kyvadla</a></h3>
+        <p>Jak se polohová energie mění v pohybovou a zpět, kam se ztrácí energie při odporu vzduchu a proč velké kyvy trvají déle než malé.</p>
+        <div class="tags"><span class="tag t-mech">Mechanika</span><span class="tag t-en">Energie</span></div>
+      </article>
 
-            <a href="simulace/udoliStability/index.html" class="simulation-card">
-                <span class="icon">☢️</span>
-                <h2>Údolí stability <span style="font-size:.6em;font-weight:400">(CZ · <span onclick="event.preventDefault();location.href='simulace/udoliStability/en.html'" style="text-decoration:underline">EN</span>)</span></h2>
-                <p>Proč se atomová jádra rozpadají a odkud se izotopy vzaly. Mapa 2 824 jader ve 2D i 3D: klikněte na jádro a uvidíte jeho rozpadovou řadu, druh záření a poločas.
-                    Dále přehled druhů rozpadu, pohlcování záření v látce, využití v medicíně a průmyslu a příběh „radioaktivního skauta“ Davida Hahna.</p>
-                <div class="topics">
-                    <span class="topic-tag">Jaderná fyzika</span>
-                    <span class="topic-tag">Radioaktivita</span>
-                    <span class="topic-tag">Záření</span>
-                </div>
-            </a>
-        </div>
-        
-<div class="container">
-        <header>
-            <h1>🔬 Interaktivní simulace do informatiky</h1>
-            <p class="subtitle">Pomalu rostoucí sekce</p>
-        </header>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="37" cy="29" r="14" fill="#eef2fb"/>
+          <path d="M33 15 C10 4 6 54 33 43" stroke="#2c5fd6" stroke-width="1.8"/><path d="M41 15 C64 4 68 54 41 43" stroke="#2c5fd6" stroke-width="1.8"/>
+          <path d="M35 17 L40 41" stroke="#e5483b"/>
+        </svg>
+        <h3><a href="simulace/magnetickePoleZeme.html">Magnetické pole Země</a></h3>
+        <p>Jak se během staletí měnila poloha magnetických pólů? Siločáry nakloněného dipólu, jehož osa se počítá z historických a současných měření (modely gufm1 a IGRF, roky 1590 až dnes).</p>
+        <div class="tags"><span class="tag t-mag">Magnetismus</span><span class="tag t-mech">Země</span><span class="tag t-en">Historie měření</span></div>
+      </article>
 
-        <div class="simulations-grid">
-            <a href="simulace/qr-kod.html" class="simulation-card">
-                <span class="icon">⚖️</span>
-                <h2>QR kód</h2>
-                <p>Jaká je anatomie QR kódu? Jak jsou v něm zaznamenaná data? </p>
-                <div class="topics">
-                    <span class="topic-tag">Informatika</span>
-                    <span class="topic-tag">Data</span>
-                  
-                </div>
-            </a>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" stroke="#1d1d1f" stroke-width="1.6">
+          <rect x="8" y="40" width="10" height="10" fill="#1d1d1f"/><rect x="18" y="30" width="10" height="10" fill="#1d1d1f"/><rect x="28" y="20" width="10" height="10" fill="#1d1d1f"/>
+          <rect x="38" y="10" width="10" height="10" fill="#c9ecc4"/><rect x="18" y="40" width="10" height="10" fill="#b9d0ff"/><rect x="8" y="30" width="10" height="10" fill="#ffc3b8"/>
+          <rect x="28" y="30" width="10" height="10" fill="#b9d0ff"/><rect x="48" y="10" width="10" height="10" fill="#c9ecc4"/><rect x="18" y="20" width="10" height="10" fill="#ffc3b8"/>
+        </svg>
+        <h3><a href="simulace/udoliStability/index.html">Údolí stability</a></h3>
+        <p>Proč se atomová jádra rozpadají a odkud se izotopy vzaly. Mapa 2 824 jader ve 2D i 3D s rozpadovými řadami, stavebnice jader, druhy rozpadu a záření, využití v medicíně a průmyslu a příběh „radioaktivního skauta“.</p>
+        <p class="lang">také anglicky: <a href="simulace/udoliStability/en.html" lang="en">Valley of Stability</a></p>
+        <div class="tags"><span class="tag t-jad">Jaderná fyzika</span><span class="tag t-jad">Radioaktivita</span><span class="tag t-mag">Záření</span></div>
+      </article>
 
-        </div>
-        <footer>
-            <p>Waldorfské lyceum Brno | Matěj Forman matej.forman at gmail.com</p>
-            <p>Vytvořeno pro vzdělávací účely</p>
-        </footer>
     </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-inf">
+    <div class="sec-h"><h2 id="h-inf">Informatika</h2><p>pomalu rostoucí sekce</p></div>
+    <div class="cards">
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" stroke="#1d1d1f" stroke-width="1.4">
+          <rect x="16" y="6" width="44" height="44" fill="#fff" stroke-width="2.2"/>
+          <rect x="20" y="10" width="12" height="12" fill="none" stroke-width="3"/><rect x="44" y="10" width="12" height="12" fill="none" stroke-width="3"/><rect x="20" y="34" width="12" height="12" fill="none" stroke-width="3"/>
+          <rect x="24" y="14" width="4" height="4" fill="#1d1d1f"/><rect x="48" y="14" width="4" height="4" fill="#1d1d1f"/><rect x="24" y="38" width="4" height="4" fill="#1d1d1f"/>
+          <rect x="38" y="30" width="4" height="4" fill="#1d1d1f"/><rect x="46" y="36" width="4" height="4" fill="#1d1d1f"/><rect x="40" y="42" width="4" height="4" fill="#1d1d1f"/><rect x="52" y="44" width="4" height="4" fill="#1d1d1f"/>
+        </svg>
+        <h3><a href="simulace/qr-kod.html">QR kód</a></h3>
+        <p>Jaká je anatomie QR kódu? Jak jsou v něm zaznamenaná data?</p>
+        <div class="tags"><span class="tag t-inf">Informatika</span><span class="tag t-inf">Data</span></div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="pfoot">
+    <p>Waldorfské lyceum Brno · Matěj Forman · matej.forman at gmail.com</p>
+    <p>Vytvořeno pro vzdělávací účely. Zdrojový kód je na <a href="https://github.com/matejForman/vyukoveSimulace">GitHubu</a>.</p>
+  </footer>
+</div>
 </body>
 </html>

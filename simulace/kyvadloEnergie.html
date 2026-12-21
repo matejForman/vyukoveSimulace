@@ -1,718 +1,191 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kyvadlo - Demonstrace Zachování Energie</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        }
-        
-        .container {
-            width: 100%;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding: 1rem;
-            background: linear-gradient(to bottom right, #eff6ff, #e0e7ff);
-            overflow: hidden;
-        }
-        
-        .title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 0.75rem;
-            color: #312e81;
-        }
-        
-        .grid {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 1.5fr 0.6fr 1.4fr;
-            gap: 1rem;
-            min-height: 0;
-        }
-        
-        .panel {
-            background: white;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .panel-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #1f2937;
-        }
-        
-        .canvas-container {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .svg-canvas {
-            border: 2px solid #d1d5db;
-            border-radius: 0.25rem;
-            background: #f9fafb;
-        }
-        
-        .controls {
-            margin-top: 0.75rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        
-        .btn {
-            width: 100%;
-            font-weight: 600;
-            padding: 0.5rem 1rem;
-            border-radius: 0.25rem;
-            border: none;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            font-size: 0.875rem;
-        }
-        
-        .btn-primary {
-            background: #4f46e5;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #4338ca;
-        }
-        
-        .btn-secondary {
-            background: #4b5563;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: #374151;
-        }
-        
-        .checkbox-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            cursor: pointer;
-        }
-        
-        .checkbox-label input {
-            width: 1rem;
-            height: 1rem;
-        }
-        
-        .checkbox-label span {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: #374151;
-        }
-        
-        .slider-container {
-            padding-top: 0.5rem;
-        }
-        
-        .slider-container.bordered {
-            border-top: 1px solid #e5e7eb;
-        }
-        
-        .slider-label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #374151;
-            margin-bottom: 0.25rem;
-        }
-        
-        .slider {
-            width: 100%;
-            accent-color: #4f46e5;
-        }
-        
-        .energy-values {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            overflow-y: auto;
-        }
-        
-        .energy-card {
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            border: 2px solid;
-        }
-        
-        .energy-card.green {
-            background: #f0fdf4;
-            border-color: #86efac;
-        }
-        
-        .energy-card.red {
-            background: #fef2f2;
-            border-color: #fca5a5;
-        }
-        
-        .energy-card.blue {
-            background: #eef2ff;
-            border-color: #a5b4fc;
-        }
-        
-        .energy-card.orange {
-            background: #fff7ed;
-            border-color: #fdba74;
-        }
-        
-        .energy-card.gray {
-            background: #f9fafb;
-            border-color: #d1d5db;
-        }
-        
-        .energy-label {
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-        
-        .energy-label.green { color: #166534; }
-        .energy-label.red { color: #991b1b; }
-        .energy-label.blue { color: #3730a3; }
-        .energy-label.orange { color: #9a3412; }
-        
-        .energy-value {
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 0.125rem;
-        }
-        
-        .energy-value.green { color: #16a34a; }
-        .energy-value.red { color: #dc2626; }
-        .energy-value.blue { color: #6366f1; }
-        .energy-value.orange { color: #ea580c; }
-        
-        .energy-formula {
-            font-size: 0.75rem;
-            margin-top: 0.25rem;
-        }
-        
-        .energy-formula.green { color: #15803d; }
-        .energy-formula.red { color: #b91c1c; }
-        .energy-formula.blue { color: #4338ca; }
-        .energy-formula.orange { color: #c2410c; }
-        
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            font-size: 0.75rem;
-        }
-        
-        .info-item-label {
-            color: #4b5563;
-        }
-        
-        .info-item-value {
-            font-weight: 600;
-            color: #1f2937;
-        }
-        
-        .chart-container {
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        #energyChart {
-            border: 1px solid #e5e7eb;
-            border-radius: 0.25rem;
-            background: white;
-        }
-        
-        .info-box {
-            margin-top: 0.5rem;
-            padding: 0.5rem;
-            background: #eff6ff;
-            border-radius: 0.25rem;
-            font-size: 0.75rem;
-            color: #1e40af;
-        }
-        
-        .info-box strong {
-            font-weight: 600;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanická energie kyvadla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="spolecne/nacrtek.css">
 </head>
 <body>
-    <!-- Navigace - vlož na začátek <body> v kyvadlo.html -->
-<style>
-.nav-back {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 1000;
+<div class="wrap">
+  <header class="intro">
+    <a class="back" href="../index.html">← Výukové simulace</a>
+    <h1>Mechanická energie kyvadla</h1>
+    <p>Jak se při kývání mění polohová energie v pohybovou a zpět, co s energií udělá odpor vzduchu a na čem závisí doba kyvu.</p>
+  </header>
+
+  <div class="bar" role="group" aria-label="Ovládání simulace">
+    <button type="button" id="run">Pozastavit</button>
+    <button type="button" id="reset">Znovu</button>
+    <div class="ctl"><label for="sl">Délka <i>l</i></label><input id="sl" type="range" min="0.5" max="2.5" step="0.1" value="1.5"><output id="ol" for="sl"></output></div>
+    <div class="ctl"><label for="sm">Hmotnost <i>m</i></label><input id="sm" type="range" min="0.5" max="5" step="0.1" value="1"><output id="om" for="sm"></output></div>
+    <div class="ctl"><label for="sa">Výchylka</label><input id="sa" type="range" min="5" max="170" step="1" value="60"><output id="oa" for="sa"></output></div>
+    <div class="ctl"><label for="sb">Odpor <i>b</i></label><input id="sb" type="range" min="0" max="0.5" step="0.01" value="0"><output id="ob" for="sb"></output></div>
+    <div class="ctl"><label for="ss">Rychlost</label><select id="ss"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select></div>
+  </div>
+
+  <main class="variant">
+    <div class="slide">
+      <div class="s-top">
+        <h2 class="s-title">Polohová a pohybová energie</h2>
+        <p class="s-meta" id="meta"></p>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="cv" role="img" aria-label="Kyvadlo, sloupec s rozdělením energie a graf energie v čase"></canvas>
+        <p class="hint">klikněte do obrázku: pauza · táhněte závažím: nová výchylka</p>
+      </div>
+      <div class="s-bottom">
+        <div>
+          <p class="s-caption">Ve krajní poloze se kyvadlo na okamžik zastaví: má jen <b>polohovou energii</b> <i>E</i><sub>p</sub>. Cestou dolů se zrychluje a polohová energie se mění v <b>pohybovou</b> <i>E</i><sub>k</sub>. Dole je rychlost největší, nahoře na druhé straně je opět jen polohová energie.</p>
+          <p class="s-caption">Bez odporu vzduchu se součet <i>E</i> = <i>E</i><sub>p</sub> + <i>E</i><sub>k</sub> nemění a kyvadlo vystoupá vždy do stejné výšky. Když přidáte odpor, část energie se při každém kyvu změní v <b>teplo</b> <i>Q</i> a kyvy se zmenšují. Součet <i>E</i> + <i>Q</i> ale zůstává stejný: energie nezaniká.</p>
+          <p class="s-caption">Zkuste změnit hmotnost. Bez odporu se pohyb vůbec nezmění, jen všechny energie vzrostou ve stejném poměru. Doba kyvu závisí na délce závěsu a trochu i na výchylce.</p>
+          <ul class="legend">
+            <li><span class="sw" style="background:#2c5fd6"></span><span>polohová energie <i>E</i><sub>p</sub></span></li>
+            <li><span class="sw" style="background:#e5483b"></span><span>pohybová energie <i>E</i><sub>k</sub></span></li>
+            <li><span class="sw" style="background:#e8890c"></span><span>teplo <i>Q</i></span></li>
+            <li><span class="sw" style="background:#1d1d1f"></span><span>celková mechanická energie <i>E</i></span></li>
+          </ul>
+        </div>
+        <div class="fm">
+          <div class="fm-row"><span class="it">E</span><span>=</span><span class="c-blue"><i>m g h</i></span><span>+</span><span class="c-red"><span class="frac"><span class="num">1</span><span class="den">2</span></span><i>m v</i><sup>2</sup></span></div>
+          <div class="fm-row sub"><span class="c-blue" id="fEp"></span></div>
+          <div class="fm-row sub"><span class="c-red" id="fEk"></span></div>
+          <div class="fm-row sub"><span id="fE"></span><b class="res" style="font-weight:400" id="fEr"></b></div>
+          <p class="fm-text" id="fQ"></p>
+          <p class="fm-text"><b>Doba kyvu</b> (perioda) pro malé výchylky: <i>T</i><sub>0</sub> = 2π√(<i>l</i>/<i>g</i>) = <span id="fT0"></span>.</p>
+          <p class="fm-text" id="fT"></p>
+          <dl class="fm-legend">
+            <dt>h</dt><dd>výška závaží nad nejnižší polohou</dd>
+            <dt>v</dt><dd>rychlost závaží</dd>
+            <dt>g</dt><dd>tíhové zrychlení, 9,81 m/s²</dd>
+            <dt>b</dt><dd>součinitel odporu: odporová síla je <i>b</i>·<i>v</i></dd>
+          </dl>
+          <p class="fm-note">Model: hmotný bod na nehmotném tuhém závěsu. Odpor je zjednodušeně úměrný rychlosti (skutečný odpor vzduchu roste spíš s <i>v</i>²). Pohyb se počítá numericky z pohybové rovnice s krokem 1 ms.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pfoot">
+    <p>Výukové simulace · Waldorfské lyceum Brno · podněty a připomínky: matej.forman at gmail.com</p>
+  </footer>
+</div>
+
+<script src="spolecne/nacrtek.js"></script>
+<script>
+'use strict';
+const {INK,BLUE,RED,GREEN,GRAY,SOFT,ORANGE,TAU,wl,ring,arrow,txt,wrect,cz}=NK;
+const $=id=>document.getElementById(id);
+const G=9.81,H=0.001,KPX=100;            // krok výpočtu 1 ms, měřítko 100 px na metr
+const PX=280,PY=270;                       // závěs
+const S=NK.stage($('stage'),$('cv'));
+
+const p={l:1.5,m:1,a0:60,b:0,speed:1};
+const st={th:0,om:0,Q:0,t:0,E0:1,run:true,hist:[],acc:0,lastMax:null,T:null,ampMax:0,prevOm:0,drag:false};
+
+function energies(th,om){const h=p.l*(1-Math.cos(th)),v=p.l*om;return{h,v,Ep:p.m*G*h,Ek:0.5*p.m*v*v};}
+function reset(){st.th=p.a0*Math.PI/180;st.om=0;st.Q=0;st.t=0;st.hist=[];st.lastMax=null;st.T=null;st.ampMax=st.th;st.prevOm=0;
+  const e=energies(st.th,0);st.E0=e.Ep;sample();}
+/* pohybová rovnice: θ'' = −(g/l)·sin θ − (b/m)·θ';  Q' = b·v² */
+function f(th,om){return[om,-(G/p.l)*Math.sin(th)-(p.b/p.m)*om,p.b*(p.l*om)*(p.l*om)];}
+function step(h){
+  const a=f(st.th,st.om),b=f(st.th+h/2*a[0],st.om+h/2*a[1]),c=f(st.th+h/2*b[0],st.om+h/2*b[1]),d=f(st.th+h*c[0],st.om+h*c[1]);
+  const om0=st.om;
+  st.th+=h/6*(a[0]+2*b[0]+2*c[0]+d[0]);st.om+=h/6*(a[1]+2*b[1]+2*c[1]+d[1]);st.Q+=h/6*(a[2]+2*b[2]+2*c[2]+d[2]);st.t+=h;
+  if(om0>0&&st.om<=0&&st.th>0){ /* krajní poloha vpravo: změřit periodu */
+    const tt=st.t-h*st.om/(st.om-om0);if(st.lastMax!=null)st.T=tt-st.lastMax;st.lastMax=tt;st.ampMax=st.th;}
 }
+function sample(){const e=energies(st.th,st.om);st.hist.push([st.t,e.Ep,e.Ek]);while(st.hist.length&&st.hist[0][0]<st.t-10)st.hist.shift();}
+/* přesná perioda pro amplitudu θm: T = T0 / AGM(1, cos(θm/2)) */
+function agm(a,b){for(let i=0;i<30;i++){const x=(a+b)/2,y=Math.sqrt(a*b);a=x;b=y;}return a;}
 
-.nav-back a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 20px;
-    background: rgba(255, 255, 255, 0.95);
-    color: #667eea;
-    text-decoration: none;
-    border-radius: 10px;
-    font-weight: 600;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+function draw(){
+  const c=S.begin(),e=energies(st.th,st.om),R=p.l*KPX,bx=PX+R*Math.sin(st.th),by=PY+R*Math.cos(st.th);
+  /* závěs */
+  c.strokeStyle=INK;c.lineWidth=3;wl(c,PX-50,PY,PX+50,PY,3,0.6);
+  for(let k=-4;k<=4;k++){c.lineWidth=1.6;wl(c,PX+k*11,PY,PX+k*11+9,PY-10,k+9,0.2);}
+  /* klidová poloha a kružnice dráhy */
+  c.setLineDash([5,7]);c.strokeStyle='#c7cbd3';c.lineWidth=1.4;c.beginPath();c.moveTo(PX,PY);c.lineTo(PX,PY+R+30);c.stroke();
+  c.beginPath();c.arc(PX,PY,R,0,TAU);c.stroke();c.setLineDash([]);
+  /* nejnižší poloha a výška h */
+  const yl=PY+R;c.strokeStyle=SOFT;c.lineWidth=1.6;wl(c,PX-70,yl,PX+70,yl,5,0.4);
+  if(e.h*KPX>14){const hx=bx+(st.th>=0?40:-40);c.strokeStyle=BLUE;c.lineWidth=2;wl(c,hx,by,hx,yl,7,0.3);
+    NK.chev(c,hx,by,-Math.PI/2,9,0.5);NK.chev(c,hx,yl,Math.PI/2,9,0.5);
+    txt(c,'h = '+cz(e.h,2)+' m',hx+(st.th>=0?10:-10),(by+yl)/2,19,BLUE,st.th>=0?'left':'right');}
+  /* úhel */
+  if(Math.abs(st.th)>0.05){c.strokeStyle=GREEN;c.lineWidth=2;c.beginPath();const a1=Math.PI/2,a2=Math.PI/2-st.th;c.arc(PX,PY,46,Math.min(a1,a2),Math.max(a1,a2));c.stroke();
+    txt(c,Math.round(Math.abs(st.th)*180/Math.PI)+'°',PX+62*Math.sin(st.th/2),PY+62*Math.cos(st.th/2),18,GREEN);}
+  /* závěs a závaží */
+  c.strokeStyle=INK;c.lineWidth=2.6;wl(c,PX,PY,bx,by,2,0.5);
+  ring(c,PX,PY,5,INK,1,1.5);
+  const r=10+6*Math.cbrt(p.m);ring(c,bx,by,r,'#eef2fb',4,2.4);
+  /* rychlost */
+  const v=p.l*st.om,vl=Math.min(140,Math.abs(v)*28);
+  if(vl>8){const s=Math.sign(v),ux=Math.cos(st.th)*s,uy=-Math.sin(st.th)*s;arrow(c,bx+ux*(r+2),by+uy*(r+2),bx+ux*(r+2+vl),by+uy*(r+2+vl),RED,2.6,0);
+    txt(c,'v = '+cz(Math.abs(v),2)+' m/s',bx+ux*(r+vl+14),by+uy*(r+vl+14)-16,18,RED,ux>0?'left':'right');}
+  {const nx=Math.cos(st.th),ny=-Math.sin(st.th),sd=st.th>=0?1:-1;txt(c,'l = '+cz(p.l,1)+' m',PX+(R*0.6)*Math.sin(st.th)+nx*22*sd,PY+(R*0.6)*Math.cos(st.th)+ny*22*sd,17,SOFT,sd>0?'left':'right');}
+  /* sloupec energie */
+  const X0=600,X1=1010,Y0=60,E0=st.E0||1;
+  txt(c,'energie celkem E₀ = '+cz(E0,2)+' J',X0,32,20,INK,'left');
+  const seg=[[e.Ep,BLUE,'Ep'],[e.Ek,RED,'Ek'],[Math.max(0,st.Q),ORANGE,'Q']];let x=X0;
+  seg.forEach(s=>{const w=(X1-X0)*Math.max(0,Math.min(1,s[0]/E0));c.fillStyle=s[1];c.globalAlpha=0.85;c.fillRect(x,Y0,w,34);c.globalAlpha=1;x+=w;});
+  wrect(c,X0,Y0,X1,Y0+34,null,11,2.2);
+  txt(c,'Ep = '+cz(e.Ep,2)+' J',X0,Y0+56,18,BLUE,'left');txt(c,'Ek = '+cz(e.Ek,2)+' J',X0+150,Y0+56,18,RED,'left');
+  txt(c,'Q = '+cz(Math.max(0,st.Q),2)+' J',X0+300,Y0+56,18,ORANGE,'left');
+  /* graf energie v čase */
+  const gx0=620,gx1=1010,gy0=560,gy1=170,tx=t=>gx0+(t-(st.t-10))/10*(gx1-gx0),ty=E=>gy0-E/E0*(gy0-gy1);
+  c.strokeStyle=INK;c.lineWidth=2.2;wl(c,gx0,gy0,gx1+10,gy0,21,0.5);wl(c,gx0,gy0,gx0,gy1-20,22,0.5);
+  NK.chev(c,gx1+10,gy0,0,10,0.5);NK.chev(c,gx0,gy1-20,-Math.PI/2,10,0.5);
+  txt(c,'energie',gx0+8,gy1-26,18,INK,'left');txt(c,'čas: posledních 10 s',gx1,gy0+24,17,SOFT,'right');
+  c.setLineDash([4,6]);c.strokeStyle='#c7cbd3';c.lineWidth=1.2;c.beginPath();c.moveTo(gx0,gy1);c.lineTo(gx1,gy1);c.stroke();c.setLineDash([]);
+  txt(c,'E₀',gx0-8,gy1,17,SOFT,'right');txt(c,'0',gx0-8,gy0,17,SOFT,'right');
+  const H_=st.hist;if(H_.length>1){
+    [[1,BLUE],[2,RED],[3,INK]].forEach(q=>{c.strokeStyle=q[1];c.lineWidth=q[0]===3?3:2.4;c.beginPath();
+      H_.forEach((s,i)=>{const val=q[0]===3?s[1]+s[2]:s[q[0]];const X=tx(s[0]),Y=ty(val);i?c.lineTo(X,Y):c.moveTo(X,Y);});c.stroke();});}
+  if(!st.run)txt(c,'pozastaveno · klikněte pro spuštění',1026,640,18,SOFT,'right');
 }
-
-.nav-back a:hover {
-    background: #667eea;
-    color: white;
-    transform: translateX(-3px);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+function cap(){
+  const e=energies(st.th,st.om);
+  $('fEp').textContent='Ep = '+cz(p.m,1)+' · 9,81 · '+cz(e.h,3)+' = '+cz(e.Ep,3)+' J';
+  $('fEk').textContent='Ek = ½ · '+cz(p.m,1)+' · '+cz(Math.abs(e.v),3)+'² = '+cz(e.Ek,3)+' J';
+  $('fE').textContent='E =';$('fEr').textContent=cz(e.Ep+e.Ek,3)+' J';
+  $('fQ').innerHTML=p.b>0?'Na začátku <i>E</i><sub>0</sub> = '+cz(st.E0,3)+' J. Teplo <i>Q</i> = '+cz(st.Q,3)+' J, součet <i>E</i> + <i>Q</i> = '+cz(e.Ep+e.Ek+st.Q,3)+' J.'
+    :'Bez odporu zůstává <i>E</i> stále '+cz(st.E0,3)+' J (odchylka výpočtu '+cz(Math.abs(e.Ep+e.Ek-st.E0)/st.E0*100,4)+' %).';
+  const T0=TAU*Math.sqrt(p.l/G);$('fT0').textContent=cz(T0,2)+' s';
+  const th=Math.abs(st.ampMax),Tex=T0/agm(1,Math.cos(th/2));
+  $('fT').innerHTML=st.T?'Naměřená perioda <i>T</i> = '+cz(st.T,2)+' s. Pro výchylku '+Math.round(th*180/Math.PI)+'° vychází přesný výpočet '+cz(Tex,2)+' s, tedy o '+cz((Tex/T0-1)*100,1)+' % víc než <i>T</i><sub>0</sub>: velké kyvy trvají déle.'+(p.b>0?' Odpor kyv ještě nepatrně prodlužuje a výchylka se během kyvu zmenšuje, proto naměřená hodnota přesně nesedí.':'')
+    :'Perioda se změří po prvním celém kyvu.';
+  $('meta').textContent='l = '+cz(p.l,1)+' m · m = '+cz(p.m,1)+' kg · výchylka '+p.a0+'°'+(p.b>0?' · b = '+cz(p.b,2)+' kg/s':'');
 }
-
-.nav-back .arrow {
-    font-size: 1.2em;
-    transition: transform 0.3s ease;
+/* ovládání */
+function readP(){p.l=+$('sl').value;p.m=+$('sm').value;p.a0=+$('sa').value;p.b=+$('sb').value;p.speed=+$('ss').value;
+  $('ol').textContent=cz(p.l,1)+' m';$('om').textContent=cz(p.m,1)+' kg';$('oa').textContent=p.a0+'°';$('ob').textContent=cz(p.b,2)+' kg/s';}
+['sl','sm','sa'].forEach(id=>$(id).addEventListener('input',()=>{readP();reset();}));
+$('sb').addEventListener('input',readP);$('ss').addEventListener('change',readP);
+function setRun(r){st.run=r;$('run').textContent=r?'Pozastavit':'Spustit';$('run').setAttribute('aria-pressed',r?'false':'true');}
+$('run').addEventListener('click',()=>setRun(!st.run));
+$('reset').addEventListener('click',()=>{readP();reset();});
+/* tažení závaží nastaví novou výchylku */
+const cv=$('cv');
+cv.addEventListener('pointerdown',ev=>{const q=S.point(ev),R=p.l*KPX,bx=PX+R*Math.sin(st.th),by=PY+R*Math.cos(st.th);
+  if(Math.hypot(q.x-bx,q.y-by)<40){st.drag=true;cv.setPointerCapture(ev.pointerId);ev.preventDefault();}});
+cv.addEventListener('pointermove',ev=>{if(!st.drag)return;const q=S.point(ev);let a=Math.atan2(q.x-PX,q.y-PY);
+  a=Math.max(-170,Math.min(170,a*180/Math.PI));$('sa').value=Math.max(5,Math.round(Math.abs(a)));readP();p.a0=Math.round(Math.abs(a));reset();st.th=a*Math.PI/180;st.ampMax=st.th;st.E0=energies(st.th,0).Ep;});
+cv.addEventListener('pointerup',ev=>{if(st.drag){st.drag=false;st.hist=[];sample();return;}setRun(!st.run);});
+/* smyčka */
+let last=performance.now(),capT=0;
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(st.run&&!st.drag){st.acc+=dt*p.speed;let n=0;while(st.acc>=H&&n<400){step(H);st.acc-=H;n++;if(Math.round(st.t/H)%20===0)sample();}}
+  draw();capT+=dt;if(capT>0.1){capT=0;cap();}
+  requestAnimationFrame(frame);
 }
-
-.nav-back a:hover .arrow {
-    transform: translateX(-3px);
-}
-</style>
-
-<nav class="nav-back">
-    <a href="../index.html">
-        <span class="arrow">←</span>
-        <span>Zpět na přehled</span>
-    </a>
-</nav>
-    <div id="root"></div>
-
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
-
-        function SimpleChart({ data }) {
-            const canvasRef = useRef(null);
-
-            useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas || data.length === 0) return;
-
-                const ctx = canvas.getContext('2d');
-                const width = canvas.width;
-                const height = canvas.height;
-
-                ctx.clearRect(0, 0, width, height);
-                ctx.fillStyle = 'white';
-                ctx.fillRect(0, 0, width, height);
-
-                const maxEnergy = Math.max(...data.map(d => Math.max(d.PE, d.KE, d.Total)), 1);
-                const maxTime = Math.max(...data.map(d => d.time), 1);
-
-                const padding = 50;
-                const chartWidth = width - 2 * padding;
-                const chartHeight = height - 2 * padding - 30;
-
-                // Draw axes
-                ctx.strokeStyle = '#374151';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(padding, padding);
-                ctx.lineTo(padding, height - padding - 30);
-                ctx.lineTo(width - padding, height - padding - 30);
-                ctx.stroke();
-
-                // Draw grid
-                ctx.strokeStyle = '#e5e7eb';
-                ctx.lineWidth = 1;
-                for (let i = 0; i <= 5; i++) {
-                    const y = padding + (chartHeight * i / 5);
-                    ctx.beginPath();
-                    ctx.moveTo(padding, y);
-                    ctx.lineTo(width - padding, y);
-                    ctx.stroke();
-                    
-                    // Y-axis labels
-                    const energyValue = maxEnergy * (1 - i / 5);
-                    ctx.fillStyle = '#374151';
-                    ctx.font = '12px sans-serif';
-                    ctx.textAlign = 'right';
-                    ctx.fillText(energyValue.toFixed(1), padding - 5, y + 4);
-                }
-
-                // X-axis labels
-                for (let i = 0; i <= 5; i++) {
-                    const x = padding + (chartWidth * i / 5);
-                    const timeValue = maxTime * (i / 5);
-                    ctx.fillStyle = '#374151';
-                    ctx.font = '12px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(timeValue.toFixed(1), x, height - padding - 10);
-                }
-
-                function drawLine(dataKey, color) {
-                    ctx.strokeStyle = color;
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    
-                    data.forEach((point, i) => {
-                        const x = padding + (point.time / maxTime) * chartWidth;
-                        const y = padding + chartHeight - (point[dataKey] / maxEnergy) * chartHeight;
-                        
-                        if (i === 0) {
-                            ctx.moveTo(x, y);
-                        } else {
-                            ctx.lineTo(x, y);
-                        }
-                    });
-                    
-                    ctx.stroke();
-                }
-
-                drawLine('PE', '#10B981');
-                drawLine('KE', '#EF4444');
-                drawLine('Total', '#6366F1');
-
-                // Axis labels
-                ctx.fillStyle = '#1f2937';
-                ctx.font = 'bold 13px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('Čas (s)', width / 2, height - 5);
-                
-                ctx.save();
-                ctx.translate(12, height / 2);
-                ctx.rotate(-Math.PI / 2);
-                ctx.fillText('Energie (J)', 0, 0);
-                ctx.restore();
-
-                // Legend
-                const legendX = width - padding - 120;
-                const legendY = padding + 15;
-                
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-                ctx.fillRect(legendX - 5, legendY - 15, 115, 65);
-                ctx.strokeStyle = '#d1d5db';
-                ctx.lineWidth = 1;
-                ctx.strokeRect(legendX - 5, legendY - 15, 115, 65);
-                
-                ctx.font = '12px sans-serif';
-                ctx.textAlign = 'left';
-                
-                // PE
-                ctx.fillStyle = '#10B981';
-                ctx.fillRect(legendX, legendY, 15, 3);
-                ctx.fillStyle = '#374151';
-                ctx.fillText('Potenciální E', legendX + 20, legendY + 3);
-                
-                // KE
-                ctx.fillStyle = '#EF4444';
-                ctx.fillRect(legendX, legendY + 20, 15, 3);
-                ctx.fillStyle = '#374151';
-                ctx.fillText('Kinetická E', legendX + 20, legendY + 23);
-                
-                // Total
-                ctx.fillStyle = '#6366F1';
-                ctx.fillRect(legendX, legendY + 40, 15, 3);
-                ctx.fillStyle = '#374151';
-                ctx.fillText('Celková E', legendX + 20, legendY + 43);
-
-            }, [data]);
-
-            return <canvas ref={canvasRef} width="600" height="340" id="energyChart" />;
-        }
-
-        function PendulumEnergyDemo() {
-          const [isRunning, setIsRunning] = useState(false);
-          const [state, setState] = useState({
-            angle: Math.PI / 3,
-            angularVelocity: 0
-          });
-          const [energyData, setEnergyData] = useState([]);
-          const [time, setTime] = useState(0);
-          const [withResistance, setWithResistance] = useState(false);
-          const [energyLoss, setEnergyLoss] = useState(0);
-          const [initialEnergy, setInitialEnergy] = useState(0);
-          const [mass, setMass] = useState(1);
-          const [lengthMeters, setLengthMeters] = useState(1.8);
-          const animationRef = useRef(null);
-          const lastTimeRef = useRef(Date.now());
-          
-          const gravity = 9.81;
-          const damping = withResistance ? 0.9995 : 1.0;
-          const pixelsPerMeter = 100;
-          const length = lengthMeters * pixelsPerMeter;
-          const actualLength = lengthMeters;
-
-          const { angle, angularVelocity } = state;
-          const height = actualLength * (1 - Math.cos(angle));
-          const potentialEnergy = mass * gravity * height;
-          const kineticEnergy = 0.5 * mass * Math.pow(angularVelocity * actualLength, 2);
-          const totalEnergy = potentialEnergy + kineticEnergy;
-
-          const canvasWidth = 600;
-          const canvasHeight = 400;
-          const pivotX = canvasWidth / 2;
-          const pivotY = 70;
-
-          const bobX = pivotX + length * Math.sin(angle);
-          const bobY = pivotY + length * Math.cos(angle);
-
-          useEffect(() => {
-            if (isRunning) {
-              const animate = () => {
-                const currentTime = Date.now();
-                let deltaTime = (currentTime - lastTimeRef.current) / 1000;
-                lastTimeRef.current = currentTime;
-                
-                deltaTime = Math.min(deltaTime, 0.05);
-
-                setState(prevState => {
-                  const { angle: theta, angularVelocity: omega } = prevState;
-                  
-                  const accel = (angle) => -(gravity / actualLength) * Math.sin(angle);
-                  
-                  const k1_v = accel(theta) * deltaTime;
-                  const k1_theta = omega * deltaTime;
-                  
-                  const k2_v = accel(theta + 0.5 * k1_theta) * deltaTime;
-                  const k2_theta = (omega + 0.5 * k1_v) * deltaTime;
-                  
-                  const k3_v = accel(theta + 0.5 * k2_theta) * deltaTime;
-                  const k3_theta = (omega + 0.5 * k2_v) * deltaTime;
-                  
-                  const k4_v = accel(theta + k3_theta) * deltaTime;
-                  const k4_theta = (omega + k3_v) * deltaTime;
-                  
-                  const newAngle = theta + (k1_theta + 2*k2_theta + 2*k3_theta + k4_theta) / 6;
-                  const newVelocity = (omega + (k1_v + 2*k2_v + 2*k3_v + k4_v) / 6) * damping;
-                  
-                  return {
-                    angle: newAngle,
-                    angularVelocity: newVelocity
-                  };
-                });
-
-                if (withResistance) {
-                  setEnergyLoss(() => {
-                    const currentTotal = potentialEnergy + kineticEnergy;
-                    const loss = initialEnergy - currentTotal;
-                    return loss > 0 ? loss : 0;
-                  });
-                }
-
-                setTime(prevTime => {
-                  const newTime = prevTime + deltaTime;
-                  
-                  if (Math.floor(newTime * 20) > Math.floor(prevTime * 20)) {
-                    setEnergyData(prevData => {
-                      const newData = [...prevData, {
-                        time: parseFloat(newTime.toFixed(2)),
-                        PE: parseFloat(potentialEnergy.toFixed(3)),
-                        KE: parseFloat(kineticEnergy.toFixed(3)),
-                        Total: parseFloat(totalEnergy.toFixed(3))
-                      }];
-                      return newData.slice(-200);
-                    });
-                  }
-                  
-                  return newTime;
-                });
-
-                animationRef.current = requestAnimationFrame(animate);
-              };
-
-              lastTimeRef.current = Date.now();
-              animationRef.current = requestAnimationFrame(animate);
-
-              return () => {
-                if (animationRef.current) {
-                  cancelAnimationFrame(animationRef.current);
-                }
-              };
-            }
-          }, [isRunning, angularVelocity, angle, potentialEnergy, kineticEnergy, totalEnergy, withResistance, initialEnergy, actualLength, gravity, damping]);
-
-          function toggleSimulation() {
-            if (!isRunning) {
-              const initialHeight = actualLength * (1 - Math.cos(angle));
-              const initialPE = mass * gravity * initialHeight;
-              const initialKE = 0.5 * mass * Math.pow(angularVelocity * actualLength, 2);
-              setInitialEnergy(initialPE + initialKE);
-              setEnergyLoss(0);
-            }
-            setIsRunning(!isRunning);
-          }
-
-          function reset() {
-            setIsRunning(false);
-            setState({
-              angle: Math.PI / 3,
-              angularVelocity: 0
-            });
-            setEnergyData([]);
-            setTime(0);
-            setEnergyLoss(0);
-            setInitialEnergy(0);
-            if (animationRef.current) {
-              cancelAnimationFrame(animationRef.current);
-            }
-          }
-
-          function toggleResistance() {
-            setWithResistance(!withResistance);
-            if (isRunning) {
-              setIsRunning(false);
-              if (animationRef.current) {
-                cancelAnimationFrame(animationRef.current);
-              }
-            }
-          }
-
-          function handleMassChange(e) {
-            if (!isRunning) {
-              setMass(parseFloat(e.target.value));
-            }
-          }
-
-          function handleLengthChange(e) {
-            if (!isRunning) {
-              setLengthMeters(parseFloat(e.target.value));
-            }
-          }
-
-          return (
-            <div className="container">
-              <h1 className="title">
-                Kyvadlo - Zachování Energie
-              </h1>
-
-              <div className="grid">
-                <div className="panel">
-                  <h2 className="panel-title">Pohyb Kyvadla</h2>
-                  <div className="canvas-container">
-                    <svg width={canvasWidth} height={canvasHeight} className="svg-canvas">
-                      <circle cx={pivotX} cy={pivotY} r="4" fill="#374151" />
-                      <line x1={pivotX} y1={pivotY} x2={bobX} y2={bobY} stroke="#6B7280" strokeWidth="2" />
-                      <circle cx={bobX} cy={bobY} r="16" fill="#3B82F6" stroke="#1E40AF" strokeWidth="2" />
-                      <line x1={pivotX} y1={pivotY} x2={pivotX} y2={pivotY + length} stroke="#E5E7EB" strokeWidth="1" strokeDasharray="5,5" />
-                      <path d={`M ${pivotX} ${pivotY + 25} A 25 25 0 0 ${angle > 0 ? 1 : 0} ${pivotX + 25 * Math.sin(angle)} ${pivotY + 25 * Math.cos(angle)}`} fill="none" stroke="#10B981" strokeWidth="2" />
-                    </svg>
-                  </div>
-
-                  <div className="controls">
-                    <button onClick={toggleSimulation} className="btn btn-primary">
-                      {isRunning ? 'Pauza' : 'Start'}
-                    </button>
-                    <button onClick={reset} className="btn btn-secondary">
-                      Reset
-                    </button>
-                    <label className="checkbox-label">
-                      <input type="checkbox" checked={withResistance} onChange={toggleResistance} />
-                      <span>Odpor Vzduchu</span>
-                    </label>
-                    
-                    <div className="slider-container bordered">
-                      <label className="slider-label">
-                        Hmotnost: {mass.toFixed(1)} kg
-                      </label>
-                      <input type="range" min="0.5" max="5" step="0.1" value={mass} onChange={handleMassChange} disabled={isRunning} className="slider" />
-                    </div>
-                    
-                    <div className="slider-container">
-                      <label className="slider-label">
-                        Délka: {lengthMeters.toFixed(1)} m
-                      </label>
-                      <input type="range" min="0.5" max="2.5" step="0.1" value={lengthMeters} onChange={handleLengthChange} disabled={isRunning} className="slider" />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="panel">
-                  <h2 className="panel-title">Hodnoty Energie</h2>
-                  <div className="energy-values">
-                    <div className="energy-card green">
-                      <div className="energy-label green">Potenciální Energie</div>
-                      <div className="energy-value green">{potentialEnergy.toFixed(3)} J</div>
-                      <div className="energy-formula green">PE = mgh</div>
-                    </div>
-
-                    <div className="energy-card red">
-                      <div className="energy-label red">Kinetická Energie</div>
-                      <div className="energy-value red">{kineticEnergy.toFixed(3)} J</div>
-                      <div className="energy-formula red">KE = ½mv²</div>
-                    </div>
-
-                    <div className="energy-card blue">
-                      <div className="energy-label blue">Celková Energie</div>
-                      <div className="energy-value blue">{totalEnergy.toFixed(3)} J</div>
-                      <div className="energy-formula blue">Celkem = PE + KE</div>
-                    </div>
-
-                    {withResistance && (
-                      <div className="energy-card orange">
-                        <div className="energy-label orange">Ztráta Energie (Teplo)</div>
-                        <div className="energy-value orange">{energyLoss.toFixed(3)} J</div>
-                        <div className="energy-formula orange">Rozptýleno: {initialEnergy > 0 ? ((energyLoss/initialEnergy)*100).toFixed(1) : '0.0'}%</div>
-                      </div>
-                    )}
-
-                    <div className="energy-card gray">
-                      <div className="info-grid">
-                        <div>
-                          <div className="info-item-label">Úhel</div>
-                          <div className="info-item-value">{(angle * 180 / Math.PI).toFixed(1)}°</div>
-                        </div>
-                        <div>
-                          <div className="info-item-label">Čas</div>
-                          <div className="info-item-value">{time.toFixed(1)} s</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="panel">
-                  <h2 className="panel-title">Energie v Čase</h2>
-                  <div className="chart-container">
-                    <SimpleChart data={energyData} />
-                  </div>
-                  <div className="info-box">
-                    <strong>Info:</strong> Energie se přeměňuje mezi PE a KE. {withResistance ? 'S odporem celková energie klesá.' : 'Bez odporu je celková energie zachována.'}
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        }
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<PendulumEnergyDemo />);
-    </script>
+readP();reset();cap();
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)setRun(false);
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>
