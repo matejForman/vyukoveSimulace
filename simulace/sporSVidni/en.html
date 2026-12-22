@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vienna dispute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="../spolecne/nacrtek.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <nav class="lang" aria-label="Jazyk / Language"><a href="index.html" data-l="cs" lang="cs">CZ</a><a href="en.html" data-l="en" lang="en">EN</a></nav>
+    <a class="back" href="../../index.html" data-i="back"></a>
+    <h1 data-i="h1"></h1>
+    <p data-i="lead"></p>
+  </header>
+  <div class="bar" role="group" aria-label="Ovládání">
+    <div class="seg" id="modeSeg"><button type="button" data-mode="solo" aria-pressed="true" data-i="bSolo"></button><button type="button" data-mode="group" aria-pressed="false" data-i="bGroup"></button></div>
+    <span class="ctl" data-m="solo"><label for="cond" data-i="lCond"></label><select id="cond"><option value="blind" data-i="oBlind"></option><option value="told" data-i="oTold"></option></select></span>
+    <button type="button" id="go" data-m="solo" data-i="bGo"></button>
+    <span class="ctl" data-m="group" hidden><label for="sN" data-i="lN"></label><input id="sN" type="range" min="5" max="60" step="1" value="30"><output id="oN"></output></span>
+    <span class="ctl" data-m="group" hidden><label for="sB" data-i="lB"></label><input id="sB" type="range" min="0" max="1" step="0.05" value="0.6"><output id="oB"></output></span>
+    <button type="button" id="again" data-m="group" hidden data-i="bAgain"></button>
+    <button type="button" id="reset" data-i="bReset"></button>
+  </div>
+  <section class="task" id="task" aria-live="polite"></section>
+  <main class="variant">
+    <div class="slide">
+      <div class="s-top">
+        <h2 class="s-title" data-i="title"></h2>
+        <p class="s-meta" id="meta"></p>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="cv" role="img" aria-label="Microscope field or chart of flash counts"></canvas>
+        <p class="hint" id="hint"></p>
+      </div>
+      <div class="s-bottom">
+        <div>
+          <div id="cap"></div>
+          <ul class="legend" id="legend"></ul>
+        </div>
+        <div class="fm" id="fm"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="pfoot">
+    <p class="lic" data-i="foot1"></p>
+    <p class="lic" data-i="foot2"></p>
+  </footer>
+</div>
+<script src="js/lang.js"></script>
+<script src="js/texty-en.js"></script>
+<script src="../spolecne/nacrtek.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hledání neutronu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="../spolecne/nacrtek.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <nav class="lang" aria-label="Jazyk / Language"><a href="index.html" data-l="cs" lang="cs">CZ</a><a href="en.html" data-l="en" lang="en">EN</a></nav>
+    <a class="back" href="../../index.html" data-i="back"></a>
+    <h1 data-i="h1"></h1>
+    <p data-i="lead"></p>
+  </header>
+  <div class="bar" role="group" aria-label="Ovládání">
+    <div class="seg" id="tgSeg"><button type="button" data-t="H" aria-pressed="true" data-i="bH"></button><button type="button" data-t="N" aria-pressed="false" data-i="bN"></button></div>
+    <span class="ctl"><label for="sE" data-i="lE"></label><input id="sE" type="range" min="0" max="8" step="0.05" value="0"><output id="oE"></output></span>
+    <button type="button" id="rec" data-i="bRec"></button>
+    <span class="ctl"><label for="sM" data-i="lM"></label><input id="sM" type="range" min="-0.5" max="1.5" step="0.01" value="0.5"><output id="oM"></output></span>
+    <button type="button" id="reset" data-i="bReset"></button>
+  </div>
+  <section class="task" id="task" aria-live="polite"></section>
+  <main class="variant">
+    <div class="slide">
+      <div class="s-top">
+        <h2 class="s-title" data-i="title"></h2>
+        <p class="s-meta" id="meta"></p>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="cv" role="img" aria-label="Aparatura s polonium-beryliovým zdrojem a graf potřebné energie"></canvas>
+        <p class="hint" id="hint"></p>
+      </div>
+      <div class="s-bottom">
+        <div>
+          <div id="cap"></div>
+          <ul class="legend" id="legend"></ul>
+        </div>
+        <div class="fm" id="fm"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="pfoot">
+    <p class="lic" data-i="foot1"></p>
+    <p class="lic" data-i="foot2"></p>
+  </footer>
+</div>
+<script src="js/lang.js"></script>
+<script src="js/texty-cs.js"></script>
+<script src="../spolecne/nacrtek.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
