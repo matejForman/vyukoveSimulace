@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The slide rule</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body><div class="wrap">
+<header><nav class="lang" aria-label="Jazyk / Language"><a href="index.html" data-l="cs" lang="cs">CZ</a><a href="en.html" data-l="en" lang="en">EN</a></nav><h1>The slide rule</h1>
+<p class="lead">How to calculate without a calculator: multiplication turned into adding lengths.</p></header>
+<nav class="bar" aria-label="Chapters"><div class="grp" id="tabs">
+<button data-m="uvod">1 Intro</button><button data-m="proc">2 Why</button><button data-m="stupnice">3 Scales</button><button data-m="historie">4 History</button><button data-m="tabulky">5 Tables</button><button data-m="pravitko">6 Slide rule</button><button data-m="dnes">7 Today</button></div></nav>
+<section class="slide" data-s="uvod">
+<div class="top"><h2>Before logarithms</h2><p>the abacus</p></div>
+<div class="uvod"><p>People have eased their counting since ancient times: fingers, notches, pebbles on a ruled board. Boards with pebbles grew into <b>abacuses</b>, which in various forms were used from antiquity to the shops of the 20th century.</p>
+<p>Below is the Japanese form, the soroban. On each rod the bead above the beam is worth 5 and the four beads below it are worth 1 each. The rods go by place: units on the right, then tens, hundreds and so on to the left. The dots on the beam mark the units and then every third place.</p>
+<p>The abacus is excellent for <b>adding and subtracting</b>. You can multiply on it, but only as a long series of additions. The slide rule does not descend from the abacus: it works with continuous lengths, the abacus with separate beads.</p>
+<p><b>Closer predecessors:</b> around 1600 astronomers (also at the court of Tycho Brahe) turned multiplication into addition using trigonometric formulas. Napier's bones (1617) helped with the multiplication table but did not use logarithms. Jost Bürgi, who worked in Prague, compiled tables close to logarithms, printed in 1620.</p></div>
+<h3 class="sub">Step-by-step guide</h3>
+<div class="uvod"><p>First we learn to read a number, then to add and subtract. The examples are chosen to show all three situations that can occur on a rod. Step through with the buttons or pick a particular example.</p></div>
+<div class="grp" id="tTabs"><button data-t="0">Reading a number</button><button data-t="1">Addition</button><button data-t="2">Subtraction</button></div>
+<div class="grp" id="tChips"></div>
+<div class="stage" style="aspect-ratio:1040/520"><canvas id="cTut" data-h="520" role="img" aria-label="An abacus on which the guide shows the procedure step by step"></canvas></div>
+<div class="grp nav"><button id="tPrev">◀ Back</button><span class="pos" id="tPos"></span><button id="tNext">Next ▶</button></div>
+<div class="bottom"><div><p class="eq" id="tEq"></p><p class="cap" id="tCap" aria-live="polite"></p></div><div class="fm"><div id="tFm"></div><small>Red is what we did with the beads in this step. The yellow stripe marks the rod we are working on.</small></div></div>
+<h3 class="sub">Try it yourself</h3>
+<div class="uvod"><p class="try">Click the beads, add or subtract a number, or let the abacus multiply and count the steps.</p></div>
+<div class="grp"><label>a <input type="number" id="aa" min="0" max="9999" value="23"></label><label>b <input type="number" id="ab" min="1" max="99" value="14"></label><button id="aAdd">Add a</button><button id="aSub">Subtract a</button><button id="aMul">Calculate a · b</button><button id="aClr">Reset</button></div>
+<div class="stage" style="aspect-ratio:1040/370"><canvas id="cAbc" data-h="370" role="img" aria-label="An interactive abacus with seven rods"></canvas></div>
+<div class="bottom"><p class="cap" id="aCap" aria-live="polite">The abacus shows zero. Click a bead to move it to or from the beam.</p><div class="fm"><div id="fAbc"></div><small>Value = sum of the digits times the place value of the rod. The right-hand rod is the units.</small></div></div></section>
+
+<section class="slide" data-s="proc">
+<div class="top"><h2>Turning multiplication into addition</h2><p>powers of two</p></div>
+<div class="uvod"><p>Adding two large numbers is quick. Multiplying them by hand takes much longer and mistakes are easy: for two five-digit numbers that is 25 small multiplications and then still the addition. Division and roots are even more laborious.</p>
+<p>Astronomers, sailors and surveyors calculated like this for whole days. So they looked for a trick to <b>turn a hard operation into an easier one</b>: multiplication into addition, division into subtraction, roots into division.</p>
+<p>The key is powers. When you multiply powers with the same base, the exponents add. If we could write every number as a power of the same base, all we would need is addition.</p>
+<p class="try">Try it: set the sliders and find the product below using only the sum of the numbers above.</p></div>
+<details class="memo" open><summary>Reminder: what is a logarithm?</summary>
+<p>A logarithm is an <b>exponent</b>. The notation log<sub><i>a</i></sub> <i>x</i> = <i>y</i> says that <i>a</i><sup><i>y</i></sup> = <i>x</i>: the power to which we must raise the base <i>a</i> to get <i>x</i>.</p>
+<p>For example log<sub>2</sub> 8 = 3 because 2³ = 8, and log 1000 = 3 because 10³ = 1000. Without a subscript base 10 is meant (the common logarithm), used by tables and by the slide rule.</p>
+<p>Rules: log(<i>a</i> · <i>b</i>) = log <i>a</i> + log <i>b</i>, log(<i>a</i> : <i>b</i>) = log <i>a</i> − log <i>b</i>, log <i>a</i><sup><i>n</i></sup> = <i>n</i> · log <i>a</i>. Also log 1 = 0.</p></details>
+<div class="grp"><label>first number <input type="range" id="p1" min="1" max="7" value="3"></label><label>second number <input type="range" id="p2" min="1" max="5" value="5"></label><button data-replay>Replay</button></div>
+<div class="stage"><canvas id="cProc" role="img" aria-label="A row of exponents and powers of two with two jumps"></canvas></div>
+<div class="bottom"><p class="cap">The exponents are on top, the numbers below. To multiply two numbers below, just add the numbers above them and look under the result. The exponent is called the <b>logarithm</b>.</p>
+<div class="fm"><div id="fProc"></div><small>log(a·b) = log a + log b. Valid for positive numbers and any base.</small></div></div></section>
+
+<section class="slide" data-s="stupnice">
+<div class="top"><h2>How a logarithmic scale is made</h2><p id="stStep"></p></div>
+<div class="uvod"><p>An ordinary ruler has equal divisions for equal <i>differences</i>: from 1 to 2 is as far as from 8 to 9. Two such rulers placed side by side make a simple adding machine.</p>
+<p>A logarithmic scale has equal divisions for equal <i>ratios</i>: from 1 to 2 is as far as from 4 to 8, because both mean “times two”. That is why the divisions get closer together towards the right.</p>
+<p>By sliding one piece along the other you add lengths. On a logarithmic scale that means you <b>add logarithms and therefore multiply numbers</b>.</p>
+<p class="try">Try it: go through the three buttons in order and watch what happens to the numbers.</p></div>
+<div class="grp"><button data-st="0">Addition</button><button data-st="1">Rearrange</button><button data-st="2">Multiplication</button><label>a <input type="range" id="sa" min="1" max="5" step="0.5" value="2"></label><label>b <input type="range" id="sb" min="1" max="5" step="0.5" value="3"></label></div>
+<div class="stage"><canvas id="cScale" role="img" aria-label="Two sliding rulers"></canvas></div>
+<div class="bottom"><p class="cap" id="stCap"></p><div class="fm"><div id="fScale"></div><small>The distance of the number x from the start of the logarithmic scale is proportional to log x.</small></div></div></section>
+
+<section class="slide" data-s="historie">
+<div class="top"><h2>Three and a half centuries of calculating</h2><p>1614 – 1972</p></div>
+<div class="uvod"><p>From the idea to the first slide rule only a few years passed, and the tool then served for over three centuries. Bridges, dams, aircraft and rockets were designed with the slide rule.</p>
+<p>First came <b>tables of logarithms</b>, then a scale marked on a ruler, then two scales sliding against each other and finally a cursor with a hairline. The end came quickly, with the pocket calculator.</p>
+<p class="try">Try it: move along the axis and for each event ask what it made easier. Below the axis are profiles of the people involved; click them to switch.</p></div>
+<div class="grp"><button id="hPrev">← Earlier</button><button id="hNext">Later →</button></div>
+<div class="stage"><canvas id="cHist" role="img" aria-label="Timeline"></canvas></div>
+<div class="bottom"><p class="cap" id="hCap" aria-live="polite"></p><div class="fm"><div id="hBig"></div><small id="hSmall"></small></div></div>
+<h3 class="sub">People</h3>
+<div class="med" id="med"></div>
+<h3 class="sub">What slide rules looked like</h3>
+<div class="uvod"><p>There were dozens of kinds of slide rules. You can find photographs in museum collections. I do not copy them here; the links open on a separate page.</p></div>
+<div class="med lk" id="types">
+<div class="card"><h4>Linear slide rule</h4><small>Mannheim, duplex, pocket</small><span class="tag">the most common type</span><p>Body, slide and cursor. A duplex rule has scales on both sides of the slide.</p><p><a href="https://www.si.edu/spotlight/slide-rules/linear-slide-rules" target="_blank" rel="noopener">Smithsonian: linear slide rules</a><br><a href="https://sliderulemuseum.com/KE_Standard.shtml" target="_blank" rel="noopener">Keuffel &amp; Esser</a><br><a href="https://sliderulemuseum.com/Faber.shtml" target="_blank" rel="noopener">Faber-Castell</a></p></div>
+<div class="card"><h4>Circular slide rule</h4><small>pocket format</small><span class="tag">scales around the rim</span><p>The length of a ten-inch rule fits on a disc about 9 cm across. Some were even made as pocket watches.</p><p><a href="https://www.si.edu/spotlight/slide-rules/circular-slide-rules" target="_blank" rel="noopener">Smithsonian: circular slide rules</a><br><a href="https://sliderulemuseum.com/Circular.shtml" target="_blank" rel="noopener">Slide Rule Museum: circular</a><br><a href="https://sliderulemuseum.com/PocketWatch.shtml" target="_blank" rel="noopener">Pocket watches</a></p></div>
+<div class="card"><h4>Cylindrical slide rule</h4><small>Thacher, Fuller</small><span class="tag">a long spiral scale</span><p>The scale is wound into a spiral on a cylinder. This gives up to seven significant digits instead of three.</p><p><a href="https://www.si.edu/spotlight/slide-rules/cylindrical-slide-rules" target="_blank" rel="noopener">Smithsonian: cylindrical slide rules</a><br><a href="https://sliderulemuseum.com/Cylindrical.shtml" target="_blank" rel="noopener">Slide Rule Museum: cylindrical</a></p></div>
+<div class="card"><h4>From our part of the world</h4><small>Eastern Europe and Logarex</small><span class="tag">rules from Czechia and around</span><p>This page of the collection focuses on slide rules made in Eastern Europe.</p><p><a href="https://sliderulemuseum.com/EastEurope.shtml" target="_blank" rel="noopener">Slide Rule Museum: Eastern Europe</a></p></div>
+<div class="card"><h4>Brand index</h4><small>Pickett, Hemmi, Aristo and others</small><span class="tag">search by maker</span><p>Pickett is the brand of the slide rule that flew with Apollo.</p><p><a href="https://sliderulemuseum.com/SRM_BrandIndex.shtml" target="_blank" rel="noopener">Brand index</a><br><a href="https://sliderulemuseum.com/Pickett.shtml" target="_blank" rel="noopener">Pickett</a></p></div>
+</div>
+<details class="note"><summary>Note on sources: for some dates the sources disagree</summary>
+<p><b>Mannheim.</b> The year of his slide rule is given differently. <a href="https://mathshistory.st-andrews.ac.uk/DSB/Mannheim.pdf">MacTutor</a> and <a href="https://en.wikipedia.org/wiki/Am%C3%A9d%C3%A9e_Mannheim">Wikipedia</a> say around 1850 (the idea came to him while still studying in Metz), <a href="https://www.si.edu/spotlight/slide-rules/linear-slide-rules?page=3">the Smithsonian</a> and <a href="https://www.oughtred.org/history.shtml">oughtred.org</a> give 1851, and many timelines give 1859 as the year of his first modern rule, when he started at the Polytechnique. The text therefore says “around 1850”.</p>
+<p><b>Oughtred.</b> <a href="https://www.oughtred.org/history.shtml">oughtred.org</a> puts the invention of two sliding scales at about 1622. According to <a href="https://www.gutenberg.org/ebooks/42216">Cajori's study of the history of the slide rule</a>, however, he only described it in print in 1632 (circular version) and 1633 (straight), and Richard Delamain claimed priority in 1630 with his own book. Some timelines therefore give 1624 or 1630 to 1632. On the axis we use 1622.</p>
+<p>The statements about Napier's origin and about the × sign credited to Oughtred come from generally available literature and were not separately verified here.</p></details></section>
+
+<section class="slide" data-s="tabulky">
+<div class="top"><h2>Logarithm tables</h2><p>four-digit mantissas</p></div>
+<div class="uvod"><p>The table holds the <b>mantissas</b> of the logarithms of all numbers from 100 to 999, to four decimal places. It does not look like a multiplication table, so let us first make clear how to read it.</p>
+<p><b>The row is the number × 10, the column is an extra digit.</b> The number you look for is made of two parts: the row gives the first two digits (which is why it is marked “·10” in the table) and the column adds the third. To find 234, go along row 23 (that is 23 · 10 = 230) and in column +4 you find 234. The cell there is the mantissa. So row 23 holds the numbers 230 to 239, row 24 the numbers 240 to 249 and so on.</p>
+<p>A cell holds four digits, for example 3692. It is read as the decimal part 0.3692. The table itself knows no decimal point: the numbers 2.34, 23.4 and 234 all use the same cell and differ only in the characteristic.</p>
+<p>The <b>characteristic</b> is the whole part of the logarithm and gives the order of magnitude: for 234 it is 2, because 234 lies between 10² and 10³. The <b>mantissa</b> is the decimal part and depends only on the digits.</p>
+<p>The procedure for multiplying: look up two logarithms, add them and look up the result in the table backwards.</p>
+<p class="try">Try it: first make an estimate (200 · 60), then go through the procedure step by step. Click a cell of the table to choose a different x.</p></div>
+<div class="grp"><label>x = <input type="number" id="tx" min="1" max="99999" step="any" value="234"></label><label>y = <input type="number" id="ty" min="1" max="99999" step="any" value="56"></label><button id="tAnim">Multiply step by step</button></div>
+<div class="scroll" id="tWrap"><table id="tab"></table></div>
+<div class="bottom"><p class="cap" id="tCap" aria-live="polite"></p><div class="fm"><div id="fTab"></div><small>You get the characteristic (the whole part) from the order of magnitude of the number and the mantissa (the decimal part) from the table. We round to three significant digits; school tables added corrections for the fourth.</small></div></div></section>
+
+<section class="slide" data-s="pravitko">
+<div class="top"><h2>The slide rule in your hand</h2><p>scales K, A, B, CI, C, D, L</p></div>
+<div class="uvod"><p>A slide rule has three parts: the <b>body</b> with fixed scales, the <b>slide</b> in the middle and a transparent <b>cursor</b> with a hairline. For multiplication and division you use scale C (on the slide) and scale D (on the body).</p>
+<p>A and B show squares, K cubes, CI reciprocals and L the common logarithm.</p>
+<p>The slide rule knows nothing about the decimal point. The number 2.5 is the same position as 25 or 250, so <b>always estimate the order of magnitude of the result beforehand</b>.</p>
+<p class="try">Try it: choose a task, run “Show the procedure” and then repeat the same by dragging yourself.</p></div>
+<div class="grp"><select id="op" aria-label="Task"><option value="mul">a · b</option><option value="div">a : b</option><option value="sq">a²</option><option value="sqrt">√a</option></select><label>a <input type="number" id="ra" value="2.5" step="0.1"></label><label id="lb">b <input type="number" id="rb" value="3" step="0.1"></label><button id="show">Show the procedure</button></div>
+<div class="grp"><label>slide <input type="range" id="rs" min="-1" max="1" step="0.0005" value="0"></label><label>cursor <input type="range" id="rc" min="0" max="1" step="0.0005" value="0.30103"></label></div>
+<div class="stage" id="rule"><canvas id="cRule" role="img" aria-label="A slide rule with a sliding slide and cursor"></canvas></div>
+<div class="bottom"><p class="cap" id="rCap" aria-live="polite">Drag the middle part (the slide). Dragging along the body moves the cursor. The magnifier at the top shows what is under the hairline.</p>
+<div class="fm"><div id="fRule"></div><small>The slide rule gives about three significant digits. You have to estimate the order of magnitude yourself.</small></div></div></section>
+
+<section class="slide" data-s="dnes">
+<div class="top"><h2>Are slide rules dead?</h2><p>yes and no</p></div>
+<div class="uvod"><p><b>Yes and no.</b> The slide rules themselves are dead: pocket calculators pushed them out within a few years after 1972, and today you find them mostly in museums and collections. <b>The principle lives on</b> and is used every day in every computer and phone.</p>
+<p>A slide rule did one thing: it replaced multiplication by adding lengths. A computer does the same with exponents. It stores every number as a <b>mantissa and an exponent</b>, exactly like the logarithm tables (characteristic and mantissa), only in base two: <i>x</i> = <i>m</i> · 2<sup><i>e</i></sup>, where 1 ≤ <i>m</i> &lt; 2.</p>
+<p class="try">Try it: enter two numbers and watch the lengths on the axis add up, exactly as on the slide rule.</p></div>
+<div class="grp"><label>a <input type="number" id="fa" min="1" max="1000000" step="any" value="12"></label><label>b <input type="number" id="fb" min="1" max="1000000" step="any" value="150"></label></div>
+<div class="stage" style="aspect-ratio:1040/420"><canvas id="cFl" data-h="420" role="img" aria-label="An axis of base-two logarithms with lengths being added"></canvas></div>
+<div class="bottom"><p class="cap" id="flCap" aria-live="polite"></p><div class="fm"><div id="flFm"></div><small>Exponents are added, mantissas multiplied. If the mantissa comes out as 2 or more, it is halved and the exponent grows by 1. On the slide rule this is the jump from the right end of the scale back to the left.</small></div></div>
+<h3 class="sub">Why logarithms are added even today</h3>
+<div class="uvod"><p>A product of many small numbers, for example probabilities in speech recognition or in neural networks, quickly falls below the smallest number the computer can store. The sum of the logarithms of the same product is just an ordinary small number. That is why programs multiply probabilities by <b>adding their logarithms</b>.</p>
+<p class="try">Try it: add factors and watch when the computer starts seeing only zero. Try 32-bit precision too, which graphics cards and phones use.</p></div>
+<div class="grp"><label>number of factors <input type="range" id="pn" min="1" max="400" value="120"></label><label>each factor <input type="number" id="pp" min="0.01" max="0.99" step="0.01" value="0.1"></label><label>precision <select id="pprec"><option value="64">64 bits</option><option value="32">32 bits</option></select></label></div>
+<div class="stage" style="aspect-ratio:1040/450"><canvas id="cLg" data-h="450" role="img" aria-label="A graph of the logarithm of the product against the number of factors"></canvas></div>
+<div class="bottom"><p class="cap" id="lgCap" aria-live="polite"></p><div class="fm"><div id="lgFm"></div><small>The smallest common number is about 10<sup>−308</sup> (64 bits) and 10<sup>−38</sup> (32 bits). Below it a number loses precision and eventually turns into 0.</small></div></div>
+<h3 class="sub">Logarithmic scales around us</h3>
+<div class="uvod"><p><b>Loudness</b> is measured in decibels: 10 dB more means ten times the power. <b>Acidity</b> pH is the negative decimal logarithm of the concentration of H<sup>+</sup> ions. On the <b>Richter scale</b> one degree more corresponds to ten times the seismograph deflection. A camera's <b>f-numbers</b> grow by √2, so each stop lets through half the light. And <b>musical pitch</b> is logarithmic: an octave higher means double the frequency and a semitone is the ratio 2<sup>1/12</sup>.</p>
+<p>There is also a small programming curiosity built on logarithms: if you read the bit pattern of a floating-point number as an integer, you get roughly its logarithm. The well-known fast inverse square root trick from the games of the 1990s is built on this.</p></div></section>
+<footer class="pfoot">
+<p>The slide rule · an interactive supplement to lessons for secondary schools. Waldorf lyceum Brno · Matěj Forman · matej.forman at gmail.com</p>
+<p>Photographs of slide rules can be found in the museum collections linked in the History chapter. The source code is on <a href="https://github.com/matejForman/vyukoveSimulace">GitHub</a>.</p>
+</footer>
+</div>
+<script src="js/lang.js"></script>
+<script src="js/texty-en.js"></script>
+<script src="js/zaklad.js"></script>
+<script src="js/pocitadlo.js"></script>
+<script src="js/proc.js"></script>
+<script src="js/stupnice.js"></script>
+<script src="js/historie.js"></script>
+<script src="js/tabulky.js"></script>
+<script src="js/pravitko.js"></script>
+<script src="js/dnes.js"></script>
+<script src="js/start.js"></script>
+</body></html>
