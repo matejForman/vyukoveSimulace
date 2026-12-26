@@ -19,6 +19,7 @@
     <p data-i="lead"></p>
   </header>
   <section id="uvod"></section>
+  <p class="modelnote" data-i="model"></p>
   <div class="bar" role="group" aria-label="Controls">
     <div class="seg" id="modeSeg"><button type="button" data-m="wave" data-i="bWave"></button><button type="button" data-m="jump" data-i="bJump"></button></div>
     <span class="ctl m-wave"><label for="sR" data-i="lR"></label><input id="sR" type="range" min="0.6" max="6.4" step="0.01" value="1.45"><output id="oR"></output></span>
@@ -26,6 +27,7 @@
     <span class="ctl m-jump"><b data-i="lFrom"></b><span class="seg" id="fromSeg"></span></span>
     <span class="ctl m-jump"><b data-i="lTo"></b><span class="seg" id="toSeg"></span></span>
     <button type="button" id="go" class="m-jump" data-i="bGo"></button>
+    <label class="ctl"><input type="checkbox" id="scale"><span id="scaleLab"></span></label>
     <button type="button" id="pause"></button>
     <button type="button" id="reset" data-i="bReset"></button>
   </div>
@@ -49,6 +51,8 @@
       </div>
     </div>
   </main>
+  <section class="slide extra" id="ion"></section>
+  <section class="slide extra" id="cmp"></section>
   <footer class="pfoot">
     <p class="lic" data-i="foot1"></p>
     <p class="lic" data-i="foot2"></p>
