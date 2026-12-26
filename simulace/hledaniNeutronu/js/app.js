@@ -12,15 +12,16 @@ const recoil=(m,M)=>4*m*M/((m+M)*(m+M));                                    /* p
 const eIn=(ER,m,M)=>ER/recoil(m,M);                                         /* potřebná energie dopadajícího záření */
 const ePhoton=(ER,M)=>{const Mc=M*U;return(ER+Math.sqrt(ER*ER+2*ER*Mc))/2;};/* foton: ER = 2E²/(Mc²+2E) */
 /* „skutečná“ maxima, z nichž se měří; 2 % šumu, pevný pro tuto stránku */
-const EMAX={H:EN_TRUE*recoil(MN_TRUE,MP)*1.012, N:EN_TRUE*recoil(MN_TRUE,MNIT)*0.985};
-const MASS={H:MP,N:MNIT};
+const MHE=4.0026;
+const EMAX={H:EN_TRUE*recoil(MN_TRUE,MP)*1.012, N:EN_TRUE*recoil(MN_TRUE,MNIT)*0.985, He:EN_TRUE*recoil(MN_TRUE,MHE)*0.995};
 
 /* ---------- stav ---------- */
 let target='H', Et=0, lm=0.5, rec={H:null,N:null}, quiz=null, T=0;
 const rad=[], rcl=[], hits=[];
+let ph=null, shown=false, bad=false, unc=false, since=0, recHe=null;   /* ph: verdikt o fotonu, shown: předpověď pro dusík ukázána */
 const KEY='neutron-v1';
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o){rec=o.rec||rec;quiz=o.quiz??null;}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({rec,quiz}));}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o){rec=o.rec||rec;quiz=o.quiz??null;ph=o.ph??null;shown=ph!=null;recHe=o.he??null;}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({rec,quiz,ph,he:recHe}));}catch(e){}};
 const mHyp=()=>Math.pow(10,lm);
 const near=(a,b)=>a!=null&&Math.abs(a-b)<0.08*b;
 const recOK=k=>near(rec[k],EMAX[k]);
@@ -29,22 +30,32 @@ const eH=m=>eIn(rec.H,m,MP), eN=m=>eIn(rec.N,m,MNIT);
 const agree=()=>both()&&Math.abs(eH(mHyp())/eN(mHyp())-1)<0.08;
 
 /* ---------- úkoly ---------- */
-const OKS=()=>[recOK('H'),recOK('N'),both(),both()&&agree(),quiz===2];
+const OKS=()=>[recOK('H'),recOK('N'),both()&&ph==='no',both()&&agree(),quiz===2];
 function renderTask(){
   const ok=OKS(),all=ok.every(Boolean);
   $('task').className='task'+(all?' done':'');
   $('task').innerHTML=`<b class="t">${all?TX.taskDone:TX.taskTitle}</b><ol>${TX.tasks.map((t,i)=>`<li class="${ok[i]?'ok':''}">${t}</li>`).join('')}</ol>`+
-    (rec.H!=null&&!recOK('H')||rec.N!=null&&!recOK('N')?`<p>${TX.recBad}</p>`:'')+
-    `<div class="choices">${TX.quiz.map((q,i)=>`<button data-q="${i}" aria-pressed="${quiz===i}">${q}</button>`).join('')}</div>`+(quiz!==null?`<p>${TX.quizFb[quiz]}</p>`:'')+(all?TX.story:'');
+    (bad?`<p>${TX.recBad}</p>`:'')+photonTest()+
+    `<div class="choices">${TX.quiz.map((q,i)=>`<button data-q="${i}" aria-pressed="${quiz===i}">${q}</button>`).join('')}</div>`+(quiz!==null?`<p>${TX.quizFb[quiz]}</p>`:'')+(all?TX.story+TX.hist:'');
+}
+/* zkouška fotonové hypotézy: předpověď pro dusík z energie fotonu určené na vodíku */
+function photonTest(){
+  if(!both())return'';
+  const Eg=ePhoton(rec.H,MP),pred=2*Eg*Eg/(MNIT*U+2*Eg);
+  let h=`<div class="test"><p>${TX.test.q(fmt(Eg,0))}</p>`;
+  if(!shown)return h+`<button data-act="show">${TX.test.show}</button></div>`;
+  h+=`<p>${TX.test.res(fmt(pred,2),fmt(rec.N,2),fmt(rec.N/pred,1))}</p><p>${TX.test.ask}</p><div class="choices"><button data-ph="yes" aria-pressed="${ph==='yes'}">${TX.test.yes}</button><button data-ph="no" aria-pressed="${ph==='no'}">${TX.test.no}</button></div>`;
+  return h+(ph?`<p>${ph==='no'?TX.test.fbNo:TX.test.fbYes}</p>`:'')+'</div>';
 }
 function renderFm(){
   const m=mHyp(),f=k=>rec[k]!=null?fmt(rec[k],1):'–';
-  const row=(k,M,nm)=>rec[k]==null?`<div class="fm-row sub"><span>${nm}: –</span></div>`:`<div class="fm-row sub"><span>${nm}:</span><span>${fmt(rec[k],1)}·(${fmt(m,2)}+${fmt(M,2)})² / (4·${fmt(m,2)}·${fmt(M,2)}) =</span><b class="res" style="font-weight:400">${fmt(eIn(rec[k],m,M),1)} MeV</b></div>`;
+  const row=(k,M,nm)=>rec[k]==null?`<div class="fm-row sub"><span>${nm}: –</span></div>`:`<div class="fm-row sub"><span>${nm}:</span><span>${fmt(rec[k],2)}·(${fmt(m,2)}+${fmt(M,2)})² / (4·${fmt(m,2)}·${fmt(M,2)}) =</span><b class="res" style="font-weight:400">${fmt(eIn(rec[k],m,M),1)} MeV</b></div>`;
   $('fm').innerHTML=TX.fm({rows:row('H',MP,TX.tH)+row('N',MNIT,TX.tN),
-    ph:both()?TX.fmPhoton(fmt(ePhoton(rec.H,MP),0),fmt(ePhoton(rec.N,MNIT),0)):TX.fmNoPhoton});
+    ph:ph==='no'&&both()?TX.fmPhoton(fmt(ePhoton(rec.H,MP),0),fmt(ePhoton(rec.N,MNIT),0)):TX.fmNoPhoton});
 }
 function render(){
   document.querySelectorAll('#tgSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===target));
+  renderHe();
   $('oE').textContent=fmt(Et,2)+' MeV';$('oM').textContent=fmt(mHyp(),2)+' u';
   $('meta').textContent=TX.meta;$('hint').textContent=TX.hint;
   $('cap').innerHTML=TX.cap;
@@ -67,6 +78,7 @@ function drawApparatus(c){
   NK.txt(c,TX.cv.unknown,350,y-30,26,SOFT);
   /* cíl */
   if(target==='H'){NK.wrect(c,470,y-45,540,y+45,'#fff3c4',4);NK.txt(c,'H',505,y,28);lines(c,TX.cv.paraffin,505,y+68,20,INK,'center',22);}
+  else if(target==='He'){NK.wrect(c,470,y-45,540,y+45,'#e6f6e8',5);NK.txt(c,'He',505,y,28);lines(c,TX.cv.helium,505,y+68,20,INK,'center',22);}
   else{NK.wrect(c,470,y-45,540,y+45,'#e1ecfb',5);NK.txt(c,'N',505,y,28);lines(c,TX.cv.nitrogen,505,y+68,20,INK,'center',22);}
   /* fólie */
   const fw=Math.min(40,3+Et*4.5);c.fillStyle='#b8bcc6';c.fillRect(690,y-40,fw,80);NK.wrect(c,690,y-40,690+fw,y+40,null,6,1.8);
@@ -74,10 +86,10 @@ function drawApparatus(c){
   /* detektor */
   NK.wrect(c,800,y-30,880,y+30,'#eef2fb',7);NK.txt(c,TX.cv.counter,840,y-50,20,INK);
   const n10=hits.filter(h=>T-h<10).length;
-  NK.txt(c,String(n10),840,y,34,RED);NK.txt(c,TX.cv.per10,840,y+52,20,SOFT);
+  NK.txt(c,String(n10),840,y,34,RED);NK.txt(c,TX.cv.per10,840,y+52,20,SOFT);NK.txt(c,TX.cv.since(fmt(Math.min(10,T-since),0)),840,y+76,17,SOFT);
   /* částice */
   rad.forEach(p=>{c.fillStyle='#9aa0ad';c.beginPath();c.arc(p.x,y,5,0,TAU);c.fill();});
-  rcl.forEach(p=>{c.globalAlpha=p.fade!=null?Math.max(0,1-p.fade/0.6):1;c.fillStyle=target==='H'?RED:BLUE;c.beginPath();c.arc(p.x,y+p.dy,6,0,TAU);c.fill();});c.globalAlpha=1;
+  rcl.forEach(p=>{c.globalAlpha=p.fade!=null?Math.max(0,1-p.fade/0.6):1;c.fillStyle=target==='H'?RED:target==='He'?GREEN:BLUE;c.beginPath();c.arc(p.x,y+p.dy,6,0,TAU);c.fill();});c.globalAlpha=1;
   /* energie zastavená fólií */
 }
 function drawGraph(c){
@@ -90,8 +102,9 @@ function drawGraph(c){
   c.fillStyle='#f1f2f5';c.fillRect(X0+6,Y0,70,GH);NK.txt(c,TX.cv.photon,X0+41,Y0+GH+20,20,INK);
   if(!both()){NK.txt(c,TX.cv.needData,X0+GW/2+45,Y0+GH/2,24,GRAY);return;}
   const eh=ePhoton(rec.H,MP),en=ePhoton(rec.N,MNIT);
-  NK.ring(c,X0+41,YE(eh),7,RED,1,2);NK.ring(c,X0+41,YE(en),7,BLUE,2,2);
-  NK.txt(c,fmt(eh,0),X0+41,YE(eh)-18,20,RED);NK.txt(c,fmt(en,0),X0+41,YE(en)-18,20,BLUE);
+  if(ph==='no'){NK.ring(c,X0+41,YE(eh),7,RED,1,2);NK.ring(c,X0+41,YE(en),7,BLUE,2,2);
+  NK.txt(c,fmt(eh,0),X0+41,YE(eh)-18,20,RED);NK.txt(c,fmt(en,0),X0+41,YE(en)-18,20,BLUE);}
+  if(unc)[[eH,RED],[eN,BLUE]].forEach(([f,col])=>{c.beginPath();for(let i=0;i<=200;i++){const j=i<=100?i:200-i,m=Math.pow(10,-0.5+j*0.02),y=YE(f(m)*(i<=100?1.1:0.9));i?c.lineTo(XM(m),y):c.moveTo(XM(m),y);}c.closePath();c.globalAlpha=.16;c.fillStyle=col;c.fill();c.globalAlpha=1;});
   [[eH,RED],[eN,BLUE]].forEach(([f,col],k)=>{c.beginPath();for(let i=0;i<=100;i++){const m=Math.pow(10,-0.5+i*0.02),x=XM(m),y=YE(f(m));i?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle=col;c.lineWidth=3.2;c.stroke();});
   const m=mHyp(),x=XM(m);c.setLineDash([6,7]);c.strokeStyle=INK;c.lineWidth=1.8;c.beginPath();c.moveTo(x,Y0);c.lineTo(x,Y0+GH);c.stroke();c.setLineDash([]);
   NK.ring(c,x,YE(eH(m)),7,RED,3,1.6,PAPER);NK.ring(c,x,YE(eN(m)),7,BLUE,4,1.6,PAPER);
@@ -102,7 +115,7 @@ function drawInfo(c){
   const x=690;
   NK.txt(c,TX.cv.measured,x,372,24,INK,'left');
   ['H','N'].forEach((k,i)=>NK.txt(c,(k==='H'?TX.tH:TX.tN)+': '+(rec[k]==null?TX.cv.none:fmt(rec[k],2)+' MeV'),x,408+i*32,22,rec[k]==null?GRAY:(recOK(k)?GREEN:RED),'left'));
-  if(both()){
+  if(both()&&ph==='no'){
     NK.txt(c,TX.cv.photonHead,x,500,24,INK,'left');
     lines(c,TX.cv.photonRes(fmt(ePhoton(rec.H,MP),0),fmt(ePhoton(rec.N,MNIT),0)),x,534,21,RED,'left',27);
   }
@@ -127,11 +140,35 @@ function frame(now){
 
 /* ---------- ovládání ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.t){target=b.dataset.t;rcl.length=0;rad.length=0;hits.length=0;render();}
-  else if(b.id==='rec'){rec[target]=Et;save();render();}
+  if(b.dataset.t){target=b.dataset.t;rcl.length=0;rad.length=0;hits.length=0;since=T;bad=false;render();}
+  else if(b.id==='rec'){if(near(Et,EMAX[target])){bad=false;if(target==='He')recHe=Et;else rec[target]=Et;save();}else bad=true;render();}
+  else if(b.dataset.act==='show'){shown=true;render();}
+  else if(b.dataset.ph){ph=b.dataset.ph;save();render();}
   else if(b.dataset.q){quiz=+b.dataset.q;save();render();}
-  else if(b.id==='reset'){rec={H:null,N:null};quiz=null;Et=0;$('sE').value=0;try{localStorage.removeItem(KEY);}catch(x){}render();}
+  else if(b.id==='reset'){rec={H:null,N:null};quiz=null;ph=null;shown=false;bad=false;recHe=null;Et=0;$('sE').value=0;try{localStorage.removeItem(KEY);}catch(x){}render();}
 });
-$('sE').addEventListener('input',e=>{Et=+e.target.value;hits.length=0;$('oE').textContent=fmt(Et,2)+' MeV';});
+$('sE').addEventListener('input',e=>{Et=+e.target.value;hits.length=0;rcl.length=0;since=T;$('oE').textContent=fmt(Et,2)+' MeV';});
 $('sM').addEventListener('input',e=>{lm=+e.target.value;render();});
+$('unc').addEventListener('change',e=>{unc=e.target.checked;$('uncNote').hidden=!unc;});
+
+/* ---------- třetí, nezávislé měření: helium ---------- */
+function renderHe(){
+  const ready=both()&&agree();
+  let h=`<p>${TX.he.intro}</p>`;
+  if(!ready)h+=`<p>${TX.he.wait}</p>`;
+  else{const m=mHyp(),pred=eH(m)*recoil(m,MHE);
+    h+=`<p>${TX.he.pred(fmt(pred,2))}</p>`+(recHe==null?`<p>${TX.he.todo}</p>`:`<p><mark>${TX.he.res(fmt(recHe,2),fmt(Math.abs(recHe/pred-1)*100,0))}</mark></p>`);}
+  $('heBox').innerHTML=h;
+}
+
+/* ---------- kulečník: kolik energie se předá ---------- */
+let ratio=14;
+function drawBil(){
+  const f=recoil(1,ratio);$('bR').value=ratio;$('bRo').textContent=fmt(ratio,0);
+  $('bBar').style.width=(100*f)+'%';$('bOut').textContent=TX.bil.res(fmt(100*f,1),fmt(100*(1-f),1));
+}
+$('bR').addEventListener('input',e=>{ratio=+e.target.value;drawBil();});
+$('bil').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){ratio=+b.dataset.r;drawBil();}});
+$('heTitle').textContent=TX.he.title;$('bTitle').textContent=TX.bil.title;$('bText').textContent=TX.bil.text;$('bLab').textContent=TX.bil.ratio;$('uncLab').textContent=TX.unc;$('uncNote').textContent=TX.uncNote;
+$('bBtns').innerHTML=TX.bil.targets.map(([n,r])=>`<button type="button" data-r="${r}">${n}</button>`).join('');$('src').innerHTML=TX.sources;drawBil();
 render();requestAnimationFrame(frame);

@@ -45,3 +45,17 @@ mark{background:linear-gradient(transparent 55%,#ffe36e 55%);color:inherit}
 #zaver p{margin:0;font-size:clamp(17px,2.1cqw,22px);line-height:1.3}
 #zaver .casy{margin:0;padding-left:1.2em;font-size:clamp(17px,2.1cqw,22px);line-height:1.3}
 #zaver .casy li{margin:.35em 0}
+
+/* doplňky po recenzi */
+.test{border-top:2px dashed currentColor;margin-top:8px;padding-top:4px}
+.task table,#zaver table{border-collapse:collapse;margin:6px 0}
+.task td,.task th{border:2px solid #1d1d1f;padding:2px 10px;text-align:left;font-weight:400;vertical-align:top}
+.uncnote{margin:8px 0 0;color:var(--muted)}
+.extra{margin-top:28px}
+.extra h3{margin:0;font-weight:400;font-size:clamp(22px,3cqw,30px)}
+.extra p{margin:0;font-size:clamp(17px,2.1cqw,22px);line-height:1.3}
+#heBox{display:grid;gap:8px}
+.extra .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:clamp(17px,2cqw,21px)}
+.track{height:30px;border:2.5px solid var(--ink);border-radius:9px 5px 9px 6px;overflow:hidden;background:#e3e5ea}
+#bBar{height:100%;background:var(--red)}
+#src a{color:inherit}
