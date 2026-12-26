@@ -20,10 +20,11 @@
   </header>
   <section id="uvod"></section>
   <div class="bar" role="group" aria-label="Ovládání">
-    <div class="seg" id="tgSeg"><button type="button" data-t="H" aria-pressed="true" data-i="bH"></button><button type="button" data-t="N" aria-pressed="false" data-i="bN"></button></div>
+    <div class="seg" id="tgSeg"><button type="button" data-t="H" aria-pressed="true" data-i="bH"></button><button type="button" data-t="N" aria-pressed="false" data-i="bN"></button><button type="button" data-t="He" aria-pressed="false" data-i="bHe"></button></div>
     <span class="ctl"><label for="sE" data-i="lE"></label><input id="sE" type="range" min="0" max="8" step="0.05" value="0"><output id="oE"></output></span>
     <button type="button" id="rec" data-i="bRec"></button>
     <span class="ctl"><label for="sM" data-i="lM"></label><input id="sM" type="range" min="-0.5" max="1.5" step="0.01" value="0.5"><output id="oM"></output></span>
+    <label class="ctl"><input type="checkbox" id="unc"><span id="uncLab"></span></label>
     <button type="button" id="reset" data-i="bReset"></button>
   </div>
   <section class="task" id="task" aria-live="polite"></section>
@@ -46,8 +47,16 @@
       </div>
     </div>
   </main>
+  <p class="uncnote" id="uncNote" hidden></p>
+  <section class="slide extra"><h3 id="heTitle"></h3><div id="heBox"></div></section>
+  <section class="slide extra" id="bil"><h3 id="bTitle"></h3><p id="bText"></p>
+    <div class="row" id="bBtns"></div>
+    <div class="row"><label for="bR" id="bLab"></label><input id="bR" type="range" min="1" max="20" step="1"><output id="bRo"></output></div>
+    <div class="track"><div id="bBar"></div></div><p id="bOut" aria-live="polite"></p></section>
   <section id="zaver" class="slide"></section>
   <footer class="pfoot">
+    <div id="src"></div>
+    <p class="series" data-i="series"></p>
     <p class="lic" data-i="foot1"></p>
     <p class="lic" data-i="foot2"></p>
   </footer>
