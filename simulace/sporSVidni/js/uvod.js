@@ -30,12 +30,13 @@ function eye(c){
   label(c,L.weak,60,56,21,GRAY);label(c,'?',60,88,34,GRAY);label(c,L.bright,462,200,21,GRAY);label(c,'?',462,232,34,GRAY);
 }
 /* 3. u kterých prvků obě laboratoře hlásily vyražené protony */
-const EL=['Be','B','C','N','O','F','Na','Mg','Al','Si','P'], CAM=['B','N','F','Na','Al','P'];
+const EL=['Be','B','C','N','O','F','Na','Mg','Al','Si','P'], CAM=['B','N','F','Na','Al','P'], LATE=['Mg','Si'];   /* LATE: doplněno 1924 */
 function elements(c){
   const step=46,x0=8,shown=paused&&t===0?EL.length:Math.floor((t%8)/0.35);
-  [[L.cambridge,e=>CAM.includes(e),'#b9d0ff',48],[L.vienna,()=>true,'#ffc3b8',156]].forEach(([name,yes,col,y],r)=>{
+  [[L.cambridge,e=>CAM.includes(e)||LATE.includes(e),'#b9d0ff',48],[L.vienna,()=>true,'#ffc3b8',156]].forEach(([name,yes,col,y],r)=>{
     label(c,name,x0,y-22,23,r?RED:BLUE,'left');
-    EL.forEach((e,i)=>{const on=i<shown&&yes(e);NK.wrect(c,x0+i*step,y,x0+i*step+40,y+48,on?col:'#fff',i+r*20,on?2.4:1.2);
+    EL.forEach((e,i)=>{const on=i<shown&&yes(e);NK.wrect(c,x0+i*step,y,x0+i*step+40,y+48,on?(!r&&LATE.includes(e)?'#e4edff':col):'#fff',i+r*20,on?2.4:1.2);
+      if(on&&!r&&LATE.includes(e))label(c,'1924',x0+i*step+20,y+60,15,GRAY);
       label(c,e,x0+i*step+20,y+24,22,on?INK:'#a9aeb9');});});
   label(c,L.legend,260,238,20,GRAY);
 }
