@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logaritmické pravítko</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body><div class="wrap">
+<header><nav class="lang" aria-label="Jazyk / Language"><a href="index.html" data-l="cs" lang="cs">CZ</a><a href="en.html" data-l="en" lang="en">EN</a></nav><h1>Logaritmické pravítko</h1>
+<p class="lead">Jak počítat bez kalkulačky: násobení proměněné ve sčítání délek.</p></header>
+<nav class="bar" aria-label="Kapitoly"><div class="grp" id="tabs">
+<button data-m="uvod">1 Úvod</button><button data-m="proc">2 Proč</button><button data-m="stupnice">3 Stupnice</button><button data-m="historie">4 Historie</button><button data-m="tabulky">5 Tabulky</button><button data-m="pravitko">6 Pravítko</button><button data-m="dnes">7 Dnes</button></div></nav>
+<section class="slide" data-s="uvod">
+<div class="top"><h2>Než přišly logaritmy</h2><p>počítadlo (abakus)</p></div>
+<div class="uvod"><p>Lidé si počítání ulehčovali odedávna: prsty, zářezy, kaménky na rýsované desce. Z desek s kaménky vznikla <b>počítadla</b>, která se v různých podobách používala od starověku po obchody 20. století.</p>
+<p>Níže je japonská podoba, soroban. Na každém drátku má kulička nad příčkou hodnotu 5 a čtyři kuličky pod ní hodnotu 1. Drátky jdou po řádech: vpravo jednotky, o drátek vlevo desítky, stovky a tak dále. Tečky na příčce označují jednotky a pak každý třetí řád.</p>
+<p>Počítadlo výborně <b>sčítá a odčítá</b>. Násobit na něm lze, ale jen jako dlouhou řadu sčítání. Logaritmické pravítko z počítadla nevychází: pracuje se spojitými délkami, počítadlo s jednotlivými kuličkami.</p>
+<p><b>Bližší předchůdci:</b> kolem roku 1600 si hvězdáři (také na dvoře Tychona Brahe) převáděli násobení na sčítání pomocí goniometrických vzorců. Napierovy kůstky (1617) pomáhaly s násobilkou, ale logaritmy nepoužívaly. V Praze působící Jost Bürgi sestavil tabulky blízké logaritmickým, vytištěné roku 1620.</p></div>
+<h3 class="sub">Návod krok za krokem</h3>
+<div class="uvod"><p>Nejdřív se naučíme číst číslo, potom sčítat a odčítat. Příklady jsou vybrané tak, aby ukázaly všechny tři situace, které na drátku mohou nastat. Krokujte tlačítky, nebo si vyberte konkrétní příklad.</p></div>
+<div class="grp" id="tTabs"><button data-t="0">Čtení čísla</button><button data-t="1">Sčítání</button><button data-t="2">Odčítání</button></div>
+<div class="grp" id="tChips"></div>
+<div class="stage" style="aspect-ratio:1040/520"><canvas id="cTut" data-h="520" role="img" aria-label="Počítadlo, na kterém návod ukazuje postup po krocích"></canvas></div>
+<div class="grp nav"><button id="tPrev">◀ Zpět</button><span class="pos" id="tPos"></span><button id="tNext">Další ▶</button></div>
+<div class="bottom"><div><p class="eq" id="tEq"></p><p class="cap" id="tCap" aria-live="polite"></p></div><div class="fm"><div id="tFm"></div><small>Červeně je to, co jsme v kroku s kuličkami udělali. Žlutý pruh označuje drátek, na kterém pracujeme.</small></div></div>
+<h3 class="sub">Vyzkoušejte sami</h3>
+<div class="uvod"><p class="try">Klepejte na kuličky, přičtěte nebo odečtěte číslo, nebo nechte počítadlo násobit a počítejte kroky.</p></div>
+<div class="grp"><label>a <input type="number" id="aa" min="0" max="9999" value="23"></label><label>b <input type="number" id="ab" min="1" max="99" value="14"></label><button id="aAdd">Přičíst a</button><button id="aSub">Odečíst a</button><button id="aMul">Spočítat a · b</button><button id="aClr">Vynulovat</button></div>
+<div class="stage" style="aspect-ratio:1040/370"><canvas id="cAbc" data-h="370" role="img" aria-label="Interaktivní počítadlo se sedmi drátky"></canvas></div>
+<div class="bottom"><p class="cap" id="aCap" aria-live="polite">Na počítadle je nula. Klepnutím posunete kuličku k příčce nebo od ní.</p><div class="fm"><div id="fAbc"></div><small>Hodnota = součet číslic krát řád drátku. Pravý drátek jsou jednotky.</small></div></div></section>
+
+<section class="slide" data-s="proc">
+<div class="top"><h2>Z násobení sčítání</h2><p>mocniny dvou</p></div>
+<div class="uvod"><p>Sečíst dvě velká čísla je rychlé. Vynásobit je ručně trvá mnohem déle a snadno uděláte chybu: u dvou pěticiferných čísel to je 25 malých násobení a potom ještě sčítání. Dělení a odmocňování jsou ještě pracnější.</p>
+<p>Astronomové, mořeplavci a zeměměřiči takto počítali celé dny. Hledali proto trik, který by <b>těžkou operaci proměnil v lehčí</b>: násobení ve sčítání, dělení v odčítání, odmocňování v dělení.</p>
+<p>Klíč je v mocninách. Při násobení mocnin se stejným základem se exponenty sčítají. Kdybychom uměli každé číslo zapsat jako mocninu téhož základu, stačilo by už jen sčítat.</p>
+<p class="try">Zkuste: nastavte posuvníky a najděte součin dole jen pomocí součtu čísel nahoře.</p></div>
+<details class="memo" open><summary>Připomenutí: co je logaritmus?</summary>
+<p>Logaritmus je <b>exponent</b>. Zápis log<sub><i>a</i></sub> <i>x</i> = <i>y</i> říká, že <i>a</i><sup><i>y</i></sup> = <i>x</i>: na jakou mocninu musíme umocnit základ <i>a</i>, abychom dostali <i>x</i>.</p>
+<p>Například log<sub>2</sub> 8 = 3, protože 2³ = 8, a log 1000 = 3, protože 10³ = 1000. Bez dolního indexu se myslí základ 10 (desítkový logaritmus), který používají tabulky i pravítko.</p>
+<p>Pravidla: log(<i>a</i> · <i>b</i>) = log <i>a</i> + log <i>b</i>, log(<i>a</i> : <i>b</i>) = log <i>a</i> − log <i>b</i>, log <i>a</i><sup><i>n</i></sup> = <i>n</i> · log <i>a</i>. Dále log 1 = 0.</p></details>
+<div class="grp"><label>první číslo <input type="range" id="p1" min="1" max="7" value="3"></label><label>druhé číslo <input type="range" id="p2" min="1" max="5" value="5"></label><button data-replay>Přehrát znovu</button></div>
+<div class="stage"><canvas id="cProc" role="img" aria-label="Řada exponentů a mocnin dvou se dvěma skoky"></canvas></div>
+<div class="bottom"><p class="cap">Nahoře jsou exponenty, dole čísla. Chcete-li vynásobit dvě čísla dole, stačí sečíst čísla nad nimi a podívat se pod výsledek. Exponentu říkáme <b>logaritmus</b>.</p>
+<div class="fm"><div id="fProc"></div><small>log(a·b) = log a + log b. Platí pro kladná čísla a libovolný základ.</small></div></div></section>
+
+<section class="slide" data-s="stupnice">
+<div class="top"><h2>Jak vzniká logaritmická stupnice</h2><p id="stStep"></p></div>
+<div class="uvod"><p>Obyčejné pravítko má stejné dílky pro stejné <i>rozdíly</i>: od 1 do 2 je stejně daleko jako od 8 do 9. Dvě taková pravítka přiložená k sobě tvoří jednoduchou sčítačku.</p>
+<p>Logaritmická stupnice má stejné dílky pro stejné <i>poměry</i>: od 1 do 2 je stejně daleko jako od 4 do 8, protože obojí je „krát dva“. Proto se dílky směrem doprava zhušťují.</p>
+<p>Posunutím jednoho kusu po druhém sčítáte délky. Na logaritmické stupnici tím <b>sčítáte logaritmy, a tedy násobíte čísla</b>.</p>
+<p class="try">Zkuste: projděte tři tlačítka popořadě a sledujte, co se stane s čísly.</p></div>
+<div class="grp"><button data-st="0">Sčítání</button><button data-st="1">Přeskládat</button><button data-st="2">Násobení</button><label>a <input type="range" id="sa" min="1" max="5" step="0.5" value="2"></label><label>b <input type="range" id="sb" min="1" max="5" step="0.5" value="3"></label></div>
+<div class="stage"><canvas id="cScale" role="img" aria-label="Dvě posuvná pravítka"></canvas></div>
+<div class="bottom"><p class="cap" id="stCap"></p><div class="fm"><div id="fScale"></div><small>Vzdálenost čísla x od začátku logaritmické stupnice je úměrná log x.</small></div></div></section>
+
+<section class="slide" data-s="historie">
+<div class="top"><h2>Tři a půl století počítání</h2><p>1614 – 1972</p></div>
+<div class="uvod"><p>Od nápadu k prvnímu logaritmickému pravítku uplynulo jen několik let a nástroj pak sloužil přes tři století. S logaritmickým pravítkem se navrhovaly mosty, přehrady, letadla i rakety.</p>
+<p>Nejprve vznikly <b>tabulky logaritmů</b>, potom stupnice nanesená na pravítko, potom dvě stupnice posuvné proti sobě a nakonec běžec s ryskou. Konec přišel rychle, s kapesní kalkulačkou.</p>
+<p class="try">Zkuste: procházejte osu a u každé události si řekněte, co ulehčila. Pod osou jsou medailonky osobností, klepnutím je můžete přepínat.</p></div>
+<div class="grp"><button id="hPrev">← Dřív</button><button id="hNext">Později →</button></div>
+<div class="stage"><canvas id="cHist" role="img" aria-label="Časová osa"></canvas></div>
+<div class="bottom"><p class="cap" id="hCap" aria-live="polite"></p><div class="fm"><div id="hBig"></div><small id="hSmall"></small></div></div>
+<h3 class="sub">Osobnosti</h3>
+<div class="med" id="med"></div>
+<h3 class="sub">Jak vypadala pravítka</h3>
+<div class="uvod"><p>Pravítek byly desítky druhů. Fotografie najdete ve sbírkách muzeí. Nekopíruji je sem a odkazy se otevírají na samostatné stránce.</p></div>
+<div class="med lk" id="types">
+<div class="card"><h4>Lineární pravítko</h4><small>Mannheim, duplex, kapesní</small><span class="tag">nejrozšířenější typ</span><p>Tělo, šoupátko a běžec. Duplexní pravítko má stupnice na obou stranách šoupátka.</p><p><a href="https://www.si.edu/spotlight/slide-rules/linear-slide-rules" target="_blank" rel="noopener">Smithsonian: lineární pravítka</a><br><a href="https://sliderulemuseum.com/KE_Standard.shtml" target="_blank" rel="noopener">Keuffel &amp; Esser</a><br><a href="https://sliderulemuseum.com/Faber.shtml" target="_blank" rel="noopener">Faber-Castell</a></p></div>
+<div class="card"><h4>Kruhové pravítko</h4><small>kapesní formát</small><span class="tag">stupnice na obvodu</span><p>Délka desetipalcového pravítka se vejde do kotouče o průměru zhruba 9 cm. Některá byla vyrobena jako kapesní hodinky.</p><p><a href="https://www.si.edu/spotlight/slide-rules/circular-slide-rules" target="_blank" rel="noopener">Smithsonian: kruhová pravítka</a><br><a href="https://sliderulemuseum.com/Circular.shtml" target="_blank" rel="noopener">Slide Rule Museum: kruhová</a><br><a href="https://sliderulemuseum.com/PocketWatch.shtml" target="_blank" rel="noopener">Kapesní hodinky</a></p></div>
+<div class="card"><h4>Válcové pravítko</h4><small>Thacher, Fuller</small><span class="tag">dlouhá spirální stupnice</span><p>Stupnice je navinutá do spirály na válci. Díky tomu dává až sedm platných číslic místo tří.</p><p><a href="https://www.si.edu/spotlight/slide-rules/cylindrical-slide-rules" target="_blank" rel="noopener">Smithsonian: válcová pravítka</a><br><a href="https://sliderulemuseum.com/Cylindrical.shtml" target="_blank" rel="noopener">Slide Rule Museum: válcová</a></p></div>
+<div class="card"><h4>Z naší části světa</h4><small>východní Evropa a Logarex</small><span class="tag">pravítka z Čech a okolí</span><p>Stránka sbírky se zaměřuje na pravítka vyráběná ve východní Evropě.</p><p><a href="https://sliderulemuseum.com/EastEurope.shtml" target="_blank" rel="noopener">Slide Rule Museum: východní Evropa</a></p></div>
+<div class="card"><h4>Rejstřík značek</h4><small>Pickett, Hemmi, Aristo a další</small><span class="tag">vyhledávání podle výrobce</span><p>Pickett je značka pravítka, které létalo s Apollem.</p><p><a href="https://sliderulemuseum.com/SRM_BrandIndex.shtml" target="_blank" rel="noopener">Rejstřík značek</a><br><a href="https://sliderulemuseum.com/Pickett.shtml" target="_blank" rel="noopener">Pickett</a></p></div>
+</div>
+<details class="note"><summary>Poznámka ke zdrojům: u některých dat se prameny rozcházejí</summary>
+<p><b>Mannheim.</b> Rok vzniku jeho pravítka se uvádí různě. <a href="https://mathshistory.st-andrews.ac.uk/DSB/Mannheim.pdf">MacTutor</a> a <a href="https://en.wikipedia.org/wiki/Am%C3%A9d%C3%A9e_Mannheim">Wikipedie</a> mluví o době kolem 1850 (nápad se mu zrodil ještě za studií v Metz), <a href="https://www.si.edu/spotlight/slide-rules/linear-slide-rules?page=3">Smithsonian</a> a <a href="https://www.oughtred.org/history.shtml">oughtred.org</a> uvádějí 1851 a řada časových os jako rok jeho prvního moderního pravítka 1859, kdy nastoupil na Polytechniku. V textu proto stojí „kolem roku 1850“.</p>
+<p><b>Oughtred.</b> <a href="https://www.oughtred.org/history.shtml">oughtred.org</a> klade vynález dvou posuvných stupnic asi do roku 1622. Podle <a href="https://www.gutenberg.org/ebooks/42216">Cajoriho studie o historii pravítka</a> ho ale tiskem popsal až v letech 1632 (kruhová verze) a 1633 (přímá) a Richard Delamain si už roku 1630 nárokoval prvenství vlastní knihou. Některé časové osy proto uvádějí 1624 nebo 1630 až 1632. Na ose používáme 1622.</p>
+<p>Údaj o Napierově původu a o značce × u Oughtreda vychází z obecně dostupné literatury a nebyl zde zvlášť ověřen.</p></details></section>
+
+<section class="slide" data-s="tabulky">
+<div class="top"><h2>Logaritmické tabulky</h2><p>čtyřmístné mantisy</p></div>
+<div class="uvod"><p>Tabulka obsahuje <b>mantisy</b> logaritmů všech čísel od 100 do 999 na čtyři desetinná místa. Nevypadá jako násobilka, proto si nejdřív ujasněme, jak se v ní čte.</p>
+<p><b>Řádek je číslo × 10, sloupec je číslice navíc.</b> Číslo, které hledáte, se skládá ze dvou částí: řádek určuje první dvě číslice (proto je v tabulce označen „·10“) a sloupec k nim přidá třetí. Hledáte-li 234, jedete po řádku 23 (to je 23 · 10 = 230) a ve sloupci +4 najdete 234. Políčko na tomto místě je mantisa. Řádek 23 tedy obsahuje čísla 230 až 239, řádek 24 čísla 240 až 249 a tak dále.</p>
+<p>V políčku jsou čtyři číslice, například 3692. Čtou se jako desetinná část 0,3692. Tabulka sama desetinnou čárku nezná: čísla 2,34, 23,4 i 234 mají v tabulce totéž políčko a liší se jen charakteristikou.</p>
+<p><b>Charakteristika</b> je celá část logaritmu a říká řád čísla: pro 234 je to 2, protože 234 leží mezi 10² a 10³. <b>Mantisa</b> je desetinná část a závisí jen na číslicích.</p>
+<p>Postup násobení: vyhledat dva logaritmy, sečíst je a výsledek v tabulce vyhledat obráceně.</p>
+<p class="try">Zkuste: spočítejte nejprve odhad (200 · 60), potom projděte postup po krocích. Klepnutím na políčko tabulky zvolíte jiné x.</p></div>
+<div class="grp"><label>x = <input type="number" id="tx" min="1" max="99999" step="any" value="234"></label><label>y = <input type="number" id="ty" min="1" max="99999" step="any" value="56"></label><button id="tAnim">Vynásobit krok za krokem</button></div>
+<div class="scroll" id="tWrap"><table id="tab"></table></div>
+<div class="bottom"><p class="cap" id="tCap" aria-live="polite"></p><div class="fm"><div id="fTab"></div><small>Charakteristiku (celou část) určíte z řádu čísla, mantisu (desetinnou část) z tabulky. Zaokrouhlujeme na tři platné číslice, školní tabulky pro čtvrtou přidávaly opravy.</small></div></div></section>
+
+<section class="slide" data-s="pravitko">
+<div class="top"><h2>Pravítko v ruce</h2><p>stupnice K, A, B, CI, C, D, L</p></div>
+<div class="uvod"><p>Pravítko má tři části: <b>tělo</b> s pevnými stupnicemi, <b>šoupátko</b> uprostřed a průhledný <b>běžec</b> s ryskou. Pro násobení a dělení slouží stupnice C (na šoupátku) a D (na těle).</p>
+<p>A a B ukazují druhé mocniny, K třetí mocniny, CI převrácené hodnoty a L desítkový logaritmus.</p>
+<p>Pravítko neví nic o desetinné čárce. Číslo 2,5 znamená stejné místo jako 25 nebo 250, <b>řád výsledku proto vždy odhadněte předem</b>.</p>
+<p class="try">Zkuste: vyberte úlohu, spusťte „Ukaž postup“ a potom totéž zopakujte sami tažením.</p></div>
+<div class="grp"><select id="op" aria-label="Úloha"><option value="mul">a · b</option><option value="div">a : b</option><option value="sq">a²</option><option value="sqrt">√a</option></select><label>a <input type="number" id="ra" value="2.5" step="0.1"></label><label id="lb">b <input type="number" id="rb" value="3" step="0.1"></label><button id="show">Ukaž postup</button></div>
+<div class="grp"><label>šoupátko <input type="range" id="rs" min="-1" max="1" step="0.0005" value="0"></label><label>běžec <input type="range" id="rc" min="0" max="1" step="0.0005" value="0.30103"></label></div>
+<div class="stage" id="rule"><canvas id="cRule" role="img" aria-label="Logaritmické pravítko s posuvným šoupátkem a běžcem"></canvas></div>
+<div class="bottom"><p class="cap" id="rCap" aria-live="polite">Táhněte prostřední díl (šoupátko). Tažením po těle pravítka posouváte běžec. Lupa nahoře ukazuje, co je pod ryskou.</p>
+<div class="fm"><div id="fRule"></div><small>Pravítko dá zhruba tři platné číslice. Řád výsledku si musíte odhadnout sami.</small></div></div></section>
+
+<section class="slide" data-s="dnes">
+<div class="top"><h2>Jsou logaritmická pravítka mrtvá?</h2><p>ano i ne</p></div>
+<div class="uvod"><p><b>Ano i ne.</b> Pravítka samotná mrtvá jsou: kapesní kalkulačky je během několika let po roce 1972 vytlačily a dnes je najdete spíš v muzeích a sbírkách. <b>Princip ale zůstal</b> a používá se denně v každém počítači a telefonu.</p>
+<p>Pravítko dělalo jedinou věc: nahrazovalo násobení sčítáním délek. Počítač dělá totéž s exponenty. Každé číslo si ukládá jako <b>mantisu a exponent</b>, přesně jako tabulky logaritmů (charakteristika a mantisa), jen ve dvojkové soustavě: <i>x</i> = <i>m</i> · 2<sup><i>e</i></sup>, kde 1 ≤ <i>m</i> &lt; 2.</p>
+<p class="try">Zkuste: zadejte dvě čísla a sledujte, jak se délky na ose sčítají, přesně jako na pravítku.</p></div>
+<div class="grp"><label>a <input type="number" id="fa" min="1" max="1000000" step="any" value="12"></label><label>b <input type="number" id="fb" min="1" max="1000000" step="any" value="150"></label></div>
+<div class="stage" style="aspect-ratio:1040/420"><canvas id="cFl" data-h="420" role="img" aria-label="Osa dvojkových logaritmů se sčítáním délek"></canvas></div>
+<div class="bottom"><p class="cap" id="flCap" aria-live="polite"></p><div class="fm"><div id="flFm"></div><small>Exponenty se sčítají, mantisy se násobí. Vyjde-li mantisa 2 nebo víc, zmenší se na polovinu a exponent vzroste o 1. Na pravítku jde o přeskok z pravého konce stupnice na levý.</small></div></div>
+<h3 class="sub">Proč se logaritmy sčítají i dnes</h3>
+<div class="uvod"><p>Součin hodně malých čísel, třeba pravděpodobností v rozpoznávání řeči nebo v neuronových sítích, se rychle ztratí pod nejmenší číslo, které počítač umí zapsat. Součet logaritmů téhož součinu je ale obyčejné malé číslo. Proto programy pravděpodobnosti násobí tak, že <b>sčítají jejich logaritmy</b>.</p>
+<p class="try">Zkuste: přidávejte činitele a sledujte, kdy počítač začne vidět jen nulu. Zkuste i 32bitovou přesnost, kterou používají grafické karty a telefony.</p></div>
+<div class="grp"><label>počet činitelů <input type="range" id="pn" min="1" max="400" value="120"></label><label>každý činitel <input type="number" id="pp" min="0.01" max="0.99" step="0.01" value="0.1"></label><label>přesnost <select id="pprec"><option value="64">64 bitů</option><option value="32">32 bitů</option></select></label></div>
+<div class="stage" style="aspect-ratio:1040/450"><canvas id="cLg" data-h="450" role="img" aria-label="Graf logaritmu součinu v závislosti na počtu činitelů"></canvas></div>
+<div class="bottom"><p class="cap" id="lgCap" aria-live="polite"></p><div class="fm"><div id="lgFm"></div><small>Nejmenší běžné číslo je přibližně 10<sup>−308</sup> (64 bitů) a 10<sup>−38</sup> (32 bitů). Pod ním ztrácí číslo přesnost a nakonec se změní na 0.</small></div></div>
+<h3 class="sub">Logaritmická měřítka kolem nás</h3>
+<div class="uvod"><p><b>Hlasitost</b> se měří v decibelech: o 10 dB víc znamená desetkrát větší výkon. <b>Kyselost</b> pH je záporný dekadický logaritmus koncentrace iontů H<sup>+</sup>. U <b>Richterovy stupnice</b> odpovídá o stupeň víc desetinásobné výchylce seismografu. <b>Clonová čísla</b> fotoaparátu rostou po √2, takže každá clona propustí poloviční množství světla. A <b>hudební výšky</b> jsou logaritmické: o oktávu výš je dvojnásobná frekvence a půltón je poměr 2<sup>1/12</sup>.</p>
+<p>Na logaritmech stojí i drobná programátorská zajímavost: když bitový zápis čísla s plovoucí řádovou čárkou přečtete jako celé číslo, dostanete zhruba jeho logaritmus. Na tom je postavený známý trik rychlé inverzní odmocniny z her devadesátých let.</p></div></section>
+<footer class="pfoot">
+<p>Logaritmické pravítko · interaktivní doplněk výuky pro střední školy. Waldorfské lyceum Brno · Matěj Forman · matej.forman at gmail.com</p>
+<p>Fotografie pravítek najdete ve sbírkách muzeí, na které odkazuje kapitola Historie. Zdrojový kód je na <a href="https://github.com/matejForman/vyukoveSimulace">GitHubu</a>.</p>
+</footer>
+</div>
+<script src="js/lang.js"></script>
+<script src="js/texty-cs.js"></script>
+<script src="js/zaklad.js"></script>
+<script src="js/pocitadlo.js"></script>
+<script src="js/proc.js"></script>
+<script src="js/stupnice.js"></script>
+<script src="js/historie.js"></script>
+<script src="js/tabulky.js"></script>
+<script src="js/pravitko.js"></script>
+<script src="js/dnes.js"></script>
+<script src="js/start.js"></script>
+</body></html>
