@@ -160,7 +160,9 @@ function frame(now){
 }
 
 /* ---------- ovládání ---------- */
-function setMode(m){mode=m;photon=null;history.replaceState(null,'','#'+(m==='wave'?'vlna':'skoky'));render();}
+function setMode(m){mode=m;photon=null;
+  try{history.replaceState(null,'','#'+(m==='wave'?'vlna':'skoky'));}catch(e){}  /* v uzavřeném náhledu adresu měnit nejde */
+  render();}
 function emit(){
   if(from==null||to==null)return;
   /* při pauze ukaž rovnou výsledek uprostřed letu */
