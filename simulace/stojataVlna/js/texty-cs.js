@@ -18,7 +18,7 @@ intro:[
 introNext:'A co když je elektron v atomu taková vlna? Struna má konce, dráha kolem jádra ne. Vlna na ní musí po jednom oběhu navázat sama na sebe, takže se na obvod musí vejít <mark>celý počet vlnových délek</mark>. Vyzkoušejte, co to udělá s atomem.',
 introCv:{bulb:'žárovka',hydrogen:'vodíková výbojka',radiates:'elektron vyzařuje',falls:'a padá do jádra',half:n=>n+(n===1?' půlvlna':' půlvlny')},
 title:'Proč vodík svítí jen některými barvami?',
-foot1:'Stojatá vlna a čáry vodíku · interaktivní doplněk výuky pro střední školy. Vydáno pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener license">Creative Commons Uveďte původ-Zachovejte licenci 4.0 (CC BY-SA 4.0)</a>.',
+foot1:'Stojatá vlna a čáry vodíku · interaktivní doplněk výuky pro střední školy. Vydáno pod licencí <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.cs" target="_blank" rel="noopener license">Creative Commons Uveďte původ-Neužívejte komerčně-Zachovejte licenci 4.0 (CC BY-NC-SA 4.0)</a>.',
 foot2:'Podněty a připomínky pište autorovi na matej.forman at gmail.com. Vlnové délky čar lze ověřit v databázi NIST Atomic Spectra Database.',
 bWave:'Vlna na dráze',bJump:'Skoky a čáry',lR:'Poloměr dráhy',bRec:'Zapsat hladinu',lFrom:'Skok z n =',lTo:'na n =',bGo:'Přeskočit',bPause:'Pozastavit',bPlay:'Spustit',bReset:'Začít znovu',
 metaWave:'atom vodíku: 1 proton + 1 elektron',metaJump:'skok dolů = jeden foton',

@@ -31,7 +31,7 @@ intro:[
 introNext:'Přesně to můžete udělat: nechat neznámé záření narážet do vodíku a do dusíku, změřit, jak rychle odlétají, a ptát se, <mark>co to muselo být</mark>.',
 introCv:{electron:'elektron',protonOne:'proton',photon:'foton',q:'náboj',m:['hmotnost 0,0005 u','hmotnost 1 u','bez hmotnosti'],charge:'náboj',mass:'hmotnost',lead:'olovo',paraffin:'parafín',proton:'protony',same:'stejně těžké',heavy:'těžší cíl'},
 title:'Co vyráží protony z parafínu?',
-foot1:'Hledání neutronu · interaktivní doplněk výuky pro střední školy. Vydáno pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener license">Creative Commons Uveďte původ-Zachovejte licenci 4.0 (CC BY-SA 4.0)</a>.',
+foot1:'Hledání neutronu · interaktivní doplněk výuky pro střední školy. Vydáno pod licencí <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.cs" target="_blank" rel="noopener license">Creative Commons Uveďte původ-Neužívejte komerčně-Zachovejte licenci 4.0 (CC BY-NC-SA 4.0)</a>.',
 foot2:'Podněty a připomínky pište autorovi na matej.forman at gmail.com. Příběh podle knihy B. Cathcarta The Fly in the Cathedral (2004).',
 bH:'Cíl: parafín (vodík)',bN:'Cíl: dusík',lE:'Fólie zastaví do',bRec:'Zapsat maximum',lM:'Hmotnost částice',bReset:'Začít znovu',
 meta:'polonium + berylium → neznámé záření',

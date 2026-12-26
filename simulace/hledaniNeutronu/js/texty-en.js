@@ -31,7 +31,7 @@ intro:[
 introNext:'You can do exactly that: let the unknown radiation hit hydrogen and nitrogen, measure how fast they fly off and ask <mark>what it must have been</mark>.',
 introCv:{electron:'electron',protonOne:'proton',photon:'photon',q:'charge',m:['mass 0.0005 u','mass 1 u','massless'],charge:'charge',mass:'mass',lead:'lead',paraffin:'paraffin',proton:'protons',same:'equal masses',heavy:'heavier target'},
 title:'What knocks protons out of paraffin?',
-foot1:'The search for the neutron · an interactive teaching supplement. Published under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a> licence.',
+foot1:'The search for the neutron · an interactive teaching supplement. Published under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)</a> licence.',
 foot2:'Suggestions and comments are welcome: write to the author at matej.forman at gmail.com. The story follows B. Cathcart, The Fly in the Cathedral (2004).',
 bH:'Target: paraffin (hydrogen)',bN:'Target: nitrogen',lE:'Foil stops up to',bRec:'Record the maximum',lM:'Particle mass',bReset:'Start again',
 meta:'polonium + beryllium → unknown radiation',

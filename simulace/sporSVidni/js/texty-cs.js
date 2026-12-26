@@ -18,7 +18,7 @@ intro:[
 introNext:'Dvě poctivé skupiny, stejný pokus a různá data. <mark>Kde může být příčina?</mark> Zkuste si sami počítat záblesky.',
 introCv:{source:'zdroj',target:'dusík',screen:'stínítko',proton:'proton',weak:'slabý?',bright:'jasný?',cambridge:'Cambridge',vienna:'Vídeň',legend:'barevně: „z tohoto prvku létají protony“'},
 title:'Počítání záblesků očima',
-foot1:'Spor s Vídní · interaktivní doplněk výuky pro střední školy. Vydáno pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener license">Creative Commons Uveďte původ-Zachovejte licenci 4.0 (CC BY-SA 4.0)</a>.',
+foot1:'Spor s Vídní · interaktivní doplněk výuky pro střední školy. Vydáno pod licencí <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.cs" target="_blank" rel="noopener license">Creative Commons Uveďte původ-Neužívejte komerčně-Zachovejte licenci 4.0 (CC BY-NC-SA 4.0)</a>.',
 foot2:'Podněty a připomínky pište autorovi na matej.forman at gmail.com. Příběh podle knihy B. Cathcarta The Fly in the Cathedral (2004).',
 bSolo:'Zkuste sami',bGroup:'Skupina pozorovatelů',lCond:'Co vám řeknou',oBlind:'nic (naslepo)',oTold:'čekejte asi 20 záblesků',
 bGo:'Spustit pokus (20 s)',lN:'Pozorovatelů ve skupině',lB:'Síla očekávání',bAgain:'Nový pokus',bReset:'Smazat výsledky',

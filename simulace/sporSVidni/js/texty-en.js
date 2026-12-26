@@ -18,7 +18,7 @@ intro:[
 introNext:'Two honest teams, the same experiment and different data. <mark>Where could the cause lie?</mark> Try counting flashes yourself.',
 introCv:{source:'source',target:'nitrogen',screen:'screen',proton:'proton',weak:'faint?',bright:'bright?',cambridge:'Cambridge',vienna:'Vienna',legend:'coloured: “protons fly out of this element”'},
 title:'Counting flashes by eye',
-foot1:'The Vienna dispute · an interactive teaching supplement. Published under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a> licence.',
+foot1:'The Vienna dispute · an interactive teaching supplement. Published under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)</a> licence.',
 foot2:'Suggestions and comments are welcome: write to the author at matej.forman at gmail.com. The story follows B. Cathcart, The Fly in the Cathedral (2004).',
 bSolo:'Try it yourself',bGroup:'Group of observers',lCond:'You are told',oBlind:'nothing (blind)',oTold:'expect about 20 flashes',
 bGo:'Start experiment (20 s)',lN:'Observers per group',lB:'Strength of expectation',bAgain:'New experiment',bReset:'Clear results',
