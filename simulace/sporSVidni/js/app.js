@@ -189,7 +189,9 @@ $('open').innerHTML=TX.openQ+'<textarea id="ans" aria-labelledby="open"></textar
 try{$('ans').value=localStorage.getItem('viden-ans')||'';}catch(e){}
 $('ans').addEventListener('input',e=>{try{localStorage.setItem('viden-ans',e.target.value);}catch(x){}});
 function teach(code){
-  const base=location.href.split('#')[0];
+  const base=location.href.split('#')[0],web=/^https?:/.test(location.protocol);
+  $('newcode').hidden=!web;
+  if(!web){$('teach').querySelector('.links').innerHTML=`<p class="nolink">${TX.teach.noWeb}</p>`;return;}
   $('teach').querySelector('.links').innerHTML=['A','B'].map(g=>`<label>${TX.teach[g]}<input readonly value="${base}#trida=${code}${g}" onfocus="this.select()"></label>`).join('');
 }
 $('teach').innerHTML=`<details><summary>${TX.teach.title}</summary><p>${TX.teach.text}</p><div class="links"></div><button type="button" id="newcode">${TX.teach.again}</button></details>`;

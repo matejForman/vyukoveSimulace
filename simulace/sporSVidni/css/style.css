@@ -43,7 +43,10 @@ mark{background:linear-gradient(transparent 55%,#ffe36e 55%);color:inherit}
 #sig table{border-collapse:collapse;font-size:clamp(16px,2cqw,20px)}
 #sig td,#sig th{border:2px solid var(--ink);padding:2px 12px;text-align:center;font-weight:400}
 #open textarea{width:100%;min-height:6em;font:inherit;font-size:clamp(16px,2cqw,20px);border:2px solid var(--ink);border-radius:8px;padding:8px;background:#fff;color:#1d1d1f}
-#teach input{width:100%;max-width:640px;font:inherit;font-size:14px;margin:2px 0 8px}
+#teach label{display:block;margin-top:10px}
+#teach .nolink{margin:10px 0;padding:8px 12px;border:2px dashed currentColor;border-radius:8px}
+#teach input{display:block;width:100%;max-width:640px;font:inherit;font-size:14px;margin:2px 0 8px}
+#newcode{margin-top:4px}
 #teach summary{cursor:pointer;font-weight:600}
 .medal{max-width:min(560px,92vw);max-height:85vh;overflow:auto;border:2.5px solid #1d1d1f;border-radius:14px 9px 16px 8px;background:#fbfbfa;color:#1d1d1f;padding:18px 22px;font:20px/1.35 "Patrick Hand","Comic Sans MS",cursive}
 .medal::backdrop{background:rgba(0,0,0,.45)}
