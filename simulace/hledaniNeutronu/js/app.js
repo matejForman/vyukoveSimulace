@@ -32,7 +32,6 @@ const agree=()=>both()&&Math.abs(eH(mHyp())/eN(mHyp())-1)<0.08;
 const OKS=()=>[recOK('H'),recOK('N'),both(),both()&&agree(),quiz===2];
 function renderTask(){
   const ok=OKS(),all=ok.every(Boolean);
-  $('zaver').hidden=!all;$('zaver').innerHTML=TX.zaver;   /* dovyprávění se ukáže až po splnění úkolů */
   $('task').className='task'+(all?' done':'');
   $('task').innerHTML=`<b class="t">${all?TX.taskDone:TX.taskTitle}</b><ol>${TX.tasks.map((t,i)=>`<li class="${ok[i]?'ok':''}">${t}</li>`).join('')}</ol>`+
     (rec.H!=null&&!recOK('H')||rec.N!=null&&!recOK('N')?`<p>${TX.recBad}</p>`:'')+

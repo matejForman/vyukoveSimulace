@@ -6,7 +6,14 @@ h1:'Hledání neutronu',
 lead:'Leden 1932. <button type="button" class="linkb" popovertarget="med-curie">Joliotovi-Curieovi</button> ukázali, že neznámé záření z berylia vyráží protony z parafínu. Podle nich jde o záření gama o energii 55 MeV. Chadwickovi to přijde nesmyslné. Zkuste jeho cestu: změřit, co záření dělá, a spočítat, co to může být.',
 close:'Zavřít',
 medal:'<h3>Irène Joliot-Curie (1897–1956)</h3><p>Byla dcerou Marie Curie a Pierra Curie, objevitelů polonia a radia. Za první světové války jezdila s matkou k frontě s pojízdným rentgenem a později pracovala v Radiovém ústavu v Paříži, který vedla její matka.</p><p>Stejně jako rodiče získala Nobelovu cenu spolu s manželem. S Frédéricem Joliotem ji dostali roku <b>1935 za chemii</b> za objev <b>umělé radioaktivity</b>: ostřelováním hliníku částicemi α vyrobili radioaktivní fosfor, který v přírodě neexistuje.</p><p>Ve stejném roce dostal Chadwick cenu za fyziku za objev neutronu.</p>',
-zaver:'<h3>Jak příběh skončil: nová částice dostává jméno</h3><p>James Chadwick poslal 17. února 1932 do časopisu Nature krátkou zprávu <b>„Možná existence neutronu“</b>. Tím vynesl na světlo další částici a k elektronu, protonu a fotonu přibyl <b>neutron</b>.</p><p>Jméno ale nevymyslel. Pro Rutherfordovu domnělou neutrální částici se používalo už od začátku 20. let, v roce 1921 ho tak užil americký chemik William Harkins. Roku 1930 nazval Wolfgang Pauli „neutronem“ i jinou, velmi lehkou částici, kterou si vymyslel kvůli rozpadu beta. Enrico Fermi ji pak přejmenoval na <b>neutrino</b>.</p><p>Chadwick si zprvu myslel, že neutron je těsně spojený proton s elektronem. Teprve přesnější měření hmotnosti v roce 1934 ukázala, že je na to příliš těžký. Je to samostatná částice.</p>',
+zaver:'<h3>Jak příběh skončil: hledání jména</h3><p>James Chadwick poslal 17. února 1932 do časopisu Nature krátkou zprávu <b>„Možná existence neutronu“</b>. Tím vynesl na světlo další částici: k elektronu, protonu a fotonu přibyl <b>neutron</b>. Jméno té podivné elektricky neutrální věci se ale rodilo desítky let.</p><ul class="casy">'+
+'<li><b>1899–1903</b> Slovo „neutron“ se objevuje u Williama Sutherlanda a Walthera Nernsta. Myslí jím domnělou neutrální dvojici kladného a záporného náboje.</li>'+
+'<li><b>1920</b> Rutherford předpoví neutrální částici složenou z protonu a elektronu.</li>'+
+'<li><b>1921</b> Americký chemik William Harkins ji nazývá neutron.</li>'+
+'<li><b>1930</b> Wolfgang Pauli dá stejné jméno úplně jiné, velmi lehké částici, kterou navrhl kvůli rozpadu beta.</li>'+
+'<li><b>1932</b> Chadwick částici najde a jméno neutron použije pro ni. Harkins ještě téhož roku uvažuje o názvech „neutronium“ nebo „neuton“, které se neujaly.</li>'+
+'<li><b>Krátce nato</b> Enrico Fermi nazve Pauliho částici <b>neutrino</b>, italsky „malý neutrální“.</li>'+
+'<li><b>1934</b> Přesnější měření ukáže, že neutron je těžší než proton s elektronem dohromady. Není to tedy jejich spojení, ale samostatná částice.</li></ul>',
 introTitle:'Než začnete',
 intro:[
 {h:'Které částice tehdy fyzikové znali',

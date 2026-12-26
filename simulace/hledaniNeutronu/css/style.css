@@ -43,3 +43,5 @@ mark{background:linear-gradient(transparent 55%,#ffe36e 55%);color:inherit}
 #zaver{margin-top:28px}
 #zaver h3{margin:0;font-weight:400;font-size:clamp(22px,3cqw,32px)}
 #zaver p{margin:0;font-size:clamp(17px,2.1cqw,22px);line-height:1.3}
+#zaver .casy{margin:0;padding-left:1.2em;font-size:clamp(17px,2.1cqw,22px);line-height:1.3}
+#zaver .casy li{margin:.35em 0}

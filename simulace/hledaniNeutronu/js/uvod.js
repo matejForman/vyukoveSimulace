@@ -12,6 +12,8 @@ const dot=(c,x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fil
 /* medailonek: otevírají ho odkazy popovertarget="med-curie" v textech */
 document.body.insertAdjacentHTML('beforeend',`<aside id="med-curie" class="medal" popover>${TX.medal}<button type="button" popovertarget="med-curie" popovertargetaction="hide">${TX.close}</button></aside>`);
 
+$('zaver').innerHTML=TX.zaver;   /* dovyprávění na konci stránky */
+
 /* 0. částice známé kolem roku 1930 */
 function known(c){
   [[90,L.electron,'−',-1,11,'#b9d0ff'],[260,L.protonOne,'+',1,26,'#ffc3b8'],[430,L.photon,'0',0,0,'#ffe36e']].forEach(([x,name,q,Z,r,col],i)=>{
