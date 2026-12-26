@@ -21,7 +21,7 @@
   <section id="uvod"></section>
   <div class="bar" role="group" aria-label="Ovládání">
     <div class="seg" id="modeSeg"><button type="button" data-mode="solo" aria-pressed="true" data-i="bSolo"></button><button type="button" data-mode="group" aria-pressed="false" data-i="bGroup"></button></div>
-    <span class="ctl" data-m="solo"><label for="cond" data-i="lCond"></label><select id="cond"><option value="blind" data-i="oBlind"></option><option value="told" data-i="oTold"></option></select></span>
+    <span class="ctl" data-m="solo"><label for="cond" data-i="lCond"></label><select id="cond"><option value="blind" data-i="oBlind"></option><option value="told" data-i="oTold"></option><option value="control" data-i="oCtrl"></option></select></span>
     <button type="button" id="go" data-m="solo" data-i="bGo"></button>
     <span class="ctl" data-m="group" hidden><label for="sN" data-i="lN"></label><input id="sN" type="range" min="5" max="60" step="1" value="30"><output id="oN"></output></span>
     <span class="ctl" data-m="group" hidden><label for="sB" data-i="lB"></label><input id="sB" type="range" min="0" max="1" step="0.05" value="0.6"><output id="oB"></output></span>
@@ -48,7 +48,13 @@
       </div>
     </div>
   </main>
+  <p class="vh" id="live" aria-live="assertive"></p>
+  <section class="slide extra" id="sig"></section>
+  <section class="slide extra" id="open"></section>
+  <section class="extra" id="teach"></section>
+  <aside id="med-rona" class="medal" popover></aside>
   <footer class="pfoot">
+    <div id="src"></div>
     <p class="lic" data-i="foot1"></p>
     <p class="lic" data-i="foot2"></p>
   </footer>
