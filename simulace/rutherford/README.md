@@ -1,7 +1,7 @@
 # Co je uvnitř atomu? / What is inside the atom?
 
 Interaktivní příběh o Rutherfordově pokusu (6 kroků a prémiová odbočka o prvním urychlovači) pro střední školy. Česká verze je `index.html`, anglická `en.html`.
-Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.cs). Kontakt: matej.forman@gmail.com
+Licence: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.cs). Kontakt: matej.forman@gmail.com
 
 ## Kde co upravit
 

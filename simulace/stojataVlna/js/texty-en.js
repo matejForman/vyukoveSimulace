@@ -18,7 +18,7 @@ intro:[
 introNext:'What if the electron in an atom is such a wave? A string has ends, an orbit around the nucleus does not. The wave on it has to join up with itself after one lap, so a <mark>whole number of wavelengths</mark> must fit around the circle. Find out what that does to the atom.',
 introCv:{bulb:'light bulb',hydrogen:'hydrogen lamp',radiates:'the electron radiates',falls:'and falls into the nucleus',half:n=>n+(n===1?' half-wave':' half-waves')},
 title:'Why does hydrogen glow in only some colours?',
-foot1:'Standing waves and the lines of hydrogen · an interactive supplement for secondary school lessons. Released under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a> licence.',
+foot1:'Standing waves and the lines of hydrogen · an interactive supplement for secondary school lessons. Released under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)</a> licence.',
 foot2:'Send comments to the author at matej.forman at gmail.com. The wavelengths can be checked in the NIST Atomic Spectra Database.',
 bWave:'Wave on an orbit',bJump:'Jumps and lines',lR:'Orbit radius',bRec:'Record level',lFrom:'Jump from n =',lTo:'to n =',bGo:'Jump',bPause:'Pause',bPlay:'Play',bReset:'Start again',
 metaWave:'hydrogen atom: 1 proton + 1 electron',metaJump:'one jump down = one photon',
