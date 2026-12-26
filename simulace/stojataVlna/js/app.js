@@ -29,18 +29,25 @@ const lampDone=()=>LAMP.filter(L=>made.includes(key(L.n,2))).length;
 /* ---------- úkoly ---------- */
 const OKS=()=>[rec.includes(1),rec.length===6,lampDone()===4,quiz.q1===TX.q1.ok,quiz.q2===TX.q2.ok];
 function renderQuiz(id){const q=TX[id],v=quiz[id];
-  return`<p><b>${q.q}</b></p><div class="choices">${q.a.map((a,i)=>`<button type="button" data-quiz="${id}" data-v="${i}" aria-pressed="${v===i}">${a}</button>`).join('')}</div>`+(v!==null?`<p>${q.fb[v]}</p>`:'');}
+  return`<p><b>${q.q}</b></p><div class="choices">${q.a.map((a,i)=>`<button type="button" data-quiz="${id}" data-v="${i}" aria-pressed="${v===i}">${a}</button>`).join('')}</div>`+(v!=null?`<p>${q.fb[v]}</p>`:'');}
 function renderTask(){
   const ok=OKS(),all=ok.every(Boolean);
   $('task').className='task'+(all?' done':'');
   $('task').innerHTML=`<b class="t">${all?TX.taskDone:TX.taskTitle}</b><ol>${TX.tasks.map((t,i)=>`<li class="${ok[i]?'ok':''}">${t}</li>`).join('')}</ol>`+
-    (ok[2]?renderQuiz('q1'):'')+(ok[2]&&ok[3]?renderQuiz('q2'):'')+(all?TX.story:'');
+    radiiTable()+(ok[2]?renderQuiz('q1'):'')+(ok[2]&&ok[3]?renderQuiz('q2'):'')+(all?TX.story+balmerTable():'');
 }
+/* tabulka nalezených poloměrů a energií + předpověď sedmé dráhy */
+function radiiTable(){
+  if(rec.length<6)return'';
+  return`<table><tr><th><i>n</i></th>${[1,2,3,4,5,6].map(n=>`<td>${n}</td>`).join('')}</tr><tr><th>${TX.tab.r}</th>${[1,2,3,4,5,6].map(n=>`<td>${n*n}</td>`).join('')}</tr><tr><th>${TX.tab.e}</th>${[1,2,3,4,5,6].map(n=>`<td>${fmt(energy(n),2)}</td>`).join('')}</tr></table>`+renderQuiz('q7');
+}
+/* Balmerův empirický vzorec vedle modelu */
+const balmerTable=()=>`${TX.balmer}<table><tr><th><i>n</i></th>${LAMP.map(L=>`<td>${L.n}</td>`).join('')}</tr><tr><th>${TX.tab.balmer}</th>${LAMP.map(L=>`<td>${fmt(364.56*L.n*L.n/(L.n*L.n-4),1)}</td>`).join('')}</tr><tr><th>${TX.tab.model}</th>${LAMP.map(L=>`<td>${fmt(L.l,1)}</td>`).join('')}</tr></table><p>${TX.tab.note}</p>`;
 function renderFm(){
   if(mode==='wave'){const n=nearN();
     $('fm').innerHTML=TX.fmWave({r:fmt(x*x*A0,3),r0:fmt(x*x,2),x:fmt(x,2),n,E:n?fmt(energy(n),2):null});}
   else{const ok=from!=null&&to!=null;
-    $('fm').innerHTML=TX.fmJump(ok?{a:from,b:to,Ea:fmt(energy(from),2),Eb:fmt(energy(to),2),dE:fmt(energy(from)-energy(to),2),l:fmt(lambda(from,to),0)}:null);}
+    $('fm').innerHTML=TX.fmJump(ok?{a:from,b:to,Ea:fmt(energy(from),2),Eb:fmt(energy(to),2),dE:fmt(energy(from)-energy(to),2),l:fmt(lambda(from,to),0),series:TX.series[to]}:null);}
 }
 function segButtons(id,list,cur,enabled){
   $(id).innerHTML=list.map(n=>`<button type="button" data-${id==='fromSeg'?'from':'to'}="${n}" aria-pressed="${cur===n}" ${enabled(n)?'':'disabled'}>${n}</button>`).join('');
@@ -100,17 +107,19 @@ function drawWave(c){
 }
 /* hladiny */
 const LX0=640,LX1=930,LYT=58,LYB=430;
-const LY=n=>LYT+(LYB-LYT)*Math.pow(1/(n*n),0.4);
+let scaled=false;   /* false: roztažené hladiny, true: energie v měřítku */
+const LY=n=>LYT+(LYB-LYT)*Math.pow(1/(n*n),scaled?1:0.4);
 function drawLevels(c){
   NK.arrow(c,560,LYB+8,560,LYT-24,INK,2.2,0);NK.txt(c,TX.cv.energy,574,LYT-30,21,GRAY,'left');
   c.setLineDash([3,7]);c.strokeStyle=GRAY;c.lineWidth=1.4;NK.wl(c,LX0,LYT,LX1,LYT,9);c.setLineDash([]);NK.txt(c,'0 eV',LX1+10,LYT,19,GRAY,'left');
+  NK.txt(c,TX.cv.free,(LX0+LX1)/2,LYT-13,17,SOFT);
   for(let n=1;n<=6;n++){const y=LY(n),has=rec.includes(n),cur=mode==='wave'&&nearN()===n;
     if(cur){c.fillStyle=YEL;c.fillRect(LX0,y-6,LX1-LX0,12);}
     c.setLineDash(has?[]:[6,9]);c.strokeStyle=has?INK:'#b9bdc7';c.lineWidth=has?2.8:1.6;NK.wl(c,LX0,y,LX1,y,n);c.setLineDash([]);
     /* horní hladiny jsou blízko sebe: popisek jen u těch, kde se vejde */
-    if(n<=4){NK.txt(c,'n = '+n,LX0-6,y,n<4?21:18,has?INK:GRAY,'right');if(has)NK.txt(c,fmt(energy(n),2),LX1+10,y,n<4?20:17,INK,'left');}
+    if(n<=(scaled?3:4)){NK.txt(c,'n = '+n,LX0-6,y,n<4?21:18,has?INK:GRAY,'right');if(has)NK.txt(c,fmt(energy(n),2),LX1+10,y,n<4?20:17,INK,'left');}
   }
-  NK.txt(c,'n = 5, 6',LX0-6,LY(6)-4,16,GRAY,'right');
+  NK.txt(c,scaled?'n = 4, 5, 6':'n = 5, 6',LX0-6,LY(6)-4,16,GRAY,'right');
 }
 function drawJumpArrows(c){
   made.forEach(k=>{const[a,b]=k.split('-').map(Number);
@@ -180,6 +189,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   else if(b.id==='reset'){rec=[];made=[];quiz={q1:null,q2:null};from=to=null;photon=null;x=1.45;try{localStorage.removeItem(KEY);}catch(x){}setMode('wave');}
 });
 $('stage').addEventListener('click',()=>{paused=!paused;render();});
+$('scale').addEventListener('change',e=>{scaled=e.target.checked;dirty=true;});
+$('scaleLab').textContent=TX.lScale;$('ion').innerHTML=TX.ion;$('cmp').innerHTML=TX.cmp;
 $('sR').addEventListener('input',e=>{x=+e.target.value;render();});
 addEventListener('hashchange',()=>{const m=location.hash==='#skoky'?'jump':'wave';if(m!==mode)setMode(m);});
 if(location.hash==='#skoky')mode='jump';
