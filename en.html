@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching simulations in physics, mathematics and computer science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="simulace/spolecne/nacrtek.css">
+<link rel="stylesheet" href="simulace/spolecne/uvod.css">
+<link rel="alternate" hreflang="cs" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <nav class="langsw" aria-label="Jazyk / Language"><a href="index.html" lang="cs" hreflang="cs">Česky</a><a href="en.html" lang="en" hreflang="en" aria-current="page">English</a></nav>
+    <h1>Teaching simulations</h1>
+    <div class="lead">
+      <p>This site presents selected experiments that cannot be done in a classroom because they are too big, too small or too dangerous. They were made as a supplement to physics and computer science lessons at a Waldorf upper secondary school.</p>
+      <p>I believe physics should be taught through stories, which I find often fascinating, funny and full of trial and error. What we now take as established fact was once unknown. Wise heads argued for years about some things that are now rock solid, until someone came up with an experiment that could confirm or refute a particular hypothesis. I try to show students this adventure, and for that I make these more or less interactive simulations of experiments.</p>
+      <p>This is not an online textbook. Think of the simulations as probes into the world of knowledge, or as teaching aids. If you find them useful, use them. If something is missing, or you spot an inaccuracy or a mistake, <a href="mailto:matej.forman@gmail.com">let me know</a>.</p>
+      <p>The project is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>: you may use and adapt the materials if you credit the author and share your adaptations under the same licence.</p>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="h-fyz">
+    <div class="sec-h"><h2 id="h-fyz">Physics</h2><p>simple models, each showing one physical principle</p></div>
+    <div class="cards">
+
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 6 L60 6"/><path d="M37 6 L22 26 L44 44"/>
+          <circle cx="22" cy="26" r="5" fill="#eef2fb"/><circle cx="44" cy="44" r="6" fill="#eef2fb"/>
+          <path d="M44 44 C56 50 64 36 52 30 C40 24 50 12 62 18" stroke="#2c5fd6" stroke-width="1.8"/>
+        </svg>
+        <h3><a href="simulace/kyvadlo.html">Chaotic pendulum</a></h3>
+        <p>A pendulum with one to five arms and its “twin” that starts a hundredth of a degree off. Within seconds their motions part completely: deterministic chaos.</p>
+        <div class="tags"><span class="tag t-mech">Mechanics</span><span class="tag t-en">Chaos</span><span class="tag t-mech">Energy</span><span class="tag t-only">In Czech only</span></div>
+      </article>
+
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 6 L40 6"/><path d="M24 6 L36 40"/><circle cx="36" cy="40" r="7" fill="#eef2fb"/>
+          <path d="M14 42 C18 50 30 54 42 52" stroke-dasharray="3 4"/>
+          <rect x="52" y="14" width="7" height="36" fill="#2c5fd6" stroke="none"/><rect x="59" y="30" width="7" height="20" fill="#e5483b" stroke="none"/>
+          <path d="M50 50 L68 50"/>
+        </svg>
+        <h3><a href="simulace/kyvadloEnergie.html">Mechanical energy of a pendulum</a></h3>
+        <p>How potential energy turns into kinetic energy and back, where energy goes with air resistance, and why large swings take longer than small ones.</p>
+        <div class="tags"><span class="tag t-mech">Mechanics</span><span class="tag t-en">Energy</span><span class="tag t-only">In Czech only</span></div>
+      </article>
+
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="37" cy="29" r="14" fill="#eef2fb"/>
+          <path d="M33 15 C10 4 6 54 33 43" stroke="#2c5fd6" stroke-width="1.8"/><path d="M41 15 C64 4 68 54 41 43" stroke="#2c5fd6" stroke-width="1.8"/>
+          <path d="M35 17 L40 41" stroke="#e5483b"/>
+        </svg>
+        <h3><a href="simulace/magnetickePoleZeme.html">The Earth’s magnetic field</a></h3>
+        <p>How have the magnetic poles moved over the centuries? Field lines of a tilted dipole whose axis is computed from historical and modern measurements (gufm1 and IGRF models, 1590 to today).</p>
+        <div class="tags"><span class="tag t-mag">Magnetism</span><span class="tag t-mech">Earth</span><span class="tag t-en">History of measurement</span><span class="tag t-only">In Czech only</span></div>
+      </article>
+
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" stroke="#1d1d1f" stroke-width="1.6">
+          <rect x="8" y="40" width="10" height="10" fill="#1d1d1f"/><rect x="18" y="30" width="10" height="10" fill="#1d1d1f"/><rect x="28" y="20" width="10" height="10" fill="#1d1d1f"/>
+          <rect x="38" y="10" width="10" height="10" fill="#c9ecc4"/><rect x="18" y="40" width="10" height="10" fill="#b9d0ff"/><rect x="8" y="30" width="10" height="10" fill="#ffc3b8"/>
+          <rect x="28" y="30" width="10" height="10" fill="#b9d0ff"/><rect x="48" y="10" width="10" height="10" fill="#c9ecc4"/><rect x="18" y="20" width="10" height="10" fill="#ffc3b8"/>
+        </svg>
+        <h3><a href="simulace/udoliStability/en.html">Valley of Stability</a></h3>
+        <p>Why atomic nuclei decay and where isotopes come from. A map of 2,824 nuclides in 2D and 3D with decay chains, a nucleus builder, types of decay and radiation, uses in medicine and industry, and the story of the “radioactive boy scout”.</p>
+        <div class="tags"><span class="tag t-jad">Nuclear physics</span><span class="tag t-jad">Radioactivity</span><span class="tag t-mag">Radiation</span></div>
+      </article>
+
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="44" cy="30" r="7" fill="#ffc3b8"/>
+          <path d="M4 14 L68 10" stroke="#2f9e44" stroke-width="1.8"/><path d="M4 50 L68 54" stroke="#2f9e44" stroke-width="1.8"/>
+          <path d="M4 25 C26 25 36 22 30 14 C26 9 18 5 10 4" stroke="#2f9e44"/>
+          <circle cx="12" cy="25" r="3" fill="#2f9e44" stroke="none"/>
+        </svg>
+        <h3><a href="simulace/rutherford/en.html">What is inside the atom?</a></h3>
+        <p>A detective story based on the experiments of Geiger, Marsden and Rutherford: you count flashes, look for the nucleus and estimate its size. With a detour about building the first accelerator.</p>
+        <div class="tags"><span class="tag t-jad">Nuclear physics</span><span class="tag t-jad">Atomic model</span><span class="tag t-en">History of physics</span></div>
+      </article>
+
+      <article class="card">
+        <h3><a href="simulace/sporSVidni/en.html">The Vienna dispute</a></h3>
+        <p>A blind test of counting flashes: you count the same experiment once with an expectation and once without, then compare with an automatic counter. Why scientists blind their measurements.</p>
+        <div class="tags"><span class="tag t-jad">Nuclear physics</span><span class="tag t-en">History of physics</span></div>
+      </article>
+
+      <article class="card">
+        <h3><a href="simulace/hledaniNeutronu/en.html">The search for the neutron</a></h3>
+        <p>Chadwick 1932: from the maximum recoil energy of protons and nitrogen nuclei, find out whether the radiation is a photon or a neutral particle with the mass of a proton.</p>
+        <div class="tags"><span class="tag t-jad">Nuclear physics</span><span class="tag t-en">History of physics</span></div>
+      </article>
+
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="37" cy="29" r="5" fill="#ffc3b8"/>
+          <path d="M37 4 C45 4 46 13 52 14 C59 13 65 20 60 27 C57 32 66 39 58 45 C51 48 52 56 43 53 C37 49 31 57 24 52 C21 45 11 47 12 38 C17 31 8 25 15 18 C23 17 22 8 30 9 C33 9 34 4 37 4 Z" stroke="#2c5fd6"/>
+        </svg>
+        <h3><a href="simulace/stojataVlna/en.html">Standing waves and the lines of hydrogen</a></h3>
+        <p>Why the electron does not fall into the nucleus and why hydrogen shines in only a few colours: find the orbits that fit a whole number of waves, and the jumps between them.</p>
+        <div class="tags"><span class="tag t-jad">Atomic model</span><span class="tag t-jad">Spectrum</span><span class="tag t-en">Quantum physics</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-mat">
+    <div class="sec-h"><h2 id="h-mat">Mathematics</h2><p>how people calculated and why it works</p></div>
+    <div class="cards">
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round">
+          <rect x="4" y="12" width="66" height="34" rx="2" fill="#fff"/>
+          <rect x="4" y="24" width="52" height="12" fill="#eef2fb"/>
+          <path d="M10 12v5M16 12v4M24 12v5M34 12v4M46 12v5M60 12v4M10 46v-5M20 46v-4M32 46v-5M46 46v-4M62 46v-5" stroke-width="1.6"/>
+          <path d="M10 24v12M18 24v-3M28 24v-3M40 24v-3M54 24v12" stroke-width="1.6"/>
+          <rect x="30" y="7" width="12" height="44" rx="2" fill="rgba(185,208,255,.45)"/>
+          <path d="M36 7v44" stroke="#e5483b" stroke-width="1.6"/>
+        </svg>
+        <h3><a href="simulace/logaritmickePravitko/en.html">The slide rule</a></h3>
+        <p>How to calculate without a calculator: from the abacus and logarithms through tables and history to a slide rule in your hand. The last chapter shows the same principle at work in computers and phones.</p>
+        <div class="tags"><span class="tag t-mech">Calculation</span><span class="tag t-en">History</span><span class="tag t-inf">Logarithms</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-inf">
+    <div class="sec-h"><h2 id="h-inf">Computer science</h2><p>a slowly growing section</p></div>
+    <div class="cards">
+      <article class="card">
+        <svg class="ic" viewBox="0 0 74 58" aria-hidden="true" stroke="#1d1d1f" stroke-width="1.4">
+          <rect x="16" y="6" width="44" height="44" fill="#fff" stroke-width="2.2"/>
+          <rect x="20" y="10" width="12" height="12" fill="none" stroke-width="3"/><rect x="44" y="10" width="12" height="12" fill="none" stroke-width="3"/><rect x="20" y="34" width="12" height="12" fill="none" stroke-width="3"/>
+          <rect x="24" y="14" width="4" height="4" fill="#1d1d1f"/><rect x="48" y="14" width="4" height="4" fill="#1d1d1f"/><rect x="24" y="38" width="4" height="4" fill="#1d1d1f"/>
+          <rect x="38" y="30" width="4" height="4" fill="#1d1d1f"/><rect x="46" y="36" width="4" height="4" fill="#1d1d1f"/><rect x="40" y="42" width="4" height="4" fill="#1d1d1f"/><rect x="52" y="44" width="4" height="4" fill="#1d1d1f"/>
+        </svg>
+        <h3><a href="simulace/qr-kod.html">QR code</a></h3>
+        <p>What is the anatomy of a QR code? How is data stored in it?</p>
+        <div class="tags"><span class="tag t-inf">Computer science</span><span class="tag t-inf">Data</span><span class="tag t-only">In Czech only</span></div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="pfoot">
+    <p>Waldorf Lyceum Brno · Matěj Forman · matej.forman at gmail.com</p>
+    <p>Made for educational purposes. The source code is on <a href="https://github.com/matejForman/vyukoveSimulace">GitHub</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
