@@ -9,6 +9,17 @@ let t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function label(c,s,x,y,size,col,align){c.font=(size||21)+'px '+NK.FONT;c.textAlign=align||'center';c.textBaseline='middle';c.fillStyle=col||INK;c.fillText(s,x,y);}
 const dot=(c,x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();};
 
+/* medailonek: otevírají ho odkazy popovertarget="med-curie" v textech */
+document.body.insertAdjacentHTML('beforeend',`<aside id="med-curie" class="medal" popover>${TX.medal}<button type="button" popovertarget="med-curie" popovertargetaction="hide">${TX.close}</button></aside>`);
+
+/* 0. částice známé kolem roku 1930 */
+function known(c){
+  [[90,L.electron,'−',-1,11,'#b9d0ff'],[260,L.protonOne,'+',1,26,'#ffc3b8'],[430,L.photon,'0',0,0,'#ffe36e']].forEach(([x,name,q,Z,r,col],i)=>{
+    const y=105+4*Math.sin(t*2+i*2);
+    if(r){NK.ring(c,x,y,r,col,i+3,2.4);label(c,q,x,y,r>15?32:20);}
+    else{c.strokeStyle='#e8890c';c.lineWidth=3.4;c.beginPath();for(let s=0;s<=80;s+=2){const Y=y+13*Math.sin(s/5-t*6)*Math.sin(Math.PI*s/80);s?c.lineTo(x-40+s,Y):c.moveTo(x-40,Y);}c.stroke();}
+    label(c,name,x,165,25);label(c,L.q+' '+['−1','+1','0'][i],x,198,20,RED);label(c,L.m[i],x,224,20,GRAY);});
+}
 /* 1. náboj a hmotnost jader nesouhlasí */
 function nuclei(c){
   label(c,L.charge,300,30,21,RED);label(c,L.mass,420,30,21,INK);
@@ -39,7 +50,7 @@ function billiards(c){
     NK.ring(c,Math.max(r,a),y,r,'#d8dbe3',i+1,2.4);NK.ring(c,Math.min(W-R,b),y,R,'#ffc3b8',i+5,2.4);});
 }
 
-const draws=[nuclei,penetrate,billiards],figs=[...document.querySelectorAll('#uvod canvas')];
+const draws=[known,nuclei,penetrate,billiards],figs=[...document.querySelectorAll('#uvod canvas')];
 let last=performance.now();
 function loop(now){
   if(!paused)t+=Math.min(0.05,(now-last)/1000);last=now;
